@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流放之路 2 — 内容更新 1.0.0 正式版 补丁公告（中文全译）</title>
+<style>
+:root{
+  --bg:#131010; --panel:#1b1717; --panel2:#221d1c;
+  --text:#e9e1d6; --muted:#9c9186; --line:#3a3130;
+  --gold:#c8a951; --gold-dim:#8d7538;
+  --buff:#43d17f; --nerf:#ff6161; --old:#8b8079;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC","Source Han Sans SC",-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.75; letter-spacing:.01em;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 96px}
+header.hero{
+  padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(200,169,81,.10),transparent 70%);
+}
+.kicker{color:var(--gold);font-size:13px;letter-spacing:.28em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:34px;line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:.01em}
+h1 small{display:block;font-size:15px;color:var(--muted);font-weight:400;margin-top:10px;letter-spacing:.02em}
+.meta{color:var(--muted);font-size:13.5px;margin-top:16px;line-height:1.9}
+.meta a{color:var(--gold-dim)}
+.legend{
+  margin:26px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--gold);border-radius:4px;font-size:14px;color:#cfc6b8;
+}
+.legend b{color:var(--gold)}
+.legend .row{display:flex;flex-wrap:wrap;gap:22px;margin-top:8px}
+.legend .row span{white-space:nowrap}
+
+nav.toc{
+  margin:30px 0 10px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  columns:2;column-gap:34px;font-size:14.5px;
+}
+nav.toc a{display:block;color:#d8cfc2;text-decoration:none;padding:3px 0;break-inside:avoid}
+nav.toc a:hover{color:var(--gold)}
+nav.toc .n{color:var(--gold-dim);margin-right:8px;font-variant-numeric:tabular-nums}
+
+h2.sec{
+  margin:58px 0 18px;padding:14px 0 12px;font-size:25px;font-weight:800;
+  border-bottom:2px solid var(--gold-dim);color:var(--gold);letter-spacing:.02em;
+}
+h2.sec:first-of-type{margin-top:34px}
+h3{font-size:18.5px;margin:34px 0 12px;color:#f0e8da;font-weight:700;
+   border-left:3px solid var(--gold-dim);padding-left:12px}
+p.lead{color:#cfc6b8;margin:0 0 14px}
+
+ul.pn{list-style:none;padding:0;margin:0 0 8px}
+ul.pn>li{position:relative;padding:5px 0 5px 20px;border-bottom:1px dashed rgba(255,255,255,.045)}
+ul.pn>li:before{content:"";position:absolute;left:4px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--gold-dim)}
+ul.pn ul{list-style:none;padding:0;margin:8px 0 4px}
+ul.pn ul>li{position:relative;padding:4px 0 4px 16px;color:#d6cdc0}
+ul.pn ul>li:before{content:"–";position:absolute;left:0;top:4px;color:#6d6259}
+ul.pn ul ul>li:before{content:"·"}
+
+b{color:#fff;font-weight:700}
+
+.buff{color:var(--buff);font-weight:700;background:rgba(67,209,127,.10);
+      padding:0 3px;border-radius:3px;border-bottom:1px solid rgba(67,209,127,.35)}
+.nerf{color:var(--nerf);font-weight:700;background:rgba(255,97,97,.10);
+      padding:0 3px;border-radius:3px;border-bottom:1px solid rgba(255,97,97,.35)}
+.old{color:var(--old);text-decoration:line-through;text-decoration-thickness:1px;
+     text-decoration-color:rgba(139,128,121,.9)}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:2px;margin-left:6px;
+     vertical-align:2px;font-weight:700;letter-spacing:.05em}
+.tag.new{background:rgba(200,169,81,.16);color:var(--gold);border:1px solid rgba(200,169,81,.4)}
+.tag.buff{background:rgba(67,209,127,.14);color:var(--buff);border:1px solid rgba(67,209,127,.4)}
+.tag.nerf{background:rgba(255,97,97,.14);color:var(--nerf);border:1px solid rgba(255,97,97,.4)}
+
+table.hl{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0 6px}
+table.hl th,table.hl td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+table.hl th{background:var(--panel2);color:var(--gold);font-weight:700;white-space:nowrap}
+table.hl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+
+footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:2}
+footer a{color:var(--gold-dim)}
+@media print{
+  body{background:#fff;color:#1a1a1a;font-size:12pt}
+  header.hero{background:none;border-bottom:2px solid #c8a951}
+  h1,h2.sec,h3,b{color:#000}
+  h2.sec{color:#7a5c12;border-bottom-color:#c8a951}
+  h3{border-left-color:#c8a951}
+  nav.toc{display:none}
+  .legend{background:#f7f4ee;border-color:#ddd;color:#333}
+  .legend b{color:#7a5c12}
+  ul.pn>li{color:#1a1a1a}
+  ul.pn ul>li{color:#333}
+  table.hl th{background:#f2ede2;color:#5c470f}
+  table.hl td,table.hl th{border-color:#ccc}
+  .buff{color:#0a7d3f;background:none;border-bottom-color:#0a7d3f}
+  .nerf{color:#b30000;background:none;border-bottom-color:#b30000}
+  .old{color:#777}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px 64px}
+  nav.toc{columns:1}
+  h1{font-size:26px}
+  h2.sec{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Path of Exile 2 · Content Update 1.0.0</p>
+  <h1>内容更新 1.0.0 —— 流放之路 2：正式版发布
+    <small>Path of Exile 2 — Full Release 官方补丁公告 · 中文全译</small>
+  </h1>
+  <p class="meta">
+    原文发布于 2026 年 12 月 7 日（PST），正式上线 2026 年 12 月 11 日 · 全文约 2.2 万词<br>
+    原文：<a href="https://pathofexile2.com/community/post/683" target="_blank" rel="noopener">pathofexile2.com/community/post/683</a>
+    ｜ 参考：<a href="https://www.poe2wiki.net/wiki/Version_1.0.0" target="_blank" rel="noopener">官方 Wiki</a> ·
+    <a href="https://poe2db.tw/cn/" target="_blank" rel="noopener">POE2DB</a>
+  </p>
+  <div class="legend">
+    <b>阅读说明｜颜色标注规则</b><br>
+    本文对「技能/物品/天赋的新旧数值对比」做了标色，方便一眼看出 1.0 的强弱走向：
+    <div class="row">
+      <span><span class="buff">绿色</span> = 增强（数值上调、效果新增）</span>
+      <span><span class="nerf">红色</span> = 削弱（数值下调、效果移除）</span>
+      <span><span class="old">灰色删除线</span> = 1.0 之前的旧数值</span>
+    </div>
+    仅描述性修正、纯机制重做、Bug 修复不上色。文中数值均以补丁公告原文为准。
+  </div>
+</header>
+
+<nav class="toc">
+    <a href="#overview"><span class="n">01</span>1.0 改动速览：先看这十条</a>
+    <a href="#campaign"><span class="n">02</span>完整的六章剧情战役</a>
+    <a href="#league"><span class="n">03</span>征服者联赛（Conquerors of Wraeclast）</a>
+    <a href="#platforms"><span class="n">04</span>新平台与语言</a>
+    <a href="#duelist"><span class="n">05</span>新职业：决斗者（Duelist）</a>
+    <a href="#shadow"><span class="n">06</span>新职业：暗影（Shadow）</a>
+    <a href="#other-new-skills"><span class="n">07</span>其他新技能</a>
+    <a href="#unique-items"><span class="n">08</span>传奇物品</a>
+    <a href="#player-changes"><span class="n">09</span>角色改动</a>
+    <a href="#ascendancy-changes"><span class="n">10</span>升华改动</a>
+    <a href="#passive-tree-changes"><span class="n">11</span>天赋树改动</a>
+    <a href="#skill-changes"><span class="n">12</span>技能改动</a>
+    <a href="#support-gem-changes"><span class="n">13</span>辅助宝石改动</a>
+    <a href="#item-changes"><span class="n">14</span>物品改动</a>
+    <a href="#endgame-changes"><span class="n">15</span>终局改动</a>
+    <a href="#league-changes"><span class="n">16</span>赛季改动</a>
+    <a href="#monster-changes"><span class="n">17</span>怪物改动</a>
+    <a href="#quest-changes"><span class="n">18</span>任务改动</a>
+    <a href="#ui-changes"><span class="n">19</span>界面改动</a>
+    <a href="#mtx-changes"><span class="n">20</span>商城改动</a>
+    <a href="#general-changes"><span class="n">21</span>通用改动与优化</a>
+    <a href="#bug-fixes"><span class="n">22</span>Bug 修复</a>
+</nav>
+
+<h2 id="overview" class="sec">1.0 改动速览：先看这十条</h2>
+<p class="lead">1.0.0 是一次“重做量”远超“数值调整量”的更新：新增决斗者与暗影两个职业、第五章与第六章、全新终局联赛「征服者」，同时对<b>暴击、攻速、图腾、幽魂</b>四条底层机制动了刀。下面挑出对本篇译文阅读最有帮助的十条，详细条文请直接跳到对应章节。</p>
+
+<table class="hl">
+<tr><th>方向</th><th>改动</th><th>要点</th></tr>
+<tr>
+  <td><span class="tag nerf">全面削弱</span></td>
+  <td>暴击流</td>
+  <td>天赋树中“增加暴击率”的来源几乎被全部移除，改为“暴击命中时的条件增伤 / 暴击伤害加成”；同时珠宝上武器与技能类型专属的暴击伤害加成词缀也被移除。目标是不让 100% 暴击率变得唾手可得。</td>
+</tr>
+<tr>
+  <td><span class="tag nerf">大幅削弱</span></td>
+  <td>幽魂 / 驯服野兽</td>
+  <td>修复了“把基础物理攻击伤害的计算套用到全部伤害”的 Bug，幽魂与驯兽的法术伤害、附加伤害收益大幅下降：宝石等级 10 约 <span class="nerf">-25%</span>、等级 20 约 <span class="nerf">-55%</span>、等级 30 约 <span class="nerf">-70%</span>。</td>
+</tr>
+<tr>
+  <td><span class="tag buff">全面增强</span></td>
+  <td>近战攻击速度</td>
+  <td>所有带“总攻击时间”的技能改为“附加攻击时间”，可完整吃到攻速词缀收益。例如裂地（Sunder）攻速 <span class="buff">100%</span> 基础（原 <span class="old">40%</span>）、碎骨（Boneshatter）<span class="buff">100%</span>（原 <span class="old">60%</span>）。</td>
+</tr>
+<tr>
+  <td><span class="tag buff">机制重做</span></td>
+  <td>弩类技能</td>
+  <td>弹药类技能在换用其他弹药时会在后台继续装填；手雷改为每颗消耗 1 次冷却；「电流碎片 / 电震弹」直接互换定位——<b>电流弹</b>（Galvanic Rounds）攻击伤害 <span class="buff">30-190%</span>（原 <span class="old">10-36%</span>），阶级从 11 降到 5。</td>
+</tr>
+<tr>
+  <td><span class="tag buff">大幅增强</span></td>
+  <td>毒气箭（Gas Arrow）</td>
+  <td>爆炸伤害 <span class="buff">307-876%</span>（原 <span class="old">147-281%</span>），毒云伤害 <span class="buff">273-779%</span>（原 <span class="old">115-218%</span>），并附加坏死毒性。</td>
+</tr>
+<tr>
+  <td><span class="tag nerf">削弱</span></td>
+  <td>冰系法术</td>
+  <td>冬之眼（Eye of Winter）伤害近乎腰斩、首次命中加成 <span class="nerf">400%</span>（原 <span class="old">900%</span>）；彗星（Comet）与闪电导管（Lightning Conduit）基础施法时间 <span class="nerf">2.4 秒</span>（原 <span class="old">1 秒</span>）。</td>
+</tr>
+<tr>
+  <td><span class="tag nerf">削弱</span></td>
+  <td>熔岩裂隙余震</td>
+  <td>余震最小间隔 <span class="nerf">0.5 秒</span>（原 <span class="old">0.2 秒</span>），且所有产生熔岩裂隙的技能余震伤害 <span class="nerf">降低 70%</span>。</td>
+</tr>
+<tr>
+  <td><span class="tag buff">机制增强</span></td>
+  <td>图腾</td>
+  <td>图腾使用的技能消耗改由玩家支付，且图腾使用你技能的冷却（而非自带独立冷却）；图中技能可消耗你的充能与灌注。</td>
+</tr>
+<tr>
+  <td><span class="tag buff">体验优化</span></td>
+  <td>冷却与打断</td>
+  <td>带冷却的技能改为“效果开始时”才进入冷却，被打断不再直接进冷却；重置冷却也会重新开始冷却。</td>
+</tr>
+<tr>
+  <td><span class="tag buff">新增</span></td>
+  <td>宝石重塑</td>
+  <td>兜帽者（The Hooded One）现在可以用金币重塑技能宝石与辅助宝石，将其变为对应类型与等级的未切割宝石。</td>
+</tr>
+</table>
+<p class="lead" style="font-size:13.5px;color:#9c9186">以上仅为导读，数值以正文条目为准。全文共 20 余节，建议用下方目录跳读。</p>
+
+<h2 id="campaign" class="sec">完整的六章剧情战役</h2>
+<ul class="pn">
+<li>正式版更新加入了第五章与第六章——也就是《流放之路 2》剧情的最终篇章。回到被无数灾变摧残的奥瑞亚，穿越前方等待着的恐怖，彻底终结暮光教团与「野兽」！</li>
+<li>第五、六章合计有 24 个风格各异的区域可供探索。</li>
+<li>新增 18 个传奇首领，以及超过 20 个冠军稀有遭遇。</li>
+<li>新增超过 120 种基础物品类型，美术风格与第五、六章保持一致。</li>
+<li>幕间章节（Interludes）已被移除，其中的内容被转移到了游戏的其他位置。</li>
+</ul>
+
+<h2 id="league" class="sec">征服者联赛（Conquerors of Wraeclast）</h2>
+<ul class="pn">
+<li>在「征服者联赛」挑战联盟中，与瓦里克（Varric）和他的雇佣兵一同征服瑞克拉斯特！</li>
+<li>探索全新的终局剧情线，阻止古老血之领主的苏醒。营救新的盟友、找到敌方要塞、在战场上部署你的部队，并带领你的军队走向胜利。</li>
+<li>通过招募技艺精湛的战士来壮大队伍，与敌军抗衡。每个兵种都有自己的强项与弱项，请谨慎选择。战斗开始后，你需要突入敌方后排、击杀对方最强的战士来支援你的部队！</li>
+<li>在整个战役的每个区域里，你都能找到小型的补给箱。杀掉看守的怪物、拿走补给，回到瓦里克处制定下一步作战计划。</li>
+<li>随着战役推进，你会发现超过 70 个新的兴趣点，提供招募部队与执行独特任务的机会。</li>
+<li>在终局中，与瓦里克一同为不断壮大的军队建立据点。你可以在三大阵营中选择其一，每个阵营都有各自风格的堡垒与可招募的独特部队。</li>
+<li>攻占城堡可以揭开其中的宝库房间。除了成堆的金币与实用物品，你还常能找到一种新的制作材料，让你重铸装备——用它把不想要的词缀替换为随机的「破碎」词缀，而这些词缀会被锁定在物品上，即使在之后进行其他制作时也不会被替换。</li>
+<li>征服者联赛还引入了全新的实时终局系统：你可以把舆图进度委派给自己的指挥官。</li>
+<li>为指挥官分配部队与引路石，他们就会派军清理地图并收取奖励。</li>
+<li>这还不是全部——另有一项面向所有完成终局剧情玩家的全新全局功能。</li>
+<li>与同阵营的所有玩家联手征服瑞克拉斯特！联赛中分布着超过 100 座城堡可供围攻。从其他阵营手中夺取城堡可获得多种收益，包括提升物品稀有度、解锁带有丰厚词缀的特殊地图。此外，你所在阵营持有的任何城堡都可以作为探索舆图的出发点。</li>
+<li>全新的征服者联赛包含一整套新的挑战。在征服者联赛中完成 2、4、6、8 项挑战，即可获得「誓主护甲套装」（Lordsworn Armour Set）的各个部件。这些挑战奖励只能在本赛季获得。</li>
+<li>从第 1 项挑战开始，之后每完成一项挑战，你都会获得「征服者图腾」装饰的部件，可摆放在藏身处。图腾柱会永久展示你在本赛季完成了多少项征服者挑战。</li>
+<li>1.0.0 中提供标准、硬核与孤狼自立（SSF）三种版本的征服者联赛。它们拥有相同的核心机制与物品，你也可以创建这些联赛的私享版本。</li>
+<li>征服者联赛的硬核版本以对应的标准征服者联赛为父级，也就是说，若你在硬核征服者联赛中死亡，可以继续在标准征服者联赛中游玩。</li>
+</ul>
+
+<h2 id="platforms" class="sec">新平台与语言</h2>
+<ul class="pn">
+<li>新增 macOS 支持，独立客户端与 Steam 客户端均可使用。</li>
+<li>《流放之路 2》新增土耳其语支持。</li>
+</ul>
+
+<h2 id="duelist" class="sec">新职业：决斗者（Duelist）</h2>
+<p class="lead">决斗者在奥瑞亚残酷的竞技场中学会了用剑。他在贫民窟长大，为了复仇而踏入竞技场，要让那些滥用力量的斗士付出代价。作为一名剑术高手，他依靠速度、精准与恰到好处的出招压制对手。</p>
+<ul class="pn">
+<li>新增可玩角色职业：决斗者。</li>
+<li>新升华：骑士（The Knight）。</li>
+<li>新升华：武器大师（The Master at Arms）。</li>
+<li>新增超过 20 种单手剑基础物品类型。</li>
+<li>新增超过 20 种双手剑基础物品类型。</li>
+<li>新技能：<b>奥术招架</b>（Arcane Parry）。</li>
+<li>新技能：<b>剑刃导管</b>（Blade Conduit）。</li>
+<li>新技能：<b>剑刃突刺</b>（Blade Plunge）。</li>
+<li>新技能：<b>浴血之刃</b>（Bloodied Blade）。</li>
+<li>新技能：<b>充能斩击</b>（Charged Slash）。</li>
+<li>新技能：<b>旋风斩</b>（Cyclone）。</li>
+<li>新技能：<b>裂地</b>（Earthrend）。</li>
+<li>新技能：<b>回响打击</b>（Echoing Strikes）。</li>
+<li>新技能：<b>接战</b>（Engage）。</li>
+<li>新技能：<b>剔骨</b>（Eviscerate）。</li>
+<li>新技能：<b>角斗士之威</b>（Gladiator's Prowess）。</li>
+<li>新技能：<b>大出血</b>（Haemorrhage）。</li>
+<li>新技能：<b>威吓</b>（Intimidate）。</li>
+<li>新技能：<b>穿刺击</b>（Perforate）。</li>
+<li>新技能：<b>钢铁之雨</b>（Rain of Steel）。</li>
+<li>新技能：<b>撕裂冲刺</b>（Rending Dash）。</li>
+<li>新技能：<b>沙之冲刷</b>（Sand Scour）。</li>
+<li>新技能：<b>沙爆</b>（Sandblast）。</li>
+<li>新技能：<b>沸腾金属</b>（Seething Metal）。</li>
+<li>新技能：<b>切割之风</b>（Slicing Winds）。</li>
+<li>新技能：<b>震慑与敬畏</b>（Shock and Awe）。</li>
+<li>新技能：<b>串刺</b>（Skewer）。</li>
+<li>新技能：<b>斩世</b>（Worldcutter）。</li>
+</ul>
+
+<h2 id="shadow" class="sec">新职业：暗影（Shadow）</h2>
+<p class="lead">暗影潜伏于无形，用匕首、陷阱与暗影击溃敌人。作为佩兰杜斯血脉的后裔，暗影曾依靠父亲的财富保住性命。如今他欠着黑暗之神普洛斯彼罗（Prospero）一笔债，而祂的恩惠总是要付出代价。</p>
+<ul class="pn">
+<li>新增可玩角色职业：暗影。</li>
+<li>新升华：刺客（The Assassin）。</li>
+<li>新升华：渗透者（The Infiltrator）。</li>
+</ul>
+
+<h2 id="other-new-skills" class="sec">其他新技能</h2>
+<ul class="pn">
+<li>新锤类技能：<b>熔炉</b>（Molten Forge）。</li>
+<li>新长矛技能：<b>鲜血狂暴</b>（Blood Rage)。</li>
+<li>新女巫持续技能：<b>索莱莱之魂</b>（Spirits of Solerai）。</li>
+<li>新秘术技能：<b>灵魂抽取</b>（Soul Extraction）。</li>
+</ul>
+
+<h2 id="unique-items" class="sec">传奇物品</h2>
+<p>让传奇物品变得更好是 1.0 版本的重要着力点之一。我们不仅新增了大量传奇物品，还回过头彻底重做了大量既有的传奇物品。</p>
+<h3 id="new-unique-items">新增传奇物品</h3>
+<ul class="pn">
+<li><b>深渊之面</b>（Abyssus）</li>
+<li><b>极光之盾</b>（Aegis Aurora）</li>
+<li><b>阿格纳</b>（Agnar）</li>
+<li><b>先祖统帅</b>（Ancestral Commander）</li>
+<li><b>灰烬呼唤者</b>（Ashcaller）</li>
+<li><b>贝尔蒙德的弹带</b>（Belmund's Bandolier）</li>
+<li><b>贝尔蒙德之祸</b>（Belmund's Bane）</li>
+<li><b>蓝舌</b>（Blue Tongue）</li>
+<li><b>融骨</b>（Bonemeld）</li>
+<li><b>征服者的要求</b>（Conqueror's Demand）</li>
+<li><b>鲜血摇篮</b>（Cradle of Blood）</li>
+<li><b>达雷索的抗争</b>（Daresso's Defiance）</li>
+<li><b>死亡替身</b>（Dead Ringer）</li>
+<li><b>死亡之手</b>（Death's Hand）</li>
+<li><b>多姆汉的绝望</b>（Domhan's Despair）</li>
+<li><b>恐惧咆哮</b>（Dreadroar）</li>
+<li><b>暮光枯萎</b>（Duskblight）</li>
+<li><b>汇流之锋</b>（Edge of Confluence）</li>
+<li><b>极乐境</b>（Elysium）</li>
+<li><b>埃尔维格的毁灭</b>（Ervig's Ruin）</li>
+<li><b>熵之盛宴</b>（Feast of Entropy）</li>
+<li><b>凶戾之翼</b>（Fellflight）</li>
+<li><b>菲德利奥</b>（Fidelio）</li>
+<li><b>破门者</b>（Gatecrasher）</li>
+<li><b>绿牙</b>（Greentusk）</li>
+<li><b>领主之手</b>（Hand of the Lords）</li>
+<li><b>泣黑之手</b>（Hand of Weeping Black）</li>
+<li><b>无柄</b>（Hiltless）</li>
+<li><b>希内科拉的意志</b>（Hinekora's Will）</li>
+<li><b>流放之途</b>（Iter Exilium）</li>
+<li><b>卡欧姆之根</b>（Kaom's Roots）</li>
+<li><b>守护者的祭品</b>（Keepers' Oblation）</li>
+<li><b>玛科托</b>（Makoto）</li>
+<li><b>夜嚎</b>（Nighthowl）</li>
+<li><b>夜行者</b>（Nightwalker）</li>
+<li><b>奥罗的献祭</b>（Oro's Sacrifice）</li>
+<li><b>苦修</b>（Penance）</li>
+<li><b>夜之侵临</b>（Reach of Night）</li>
+<li><b>红喙</b>（Redbeak）</li>
+<li><b>领主之缰</b>（Reins of the Lord）</li>
+<li><b>安魂曲</b>（Requiem）</li>
+<li><b>激流</b>（Riptide）</li>
+<li><b>衰弱之杖</b>（Rod of Enervation）</li>
+<li><b>捕嚎者</b>（Screamcatcher）</li>
+<li><b>七里格之靴</b>（Seven-League Step）</li>
+<li><b>破碎之月</b>（Shattered Moon）</li>
+<li><b>寒颤之刺</b>（Shiversting）</li>
+<li><b>破城者</b>（Siegebreaker）</li>
+<li><b>索莱莱的光辉</b>（Solerai's Radiance）</li>
+<li><b>悲恸裹尸</b>（Sorrowshroud）</li>
+<li><b>棘雹</b>（Spinehail）</li>
+<li><b>坚毅颂歌</b>（Stalwart Ode）</li>
+<li><b>天界之箍</b>（The Celestial Brace）</li>
+<li><b>希望之火</b>（The Flame of Hope）</li>
+<li><b>神圣君主</b>（The Hallowed Monarch）</li>
+<li><b>荣耀亡者</b>（The Honoured Dead）</li>
+<li><b>利维坦</b>（The Leviathan）</li>
+<li><b>河流</b>（The River）</li>
+<li><b>时之沙</b>（The Sands of Time）</li>
+<li><b>奇术汲取</b>（The Thaumic Draw）</li>
+<li><b>流浪者</b>（The Wanderer）</li>
+<li><b>黑暗中的守望者</b>（The Watcher in the Dark）</li>
+<li><b>炬橡之履</b>（Torchoak Step）</li>
+<li><b>裂风者</b>（Windripper）</li>
+<li><b>寒冬之噬</b>（Winter's Bite）</li>
+<li><b>扎拉特尔的愤怒</b>（Zalatl's Ire）</li>
+</ul>
+<h3 id="reworked-unique-items">重做传奇物品</h3>
+<ul class="pn">
+<li><b>重做传奇物品：艾瑞斯凡之翼</b>（Aerisvane's Wings）：
+<ul>
+<li><span class="nerf">不再提供</span>摧灭打击（Decimating Strike）以及 +20-30 智力。</li>
+<li>现在提供 <span class="buff">80-120%</span> 增加护甲与闪避（原 <span class="old">50-70%</span>），以及 <span class="buff">8-14%</span> 增加攻击速度（原 <span class="old">5-10%</span>）。现有物品可用神圣石更新为新数值。</li>
+<li><span class="buff">现在提供</span>获得相当于缺失护甲 100% 的偏转值、80-100% 增加破甲持续时间，以及你以击中造成物理伤害的 1% 使你的护甲破损。</li>
+<li><span class="buff">现在还会提供</span>当你的护甲完全破损时拥有神圣打击（Divine Strikes），以及对你进行的击中会以物理伤害的 40-60% 破坏护甲。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：头狼之嚎</b>（Alpha's Howl）：
+<ul>
+<li><span class="buff">现在提供</span><b>狼群</b>（Werewolf Pack）技能。激活该技能会召唤一群狼人伙伴，它们在死亡时爆炸并造成冰霜伤害。这些狼人可被月之祝福（Lunar Blessing）增益。</li>
+<li>现在还拥有独特词缀“群狼之首”（Packleader），以及 <span class="nerf">+60</span> 灵（原 <span class="old">+100</span>）。现有物品可通过神圣石获得更差的新灵数值，但不会获得其他改动。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：埃米兰的围裙</b>（Apron of Emiran）：
+<ul>
+<li>现在提供 <span class="buff">100-150%</span> 增加闪避与能量护盾（原 <span class="old">30-50%</span>），现有物品可用神圣石增强。</li>
+<li><span class="buff">此外现在提供</span> +50-60 生命，以及<b>断头台</b>（Guillotine）技能，让你能从天空把刽子手的断头台砸向毫无防备的敌人，造成大量流血并斩杀敌人。用此技能击杀敌人可让你获得刽子手增益，使你的斩杀打击更为强力。现有物品不会受这些改动影响。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：灰烬撕裂</b>（Ashrend）：
+<ul>
+<li><span class="buff">现在提供</span><b>橡誓之火</b>（Oaksworn Flame）技能，会在你周围生成熔岩橡誓之根。站在其上可获得强力的火焰伤害加成。现有物品不受这些改动影响。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：甲虫之咬</b>（Beetlebite）：
+<ul>
+<li>不再由雾中之王掉落，改为在第二章掉落。</li>
+<li>现在出现在穿线便鞋（Threaded Shoes）基底类型上，等级需求为 <span class="buff">16</span>（原 <span class="old">52</span>）。</li>
+<li>现在提供 <span class="nerf">15-20%</span> 移动速度（原 <span class="old">20-30%</span>）。如果你想走得更慢，可用神圣石更新现有物品。</li>
+<li><span class="nerf">不再提供</span> 100% 增加荆棘伤害。</li>
+<li><span class="buff">现在提供</span> 50% 几率击退流血敌人，以及攻击附加 5-7 至 10-14 物理伤害。</li>
+<li><span class="buff">现在还提供</span><b>甲虫群</b>（Beetle Swarm）技能，会持续在你周围生成甲虫，并可从附近的尸体生成更多。甲虫会奔向敌人自爆，破坏大量护甲。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：狂怒之生</b>（Birth of Fury）：
+<ul>
+<li><span class="buff">现在会在移动时留下燃烧地面</span>。</li>
+<li><span class="buff">现在提供</span><b>踏焰者</b>（Flamewalker）技能。激活期间，在恩加玛胡的荣光庇佑下大步前行，每一步都留下燃烧地面。此技能造成的点燃可以扩散。</li>
+<li>这双靴子<span class="buff">现在还会提供</span> +40-60 护甲、25% 护甲同时作用于火焰伤害，以及你无法被施加易燃。这些改动不会影响该传奇物品的现有版本。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：鲜血壁垒</b>（Bloodbarrier）：
+<ul>
+<li><span class="nerf">不再拥有</span>“格挡时施加腐化之血，持续 5 秒，每秒造成相当于你最大生命 50% 的物理伤害”。<span class="buff">现在拥有</span>“格挡时施加相当于你最大生命 200% 的腐化之血”。现有物品会受此改动影响。</li>
+<li><span class="buff">现在拥有</span>“造成招架时，造成相当于目标腐化之血 5% 的物理伤害”。现有物品不会获得此改动。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：鲜血代价</b>（Blood Price）：
+<ul>
+<li><span class="buff">现在提供</span> 80-100% 增加护甲、+180-220 最大生命，且你周围领域内的敌人至少有 10% 生命被保留。</li>
+<li><span class="buff">现在还提供</span>攻击获得相当于其生命消耗 25-33% 的附加物理伤害，以及血魔法。该传奇物品的现有版本不受这些改动影响。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：蓝焰护腕</b>（Blue Flame Bracers）：
+<ul>
+<li><span class="buff">现在提供</span> 120-160% 增加护甲与能量护盾，且你的冰霜伤害也会计入易燃与点燃幅度。</li>
+<li><span class="nerf">不再提供</span> +20 最大能量护盾。</li>
+<li><span class="buff">现在提供</span><b>霜焰</b>（Frostflame）技能，使你点燃的敌人被施加不稳定寒冰（Volatile Ice），在其点燃持续期间对其造成冰霜伤害。</li>
+<li>它们现在还有 <span class="buff">20-30%</span> 火焰抗性（原 <span class="old">10-15%</span>）与 <span class="buff">20-30%</span> 冰霜抗性（原 <span class="old">10-15%</span>）。现有物品可用神圣石更新为新的抗性数值。</li>
+</ul>
+</li>
+</ul>
+
+<ul class="pn">
+<li><b>重做传奇物品：轻捷裹布</b>（Briskwrap）：
+<ul>
+<li><span class="buff">现在提供</span> 60-100% 增加闪避值、+20-30 敏捷、+20-30% 冰霜抗性，以及获得相当于闪避值 20-30% 的偏转值。</li>
+<li><span class="buff">此外现在还拥有</span>每 3 秒消耗你周围领域内的一具尸体；消耗尸体时获得 +1-3 生命药剂充能，消耗尸体时获得 +1-3 魔力药剂充能，消耗尸体时有 25% 几率获得 1 个狂怒球。现有物品不受这些改动影响。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：拜尔纳巴斯</b>（Byrnabas）：
+<ul>
+<li><span class="buff">现在提供</span><b>风暴咏者</b>（Storm Caster）技能，会定期生成闪电龙卷风或寒冰龙卷风扫过敌人。</li>
+<li><span class="buff">现在拥有</span>寒冰与闪电两种变体，并提供 +1 风暴技能上限。</li>
+<li>寒冰变体提供 30-40% 冰霜抗性，闪电变体则提供 30-40% 闪电抗性。</li>
+<li>现在提供 <span class="buff">30-50%</span> 增加火焰伤害（原 <span class="old">20-40%</span>）。现有物品可用神圣石获得新数值。</li>
+<li><span class="buff">现在还提供</span><b>制烛者的焚烧</b>（Candlemaker's Incinerate）技能。该技能从你手中引出一股火焰洪流，点燃你前方的敌人。引导时间越长，火焰越强。若可能则消耗一次火焰灌注，以获得大幅增加的射程并施加曝露。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：致命一击</b>（Deathblow）：
+<ul>
+<li><span class="buff">现在拥有</span>每点被击杀的稀有或传奇敌人的力量获得 1 层收割者之触。你最多可拥有 100 层收割者之触；击中普通或魔法目标时，若可能则失去 1 层，使该次击中获得斩杀与无限斩杀阈值。若 10 秒内未获得任何收割者之触，则全部层数消失。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：尘埃绽放</b>（Dustbloom）：
+<ul>
+<li><span class="buff">现在提供</span>脆弱重生（Fragile Regrowth）增益，最多叠加 10 层。被击中时失去全部脆弱重生层数，在 4 秒内每层恢复你 10% 最大生命与魔力。</li>
+<li><span class="buff">现在提供</span> 100-150% 增加闪避值、20-30% 冰霜抗性、10-50% 增加吸纳（Recoup）速度，以及 10-50% 增加生命与魔力再生速度。</li>
+<li><span class="buff">现在还提供</span> 10-50% 增加药剂回复速度，以及 10-50% 增加能量护盾充能速度。</li>
+<li>现有物品不受这些改动影响。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：永恒凝视</b>（Everlasting Gaze）：
+<ul>
+<li><span class="buff">现在提供</span>每秒再生 4-6 生命，以及狂热者之誓（Zealot's Oath）。</li>
+<li><span class="buff">现在提供</span><b>月之祝福</b>（Blessing of Lunaris）技能，消耗能量护盾为你提供冰霜伤害增益；以冰霜技能击中敌人时会召来月神的援助，向敌人降下月光束。</li>
+<li>现有物品不会受这些改动影响。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：被遗忘的守望者</b>（Forgotten Warden）：
+<ul>
+<li>现在拥有 <span class="nerf">150-200%</span> 增加闪避与能量护盾（原 <span class="old">200-300%</span>）。现有物品可使用神圣石更新。</li>
+<li>灵容器召唤物（Spirit Vessel Minions）<span class="buff">现在可以</span>如同玩家一般触发重击与战吼效果（尤其是熔岩裂隙与大地破碎）。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：幽暗之形</b>（Gloomform）：
+<ul>
+<li><span class="nerf">不再拥有</span>“静止时生成烟雾云”。</li>
+<li><span class="buff">现在提供</span> 100-150% 增加闪避与能量护盾（原 <span class="old">100-150% 增加闪避值</span>），此改动影响该传奇物品的现有版本。</li>
+<li><span class="buff">现在提供</span>你周围领域内的敌人被致盲。</li>
+<li><span class="buff">现在还提供</span>冲刺时闪避值翻倍，并新增<b>暗影幻象</b>（Shadow Illusion）技能。激活期间，该技能会在你翻滚闪避时生成一个短暂的幽影。以此方式生成的幽影拥有 1 点生命，若被敌人击中摧毁则会触发爆炸。你在冲刺时被击中也会触发同样的爆炸。</li>
+</ul>
+</li>
+<li><b>重做传奇物品：希内科拉的视野</b>（Hinekora's Sight）：
+<ul>
+<li>现在提供 <span class="buff">+500-1000</span> 命中值（原 <span class="old">300-600</span>）与 <span class="buff">+500-1000</span> 闪避值（原 <span class="old">300-600</span>）。现有物品可用神圣石升级。</li>
+<li><span class="nerf">不再提供</span>“未来往昔”（Future-Past）技能，<span class="buff">现在拥有</span>攻击命定暴击（Inevitable Attack Critical Hits）。现有物品不会获得这些改动。</li>
+</ul>
+</li>
+</ul>
+
+<ul class="pn">
+<li><b>重做传奇物品：冰墓</b>（Icetomb）：<ul>
+<li><span class="nerf">不再提供相当于你最大魔力 10-18% 的荆棘伤害</span>。</li>
+<li><span class="buff">现在提供 120-160% 提高的护甲与能量护盾，以及 +60-100 最大魔力</span>。</li>
+<li><span class="buff">现在还提供<b>极地墓穴</b>（Arctic Tomb）技能</span>，让你以冰封屏障保护自己，最多可积累 10 层。每层为你提供 10% 更多护甲；被击中时屏障破碎，在你周围引发冰霜爆炸。现有物品不受此改动影响。</li>
+<li>此外还提供 <span class="buff">+75%</span> 冰霜抗性（原 <span class="old">30-40%</span>），现有物品可用神圣石获得该新数值。</li>
+</ul></li>
+<li><b>重做传奇物品：怠惰之手</b>（Idle Hands）：<ul>
+<li><span class="buff">现在还提供<b>怠惰之手</b>技能</span>。激活期间，你的双手将自行其是，定期创造出你自己的<b>傀儡</b>，从你的第一个有效武器组施放你的一个法术。你的傀儡每施放一个不同的法术，你便获得一层可叠加的增益，提高你的技能速度。傀儡只能施放你可施放的、造成伤害、非吟唱、非增益且无冷却的法术。</li>
+<li>现在在满魔力时提供 <span class="buff">12%</span> 提高的技能速度，<span class="nerf">不再提供满魔力时 25% 提高的攻击速度</span>。</li>
+</ul></li>
+<li><b>重做传奇物品：蕴火</b>（Igniferis）：<ul>
+<li>现在提供：每 4 秒，每有 <span class="buff">0.5 点</span>来自再生的每秒生命回复，便回复 <span class="buff">4 点</span>生命（原每 <span class="old">0.2 点</span>回复 <span class="old">1 点</span>）。此改动影响现有版本的该传奇物品。</li>
+<li><span class="buff">现在提供<b>温暖</b>（Warmth）技能</span>，这是一个免费的持续光环，为你和附近友军提供生命再生、生命回补、魔力回补与回补速度。</li>
+</ul></li>
+<li><b>重做传奇物品：炼狱之扣</b>（Infernoclasp）：<ul>
+<li>已更名为<b>熔岩信条</b>（Molten Tenet），并可再次获得。</li>
+<li><span class="buff">现在提供 +10-20 力量、25-50% 火焰抗性，以及获得 10% 物理伤害作为额外火焰伤害</span>。</li>
+<li><span class="buff">此外现在还提供：25-50% 的护甲同样作用于火焰伤害；你周围领域内的敌人获得其 10% 物理伤害作为额外火焰伤害；被阻止的火焰伤害的 10% 作为生命回补</span>。</li>
+<li>现有版本的该传奇物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：龙骨拖刑</b>（Keelhaul）：<ul>
+<li>现在提供：生命药剂每秒获得 <span class="buff">1-2</span> 点充能（原每秒 <span class="old">0.25</span> 点），魔力药剂每秒获得 <span class="buff">1-2</span> 点充能（原每秒 <span class="old">0.25</span> 点），<span class="nerf">50% 降低的生命药剂回复率</span>，以及 <span class="nerf">50% 降低的魔力药剂回复率</span>。</li>
+<li><span class="buff">现在拥有：使用药剂时对附近敌人触发<b>喷泉</b>（Geyser）技能</span>，该技能创造一道水柱，以冰冻的冰霜伤害击中敌人。</li>
+</ul></li>
+<li><b>重做传奇物品：御林铁卫</b>（Kingsguard）：<ul>
+<li>已更名为<b>刺骨狂风</b>（The Biting Gale）。</li>
+<li><span class="buff">现在提供 70-100% 提高的护甲、+60-80 最大生命、10-15% 全元素抗性，以及在你拥有耐力球时偏转你受到的所有击中</span>，<span class="nerf">-10% 偏转所阻止的伤害量</span>，并在你受到被偏转击中的伤害时失去 1 个耐力球。</li>
+</ul></li>
+<li><b>重做传奇物品：生命之枝</b>（Lifesprig）：<ul>
+<li><span class="nerf">不再拥有：施放法术时偷取 1% 最大生命</span>。</li>
+<li><span class="buff">现在提供：若你近期使用过法术，每秒回复 (5-10) 生命</span>。</li>
+<li><span class="buff">现在提供：消耗 200 魔力后，你的下一个植物技能将变为<b>过度生长</b></span>。</li>
+</ul></li>
+<li><b>重做传奇物品：利古里姆护符</b>（Ligurium Talisman）：<ul>
+<li><span class="buff">现在拥有<b>自我牺牲</b>（Self Sacrifice）技能</span>，让你牺牲自己的生命，并将其中更多部分以能量护盾的形式回复。此改动不影响现有物品。</li>
+</ul></li>
+<li><b>重做传奇物品：星云之锁</b>（Nebuloch）：<ul>
+<li><span class="buff">不再拥有：若攻击能够造成暴击则消耗 1 个耐力球</span>。</li>
+<li>现在会消耗 1 个耐力球，获得相当于伤害 150% 的额外混沌伤害，并且现在拥有 <span class="buff">40-75%</span> 提高的暴击率。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：夜鳞</b>（Nightscale）：<ul>
+<li><span class="buff">现在提供<b>海妖之鳞</b>（Siren's Scales）技能</span>，这是一个持续增益，激活期间消耗魔力并降低你受到的物理与冰霜伤害。</li>
+<li><span class="buff">不再拥有：若你近期未造成暴击则无法回复魔力</span>。</li>
+<li>现在提供：若你近期造成过暴击，<span class="nerf">100%</span> 提高的魔力回复率（原 <span class="old">150%</span>），以及 <span class="nerf">30-40%</span> 提高的暴击率（原 <span class="old">30-50%</span>）。如果你真的想，可以用神圣石更新现有物品上的数值。</li>
+</ul></li>
+<li><b>重做传奇物品：实用主义</b>（Pragmatism）：<ul>
+<li>现在出现在<b>马吉板甲</b>（Maji Platemail）基底类型上。</li>
+<li>现在拥有 <span class="nerf">200-260%</span> 提高的护甲与闪避（原 <span class="old">200-300%</span>）。</li>
+<li>现在拥有 <span class="buff">+17%</span> 混沌抗性（原 <span class="old">-17%</span> 混沌抗性）。</li>
+<li><span class="buff">现在还拥有 +1-3 个符咒栏位</span>。</li>
+<li><span class="nerf">不再拥有"符咒不消耗充能"</span>。现在拥有<span class="nerf">"符咒无法使用"</span>，并根据你的符咒提供<b>荒野赋能</b>（Wildwood Empowerment）加成。荒野赋能加成是与每个已装备符咒绑定的增益，其中也包含传奇符咒的独特加成。</li>
+</ul></li>
+<li><b>重做传奇物品：奥伯恩的堡垒</b>（Obern's Bastion）：<ul>
+<li><span class="buff">现在还提供<b>光之堡垒</b>（Bastion of Light）技能</span>。静止不动时，光之堡垒开始充能。充能完毕后，会在你脚下放置<b>圣化地面</b>并给予<b>光之堡垒</b>增益，提供生命再生、移动速度、元素异常状态免疫与轻度晕眩免疫。</li>
+</ul></li>
+<li><b>重做传奇物品：万魔之殿</b>（Pandemonius）：<ul>
+<li><span class="buff">现在提供<b>冰之心</b>（Heart of Ice）技能</span>，使你周围领域内的敌人受到冰缓。</li>
+<li><span class="buff">现在提供：对冰冻敌人的击中将其怪物元素抗性数值视为倒转；击中时使受到冰缓的敌人致盲；以及 50-100% 冰霜抗性</span>。</li>
+<li>现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：能量之履</b>（Powertread）：<ul>
+<li><span class="buff">现在提供：残迹有 20% 几率改为暴击球残迹</span>。</li>
+<li><span class="buff">现在提供<b>力量脉线</b>（Power Leylines）技能</span>，让你能看到地面上强大的脉线，站在其上即可获得暴击球。</li>
+<li><span class="nerf">不再提供每个暴击球 12% 提高的暴击伤害加成</span>。</li>
+<li>现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：夸特尔的蜕皮</b>（Quatl's Molt）：<ul>
+<li><span class="buff">现在提供<b>持蛇者</b>（Serpent Bearer）技能</span>。激活期间，该技能在你冲刺时储存毒素。冲刺结束时触发该技能，释放储存的毒素，伤害你周围的敌人并对其施加<b>坏死毒性</b>。</li>
+<li>此外还提供 <span class="buff">+17-31%</span> 混沌抗性（原 <span class="old">+17-23%</span>）。现有版本的该传奇物品可以尝试用神圣石获得更好的混沌抗性数值，但无法获得新技能。</li>
+</ul></li>
+<li><b>重做传奇物品：光辉之悲</b>（Radiant Grief）：<ul>
+<li>现在提供 <span class="buff">+25-35%</span> 火焰抗性（原 <span class="old">15-25%</span>），现有物品可用神圣石升级。</li>
+<li><span class="buff">现在提供：对光照半径的提高与降低也作用于点燃幅度，以及 +30-50 最大生命</span>。</li>
+<li><span class="nerf">不再拥有：你周围领域内的敌人如同被造成 200 点基础火焰伤害般被点燃</span>。</li>
+<li><span class="buff">现在提供<b>光辉</b>（Radiance）技能</span>，点燃一片区域内的敌人，且对光照半径的提高也作用于光辉技能的范围。将其做成技能的目的是让点燃能够随等级提高而成长，并可以镶嵌辅助宝石。</li>
+<li><span class="nerf">光辉之悲的符文大师（Runemastered）维里西姆升级不再提供 30-50% 提高的点燃幅度</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：脆弱圆刃</b>（Rondel of Fragility）：<ul>
+<li>现在提供 <span class="nerf">10%</span> 提高的技能速度（原 <span class="old">15-30%</span>）、<span class="nerf">12-15%</span> 提高的暴击率（原 <span class="old">20-30%</span>）、<span class="nerf">20-30%</span> 提高的伤害（原 <span class="old">30-50%</span>），以及 <span class="buff">-10%</span> 全元素抗性（原 <span class="old">-30%</span>）。</li>
+<li><span class="buff">现在提供<b>赋能勋章</b>（Empower Medallion）技能</span>，给予一层可叠加的增益，提高该护符上词缀的效果。</li>
+<li>现有物品可用神圣石更新为新数值。</li>
+</ul></li>
+<li><b>重做传奇物品：蛇之卵</b>（Serpent's Egg）：<ul>
+<li>掉落时现在正在孵化一个新词缀。在装备该护符期间击杀 1000 只怪物后，它将会孵化。遗憾的是，现有物品将保持无法孵化。</li>
+</ul></li>
+<li><b>重做传奇物品：稳足印记</b>（Surefooted Sigil）：<ul>
+<li>现在提供 <span class="buff">+10-15</span> 敏捷（原 <span class="old">+5-15</span>），现有物品可用神圣石更新。</li>
+<li><span class="buff">现在提供：跃入空中的技能会在你落地时给予<b>敏捷</b></span>。敏捷是暂时给予你冲刺效果的增益。</li>
+</ul></li>
+<li><b>重做传奇物品：拉兹瓦尔之石</b>（Stone of Lazhwar）：<ul>
+<li><span class="buff">现在提供 20-30% 提高的魔力消耗效率，以及每 10% 最大魔力提供 +5% 格挡率</span>，此外<span class="nerf">格挡时失去 5% 最大魔力</span>。</li>
+<li><span class="nerf">不再拥有：持握聚焦物时 +15-25% 格挡率</span>。</li>
+<li>这些改动不影响现有物品。</li>
+</ul></li>
+<li><b>重做传奇物品：践踏之趾</b>（Trampletoe）：<ul>
+<li>对被击杀敌人 2 米内的敌人造成 30% 过量伤害的效果<span class="nerf">不再随你的伤害词缀缩放</span>（因为它已由原始击中缩放）。</li>
+<li>现在造成的伤害与过量击杀的击中所造成的伤害成比例（而非始终造成物理伤害），此改动影响现有物品。</li>
+<li>现在提供 <span class="buff">20%</span> 提高的移动速度（原 <span class="old">15%</span>），现有版本的该传奇物品可用神圣石更新为新数值。</li>
+</ul></li>
+<li><b>重做传奇物品：舞动蜃景</b>（The Dancing Mirage）：<ul>
+<li><span class="buff">现在提供<b>舞动蜃景</b>技能</span>，让你回溯足迹，传送到你过去所在的位置并获得 10 层<b>顺风</b>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：无尽追逐</b>（The Infinite Pursuit）：<ul>
+<li><span class="buff">现在提供<b>骨矛场</b>（Bonespear Field）技能</span>，践踏地面，在你前方从地下迸出一片骨矛。骨矛会留存一段时间，或在敌人触碰时爆炸，对其造成伤害、致残与穿刺。</li>
+<li><span class="buff">现在提供 10-20% 提高的危险物暴击率、50% 提高的危险物暴击伤害加成</span>，以及 <span class="buff">15%</span> 移动速度（原 <span class="old">10%</span>）。现有版本的该传奇物品可用神圣石更新为新移动速度数值。</li>
+<li><span class="buff">这双靴子不再提供"被击中时受到异常状态影响的几率提高"</span>，也<span class="nerf">不再提供"受到异常状态影响时 25% 提高的移动速度"</span>。</li>
+</ul></li>
+<li><b>重做传奇物品：雷鸣之步</b>（Thunderstep）：<ul>
+<li>可再次获得。</li>
+<li><span class="buff">现在拥有 80-100% 提高的闪避值、15-25% 提高的移动速度、+10-15 敏捷，以及 +30-50% 闪电抗性</span>。</li>
+<li><span class="buff">现在提供<b>雷鸣冲击</b>（Thunderous Impact）技能</span>，且跃入空中的技能会在你落地时触发雷鸣冲击。雷鸣冲击以雷霆之力砸击地面，造成不基于你装备武器的攻击伤害，并在该区域留下<b>感电地面</b>。现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：破潮者</b>（Tidebreaker）：<ul>
+<li>现在拥有 <span class="buff">140-180%</span> 提高的物理伤害（原 <span class="old">120-150%</span>），现有物品可用神圣石更新为新数值。</li>
+<li><span class="buff">此外现在还提供<b>锚落</b>（Anchor Drop）技能</span>：在对稀有或传奇敌人造成重度晕眩后，你会得到<b>盐水之王</b>的协助，一柄巨大的锚从天空落下砸向你的目标，短暂延迟后砸入地面，造成巨大伤害并碾压你的敌人。</li>
+</ul></li>
+<li><b>重做传奇物品：泰坦腐朽重甲</b>（Titanrot Cataphract）：<ul>
+<li><span class="buff">现在提供：无法被轻度晕眩，以及<b>石之守护</b>（Stone Ward）技能</span>——在你阻止伤害时积累石头，积累足够后将石头塑成你自己的铠甲，在一段时间内为你提供守护。现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：不朽脐带</b>（Umbilicus Immortalis）：<ul>
+<li><span class="buff">不再拥有"30-40% 降低的药剂效果持续时间"</span>，也<span class="nerf">不再拥有"20-30% 提高的药剂充能获取"或"受生命药剂影响时召唤物无法死亡"</span>。</li>
+<li><span class="buff">现在拥有：召唤物有 20-30% 提高的最大生命，不死召唤物无法被击杀</span>，以及<span class="nerf">不死召唤物每缺失 5% 最大生命便造成 5% 更少伤害</span>。</li>
+<li><span class="buff">此外现在还拥有 +20-30 智力、你的生命药剂也作用于你的召唤物，以及生命药剂每秒获得 0.5 点充能</span>。</li>
+<li>现在出现在<b>生皮腰带</b>（Rawhide Belt）基底类型上。</li>
+<li>现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重做传奇物品：风啸</b>（Windscream）：<ul>
+<li>现在提供 <span class="buff">15-20%</span> 移动速度（原 <span class="old">10-20%</span>），现有物品可用神圣石更新。</li>
+<li><span class="buff">现在提供<b>灾厄低语</b>（Whispers of Doom）</span>。</li>
+</ul></li>
+<li><b>重做传奇物品：索弗斯之血</b>（Xoph's Blood）：<ul>
+<li><span class="buff">现在提供<b>火焰化身</b>，以及 10-20% 的非火焰伤害作为火焰伤害承受</span>。现有物品不会获得这些改动。</li>
+</ul></li>
+<li><b>重做传奇物品：泽菲的斗篷</b>（Zerphi's Serape）：<ul>
+<li>现在出现在<b>折磨夹克</b>（Torment Jacket）基底类型上，需求等级 65。</li>
+<li><span class="buff">现在提供 210-270% 提高的闪避与能量护盾，生命再生可以使生命溢出</span>，以及 <span class="nerf">-50 至 0% 更少的生命再生率</span>。</li>
+<li><span class="nerf">此外现在还提供：拥有灵魂时每秒失去 1% 生命</span>，<span class="buff">每个灵魂提供 2-4% 提高的生命再生率，以及<b>噬魂者</b></span>。</li>
+<li>现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：阿多尼亚的自我</b>（Adonia's Ego）：<ul>
+<li><b>力量巅峰</b>（The Pinnacle of Power）技能现在基础持续时间为 12 秒（原为每消耗一个暴击球 5 秒）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：自永恒</b>（Ab Aeterno）：<ul>
+<li>现在提供 <span class="buff">30%</span> 移动速度（原 <span class="old">15-30%</span>）。现有版本的该传奇物品可用神圣石更新为新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：阿拉卡利的赠礼</b>（Arakaali's Gift）：<ul>
+<li>现在提供：使用时回复相当于魔力药剂回复量 <span class="buff">40-60%</span> 的生命（原 <span class="old">15-20%</span>）。现有版本的该传奇物品可用神圣石更新。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：阿兹里的敏锐</b>（Atziri's Acuity）：<ul>
+<li>不再能拥有"击中时流血几率"的变异词缀，其已被替换为提供 30-50% 提高的你施加的流血幅度的变异词缀。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：阿兹里的蔑视</b>（Atziri's Contempt）：<ul>
+<li>由阿兹里的蔑视传奇长矛提供的<b>碎裂恶意</b>（Shattering Spite）：现在拥有 <span class="nerf">0.45 秒</span>附加攻击时间（原 <span class="old">0.35 秒</span>总攻击时间）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：阿兹里的统治</b>（Atziri's Rule）：<ul>
+<li><b>折射之镜</b>技能<span class="nerf">不再能通过击碎镜子创造额外投射物</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：黑焰</b>（Blackflame）：<ul>
+<li>现在拥有：你施加的<b>凋零</b>也会提高承受的<span class="nerf">火焰击中伤害</span>（原为提高承受的<span class="old">所有火焰伤害</span>）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：鬃毛野猪</b>（Bristleboar）：<ul>
+<li><span class="nerf">不再提供每秒回复 3-5 生命</span>。</li>
+<li><span class="buff">现在提供 +15-20 最大怒气，以及怒气每秒回复 1 点生命</span>。</li>
+<li><span class="buff">此外现在拥有：被敌人暴击时获得 30 点怒气</span>（原 <span class="old">+10</span>），现有版本的该传奇物品可用神圣石更新为新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：卡迪罗的赌局</b>（Cadiro's Gambit）：<ul>
+<li>现在拥有：<b>渐强箭</b>额外连锁 6 次（原为额外连锁 6 次，且每连锁一次造成 <span class="old">60% 提高的伤害</span>，<span class="nerf">该增伤已被移除</span>）。</li>
+<li>现在拥有：<b>钻石箭</b>的暴击率变为幸运，并具有 60% 提高的暴击伤害加成（原为<b>钻石箭</b>的所有击中均为暴击，并具有 60% 提高的暴击伤害加成）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：杀戮之心</b>（Carnage Heart）：<ul>
+<li>现在提供 <span class="buff">25% 物理攻击伤害偷取为生命</span>，<span class="nerf">不再提供 100-200% 提高的生命偷取量</span>。现有物品不受这些改动影响。</li>
+<li>现在提供：偷取期间获得 <span class="buff">50%</span> 伤害（原 <span class="old">25-50%</span>）。可用神圣石在现有物品上获得新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：红日之冕</b>（Corona of the Red Sun）：<ul>
+<li><span class="nerf">不再提供命中值</span>。</li>
+<li><span class="buff">现在提供 40-60% 提高的护甲、对点燃敌人偷取 5-15% 物理攻击伤害为生命，且生命偷取同时基于火焰伤害与物理伤害进行回复</span>。现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：懦夫遗产</b>（Coward's Legacy）：<ul>
+<li><span class="buff">现在提供 5% 提高的移动速度、你被绝望诅咒，且你被视为处于低生命状态</span>（原为最大生命 75% 或以下时）。现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：忠诚敕令</b>（Decree of Loyalty）：<ul>
+<li>现在拥有 <span class="nerf">100-200%</span> 提高的护甲与能量护盾（原 <span class="old">200-300%</span>）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：多德雷的任期</b>（Doedre's Tenure）：<ul>
+<li>现在法术的施法总时间 <span class="nerf">+0.1 秒</span>（原为 <span class="old">15-25% 降低的施法速度</span>）。现有版本的手套不受影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：多里亚尼的原型</b>（Doryani's Prototype）：<ul>
+<li><span class="nerf">现在还会提供 -20 至 -40% 闪电抗性</span>。现有物品不受此改动影响。</li>
+<li><span class="nerf">不再能获得提供闪电抗性的培育词缀</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：埃迪恩的獠牙</b>（Edyrn's Tusks）：<ul>
+<li><span class="buff">现在提供：冲刺时无法被重度晕眩，以及被野猪之灵附身</span>。</li>
+<li><span class="nerf">不再拥有：你身上减益的减速强度降低 50%</span>。</li>
+<li><span class="nerf">不再提供 50% 几率在击中时造成流血</span>。</li>
+<li>现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：帝国之握</b>（Empire's Grasp）：<ul>
+<li><span class="nerf">不再提供 10-20% 提高的全局物理伤害</span>。</li>
+<li><span class="buff">现在提供：在敌人处于完全破甲时将其击退，会对其施加<b>碎裂护甲</b>（Sundered Armour）</span>。现有物品不会获得这些改动。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：拥抱黎明</b>（Enfolding Dawn）：<ul>
+<li><span class="buff">现在提供 +10-20%</span> 全元素抗性（原 <span class="old">+5-15%</span>）。现有物品可用神圣石强化。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：艾佐麦特之峰</b>（Ezomyte Peak）：<ul>
+<li><span class="buff">现在提供 +100-160 晕眩阈值，以及 15-25%</span> 提高的范围效果（原 <span class="old">10-20%</span>）。可用神圣石在现有物品上获得新的范围效果数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：狐影</b>（Foxshade）：<ul>
+<li><span class="buff">现在在满生命时提供 20%</span> 提高的移动速度（原 <span class="old">10%</span>），以及 <span class="buff">+80-120</span> 闪避值（原 <span class="old">+50-70</span>）。可用神圣石在现有物品上更新为新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：君王之怒</b>（Fury of the King）：<ul>
+<li><b>熔岩崩击</b>（Molten Crash）技能现在拥有 <span class="nerf">0.65 秒</span>附加攻击时间（原 <span class="old">0.55 秒</span>总攻击时间）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：发光虫群</b>（Glowswarm）：<ul>
+<li><span class="buff">现在提供：魔力药剂每秒获得 0.3-0.5 点充能</span>（原 <span class="old">0.17-0.25</span>）。现有物品可用神圣石升级。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：眼之引导掌</b>（Guiding Palm of the Eye）：<ul>
+<li>现在具有 <span class="nerf">50% 降低的灵</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：心之引导掌</b>（Guiding Palm of the Heart）：<ul>
+<li>现在具有 <span class="nerf">50% 降低的灵</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：意之引导掌</b>（Guiding Palm of the Mind）：<ul>
+<li>现在具有 <span class="nerf">50% 降低的灵</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：猎首</b>（Headhunter）：<ul>
+<li>现在拥有 <span class="nerf">+10-20</span> 力量（原 <span class="old">+20-40</span>），以及 <span class="nerf">+10-20</span> 敏捷（原 <span class="old">20-40</span>）。现有物品可以用神圣石变得更差。</li>
+<li><span class="buff">腐化<b>猎首</b>传奇腰带时现在有几率给予特殊的腐化附魔，使某个特定的被偷取词缀被替换为另一个特定的词缀</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：铁握</b>（Irongrasp）：<ul>
+<li>现在提供 <span class="buff">+100</span> 力量（原 <span class="old">+20-30</span>）。现有物品可用神圣石强化。</li>
+<li>现在出现在<b>骑士护甲</b>（Knight Armour）基底类型上，需求等级 45。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：冰牙之轨</b>（Icefang's Orbit）：<ul>
+<li><span class="nerf">不再拥有 10-20% 几率在击中时造成中毒</span>，<span class="buff">现在拥有 25-35% 提高的你施加的中毒幅度</span>。现有物品可用神圣石更新为新的中毒幅度数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：无瑕皈依</b>（Immaculate Adherence）：<ul>
+<li>神性回复速度现在为基础神性的 <span class="nerf">8%</span>（原 <span class="old">25%</span>），且现在提供每装备一件腐化物品 <span class="nerf">50%</span> 降低的最大神性（原 <span class="old">20%</span>）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：电弧守护者</b>（Keeper of the Arc）：<ul>
+<li><span class="nerf">不再拥有：受到击中伤害降低 40%，或受到伤害降低 40%，每 5 秒交替一次</span>。</li>
+<li>现在提供<b>符文涌入</b>（Runic Influx）：受到击中伤害降低 40%，在 10 秒内逐渐降低至 10%，随后再逐渐回升至 40%；同时使受到的持续伤害降低 10%，在 10 秒内逐渐提升至 40%，随后再逐渐回落。</li>
+</ul></li>
+</ul>
+
+<ul class="pn">
+<li><b>重新平衡传奇物品：煞风景</b>（Killjoy）：<ul>
+<li>现在出现在<b>扣带裹手</b>（Buckled Wraps）基底类型上，需求等级 <span class="nerf">45</span>（原 <span class="old">16</span>），并新增"每击杀一个敌人获得 25-35 生命"，这些改动不影响现有物品。</li>
+<li>现在拥有 <span class="buff">70-100%</span> 提高的闪避与能量护盾（原 <span class="old">30-60%</span>），现在拥有 <span class="buff">60-90</span> 最大生命（原 <span class="old">30-50</span>）。现有物品可用神圣石更新为这些新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：军团之步</b>（Legionstride）：<ul>
+<li><span class="buff">现在提供冲刺时 20% 提高的移动速度，以及冲刺时 100% 提高的格挡率</span>。现有物品不受这些改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：最后的哀歌</b>（The Last Lament）：<ul>
+<li><b>安魂曲</b>（Requiem）<span class="buff">不再有魔力消耗</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：利古里姆护符</b>（Ligurium Talisman）：<ul>
+<li>利古里姆护符传奇护符现在是一件<b>瓦尔传奇物品</b>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：阈限线圈</b>（Liminal Coil）：<ul>
+<li><b>盘绕箭</b>（Coiling Bolts）技能现在基础暴击率为 <span class="buff">9%</span>（原 <span class="old">7%</span>）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：梅吉诺德的腰带</b>（Meginord's Girdle）：<ul>
+<li>现在需求等级 40，这不影响现有物品。</li>
+<li>现在提供 <span class="buff">30-45%</span> 冰霜抗性（原 <span class="old">+10-15%</span>），现有物品可用神圣石升级。</li>
+<li><span class="buff">现在提供：生命药剂期间每秒获得 10 点荣耀；若你至少有 200 力量，生命药剂结束时获得 5-30 点怒气</span>。现有物品不会拥有这些词缀。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：消融漩涡</b>（Melting Maelstrom）：<ul>
+<li><span class="nerf">现在同一时间只能有一个药剂效果生效</span>（原为无限制）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：午夜之辫</b>（Midnight Braid）：<ul>
+<li>现在出现在<b>亚麻腰带</b>（Linen Belt）基底类型上，并提供使用魔力药剂时获得<b>奥术涌动</b>。现有物品不受这些改动影响。</li>
+<li>现在提供 <span class="buff">+10-15%</span> 全元素抗性（原 <span class="old">+5-10</span>），现有物品可用神圣石升级。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：米里斯之妻</b>（Myris Uxor）：<ul>
+<li><span class="buff">现在提供<b>处刑者</b>增益</span>，提供 100% 提高的斩杀阈值，以及对低生命敌人的伤害。</li>
+<li><span class="nerf">不再提供 100% 提高的斩杀阈值</span>。这些改动不影响现有物品。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：夜幕</b>（Nightfall）：<ul>
+<li><b>翱翔午夜</b>（Soaring Midnight）技能现在基础消耗为 0，意味着它可以随其他来源的基础消耗而成长。<b>拥抱坠落</b>（Embrace the Fall）不受此改动影响。</li>
+<li>翱翔午夜的<b>拥抱坠落</b>现在拥有 <span class="nerf">1.5 秒</span>基础攻击时间（原 <span class="old">0.6 秒</span>基础攻击时间与 <span class="old">0.6 秒</span>总攻击时间）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：奥尔罗斯的决心</b>（Olroth's Resolve）：<ul>
+<li><span class="nerf">不再拥有：效果期间每秒回复 2.5-5% 最大符文护盾，或效果结束时获得相当于当前符文护盾的守护，持续 10 秒</span>。</li>
+<li>现在拥有：效果结束时失去 50% 当前符文护盾，以获得该数值 200% 的守护，持续 10 秒。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：梦者之掌</b>（Palm of the Dreamer）：<ul>
+<li>现在具有 <span class="nerf">100% 降低的灵</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：救赎</b>（Redemption）：<ul>
+<li>现在拥有：每使用 <span class="buff">1-2 次</span>手雷技能获得 1 层<b>爆破节奏</b>（原每 <span class="old">2-3 次</span>）。现有物品可用神圣石更新为新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：红焰导管</b>（Redflare Conduit）：<ul>
+<li><span class="buff">现在提供 80-100% 提高的闪避与能量护盾，以及 +3 最大暴击球</span>。现有物品不受这些改动影响。</li>
+<li><span class="buff">瓦尔培育石不再能移除"达到最大暴击球时失去所有暴击球"的词缀</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：崇敬树脂</b>（Revered Resin）：<ul>
+<li>现在提供：生命药剂每秒获得 <span class="buff">0.3-0.5</span> 点充能（原 <span class="old">0.17-0.25</span>）。现有物品可用神圣石升级。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：游侠骑士</b>（The Knight-errant）：<ul>
+<li><span class="nerf">不再提供<b>钢铁反射</b></span>。</li>
+<li><span class="buff">现在每行进 1 米提供 1 点<b>勇气</b></span>。</li>
+<li>勇气取代怒气，每点提供 1% 更多护甲与闪避，最高 40%。此外现在还拥有：每 5 秒交替：100% 提高的护甲、100% 提高的闪避值，以及 +30-50 晕眩与异常状态阈值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：拉斯皮斯之球</b>（Rathpith Globe）：<ul>
+<li>现在提供：非吟唱技能每 100 最大生命提供 <span class="nerf">1%</span> 提高的法术暴击率（原 <span class="old">3%</span>），非吟唱技能每 100 最大生命造成 <span class="buff">7%</span> 提高的法术伤害（原 <span class="old">6%</span>）。描述已更新以明确其提供的是提高的法术暴击率与提高的法术伤害，这不是功能性改动。</li>
+<li>以下词缀已加入瓦尔培育石池：每秒失去 4% 最大生命、每 100 最大生命提供 7% 提高的持续伤害、每 100 最大生命提供 3% 提高的施加腐朽；每秒失去 4% 最大生命、你的召唤物每 100 最大生命提供 2% 提高的暴击率、你的召唤物每 100 最大生命提供 7% 提高的伤害。</li>
+<li><span class="nerf">以下词缀已从瓦尔培育石池中移除：非吟唱法术每 100 最大魔力提供 3% 提高的法术暴击率，以及非吟唱法术每 100 最大魔力提供 6% 提高的伤害</span>。</li>
+<li><span class="buff">以下词缀现在视为一个词缀：非吟唱法术额外消耗你 7% 的最大生命、非吟唱技能每 100 最大生命提供 1% 提高的法术暴击率、非吟唱技能每 100 最大生命提供 7% 提高的法术伤害</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：遐想</b>（Reverie）：<ul>
+<li>现在拥有 <span class="nerf">60-70%</span> 更少的生命药剂回复（原 <span class="old">40-60%</span>）。现有物品可用神圣石更新。</li>
+<li><b>恢复仪式</b>（Rite of Restoration）技能现在会列出其上限，此前该上限可被提高但未作说明。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：寻符者之唤</b>（Runeseeker's Call）：<ul>
+<li>现在拥有 <span class="nerf">100%</span> 提高的镶嵌符文效果（原 <span class="old">200%</span>）。</li>
+<li>星辰的回应：<b>小星辰</b>现在基础暴击率为 <span class="buff">11%</span>（原 <span class="old">8</span>），<b>大星辰</b>现在基础暴击率为 <span class="buff">14%</span>（原 <span class="old">12</span>）。在宝石等级 20 时，小星辰现在造成 <span class="buff">245 至 368</span> 物理伤害与 <span class="buff">245 至 368</span> 冰霜伤害（原均为 <span class="old">240 至 361</span>），但现在每级技能成长更低。大星辰现在造成 <span class="nerf">394 至 592</span> 物理伤害与 <span class="nerf">394 至 592</span> 冰霜伤害（原均为 <span class="old">601 至 902</span>），但现在每级技能成长更低。小星辰现在基础范围为 <span class="buff">1 米</span>（原 <span class="old">0.8</span>），大星辰基础范围为 <span class="buff">1.7 米</span>（原 <span class="old">1.4</span>）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：莱斯拉莎之盘</b>（Ryslatha's Coil）：<ul>
+<li>现在拥有 <span class="buff">30%</span> 更少的最低物理攻击伤害（原 <span class="old">30-40%</span>）。如果你真的想，可以用神圣石更新现有物品。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：神圣之焰</b>（Sacred Flame）：<ul>
+<li>现在具有 <span class="nerf">50% 降低的灵</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：灾变之种</b>（Seed of Cataclysm）：<ul>
+<li>现在提供 <span class="nerf">25-40%</span> 提高的法术暴击率（原 <span class="old">30-50%</span>）。可用神圣石在现有物品上获得新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：缠舌</b>（Tangletongue）：<ul>
+<li>现在提供 <span class="nerf">+4-6%</span> 暴击率（原 <span class="old">+5-8%</span>）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：华饰</b>（The Adorned）：<ul>
+<li>现在拥有 13-127% 提高的、含有腐化魔法珠宝的珠宝插槽天赋效果（原 <span class="old">0-150%</span>）。</li>
+<li>现在拥有 <span class="nerf">3-29%</span> 提高的、含有腐化稀有珠宝的珠宝插槽天赋效果（原 <span class="old">0-75%</span>）。</li>
+<li>现有物品可用神圣石更新。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：占卜者</b>（The Auspex）：<ul>
+<li><span class="buff"><b>雾鸦</b>（Mist Raven）现在远比以前更可靠地优先选择可斩杀的敌人，而非不可斩杀的敌人</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：野兽之腹</b>（The Belly of the Beast）：<ul>
+<li><span class="buff">现在还会提供：来自药剂的生命回复可以溢出</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：黄铜穹顶</b>（The Brass Dome）：<ul>
+<li>现在拥有 <span class="nerf">-10 至 -5%</span> 全最大元素抗性（原 <span class="old">-5 至 -1%</span>）。现有版本的该传奇物品可用神圣石更新为新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：受任者</b>（The Ordained）：<ul>
+<li>现在提供 <span class="nerf">+3-7%</span> 基础暴击率（原 <span class="old">+5-8%</span>）。</li>
+<li>现在拥有 <span class="nerf">100-150%</span> 提高的物理伤害（原 <span class="old">150-250%</span>）。</li>
+<li><b>正义降临</b>（Righteous Descent）技能<span class="buff">现在能正确使用有利于跃入空中技能的辅助宝石</span>。现在拥有 <span class="nerf">2.5 秒</span>附加攻击时间（原 <span class="old">2 秒</span>总攻击时间）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：哨兵</b>（The Sentry）：<ul>
+<li><span class="nerf">不再提供命中值</span>。<span class="buff">现在提供：你施加的点燃以每层点燃 10% 更快的速度造成伤害，最多 200%</span>。现有物品不受这些改动影响。</li>
+<li>此外现在还提供 <span class="buff">+20-30%</span> 火焰抗性（原 <span class="old">20%</span>），现有物品可用神圣石获得新数值。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：驯服</b>（The Taming）：<ul>
+<li><span class="nerf">不再拥有"可被元素地面效果强化的风系技能视为被点燃、感电与冰缓地面强化"</span>。</li>
+<li>现在改为拥有：可被元素地面效果强化的风系技能有 25-50% 几率视为被点燃地面强化、25-50% 几率视为被感电地面强化，以及 25-50% 几率视为被冰缓地面强化。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：未生巫妖</b>（The Unborn Lich）：<ul>
+<li>前缀<b>亵渎</b>词缀不再提供 20-30% 几率在击中时造成流血，改为提供 40-50% 提高的钉固累积。</li>
+<li><b>他的污秽涌现</b>（His Foul Emergence）技能不再拥有 +1 秒施法总时间。现在拥有 <span class="nerf">2.4 秒</span>基础施法时间（原 <span class="old">1 秒</span>）。</li>
+<li><b>他的坟墓号令</b>（His Grave Command）技能现在使被束缚的不死召唤物根据你控制的不死召唤物数量获得更多伤害。<span class="buff">被束缚到所创造灵魂水晶上的怪物现在视为不死召唤物</span>。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：树指</b>（Treefingers）：<ul>
+<li><span class="buff">现在提供"忽略主手武器的力量需求"</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：扭曲苍穹</b>（Twisted Empyrean）：<ul>
+<li><b>星生猛攻</b>（Starborn Onslaught）技能现在拥有 <span class="nerf">1.5 秒</span>附加攻击时间（原 <span class="old">1.2 秒</span>总攻击时间）。</li>
+</ul></li>
+<li><b>重新平衡传奇物品：静脉穿刺</b>（Venopuncture）：<ul>
+<li><span class="nerf">不再拥有 10-20% 几率在击中时造成流血</span>。</li>
+<li><span class="buff">现在改为拥有：你以击中杀死的流血敌人会碎裂</span>。现有物品不受此改动影响。</li>
+</ul></li>
+<li>我们将在未来的内容更新中继续重做与重新平衡表现不佳的现有传奇物品。</li>
+<li><span class="buff"><b>自永恒</b>（Ab Aeterno）、<b>Solus Ipse</b> 与 <b>Sine Aequo</b> 的符文大师基底类型均已得到改进</span>。</li>
+<li><b>渡鸦群</b>（Raven's Flock）传奇法杖现在会说明可以加入你群体的渡鸦数量。</li>
+<li><b>黑色徽章</b>（Black Insignia）传奇头盔不再提及被击中时失去所有顺风。这纯粹是描述性改动，因为这是顺风的默认行为。</li>
+<li><b>时之沙</b>（The Sands of Time）传奇胸甲现在拥有<b>沙之闪现</b>（Sand Blink）技能（原为<b>闪现</b>），有 3 次冷却使用次数。这仅是描述与视觉上的改动。</li>
+<li><b>洛拉塔之碎片</b>（Splinter of Lorrata）传奇长矛现在使你施加的中毒变为<b>坏死毒性</b>，<span class="nerf">而不再是允许中毒无限叠加</span>。</li>
+<li><b>挣扎尖啸</b>（Strugglescream）传奇护符现在有几率被腐化为稀有物品。</li>
+<li>传奇物品<b>光辉之悲</b>的符文锻造升级现在名为<b>符文大师蕾丝兜帽</b>（Runemastered Lace Hood，原为 <span class="old">Runeforged Lace Hood</span>）。</li>
+</ul>
+
+<h2 id="player-changes" class="sec">角色改动</h2>
+<ul class="pn">
+<li>调整了战役全程获得的经验值，以减少玩家等级低于所面对怪物等级的情况。</li>
+<li><b>腐化之血（Corrupted Blood）</b>机制已重做。它现在是一种减益，在受到伤害时造成额外的生命损失。默认情况下，玩家或怪物身上可叠加的腐化之血上限为其最大生命的一半。因受到伤害而损失生命时，会移除相当于所损失生命两倍数量的腐化之血。若该次伤害造成的生命损失超过可被移除的腐化之血数量，超出的部分不会被翻倍。过量的生命回复会无害地移除腐化之血。施加腐化之血的命中无法同时移除腐化之血。</li>
+<li>为若干混沌技能新增了一种机制：<b>腐朽</b>。腐朽是由<b>传染</b>、<b>精魄吸取</b>与<b>亵渎仪式</b>等特定混沌技能施加的减益，可被<b>灵魂抽取</b>等与腐朽互动的技能移除。</li>
+<li>某些只对满生命敌人生效的效果，在与朋友（或伙伴、召唤物形态的朋友）一起游玩时体验不佳，因此我们新增了一种机制：<b>开场重击（Opening Blows）</b>。若被命中的敌人在该次命中伤害结算前，生命高于特定阈值，则该次命中被视为开场重击。普通敌人的阈值为 65% 或更高，魔法敌人为 80%，稀有敌人为 90%，传奇敌人为 95%。该新关键词可见于传奇图腾巨棒「马罗希·尔奇（Marohi Erqi）」等物品，它现在拥有“开场重击使敌人重度晕眩”（原为“重度晕眩满生命的敌人”），也可见于毁灭打击（Decimating Strike），其描述现在为“开场重击在命中伤害结算前移除 5% 至 30% 的生命”。</li>
+<li><b>中毒</b>的基础持续时间现在为 <span class="buff">4 秒</span>（原 <span class="old">2 秒</span>）。</li>
+<li>引入了<b>坏死毒性</b>，这是一种特殊的中毒，不计入同时影响一个目标的中毒数量上限（其他方面与普通中毒行为一致）。</li>
+<li><b>毒气云</b>现在始终施加一层坏死毒性，只要目标身处云中该中毒便会持续存在。<span class="nerf">它们不再在目标停留于云中时反复施加新的中毒</span>。一个目标无法同时受到多个毒气云的中毒影响。</li>
+<li><b>流血</b>的基础幅度现在为每秒物理伤害，等于施加该流血的命中在减伤前物理伤害的 <span class="buff">30%</span>（原 <span class="old">15%</span>）。</li>
+<li><b>流血</b>对怪物的基础持续时间现在为 <span class="buff">8 秒</span>（原 <span class="old">5 秒</span>）。玩家与召唤物不受此改动影响。</li>
+<li><b>点燃</b>的基础持续时间现在为 <span class="buff">5 秒</span>（原 <span class="old">4 秒</span>）。</li>
+<li>由<b>野火（Wildfire）</b>辅助的技能及其他类似效果造成的点燃，现在每 <span class="buff">0.5 秒</span>传播一次（此前 <span class="old">1 秒</span>）。</li>
+<li><b>奥术涌动（Arcane Surge）</b>增益现在持续 <span class="buff">8 秒</span>（原 <span class="old">4 秒</span>）。</li>
+<li><span class="nerf"><b>波动（Volatility）</b>增益不再能够获得</span>。其所有来源均已被移除，与之相关的辅助宝石将在登录时被删除。</li>
+<li><b>曝露</b>现在在未另行说明的情况下对元素抗性施加 <span class="buff">-30%</span>（原 <span class="old">-20%</span>）。</li>
+<li>在塞克赫马斯试炼（Trial of the Sekhemas）中，对守护（Ward）造成的伤害<span class="nerf">现在会造成荣誉（Honour）损失</span>。</li>
+<li>你现在的护符栏位上限为 <span class="buff">6 个</span>（原 <span class="old">3 个</span>）。</li>
+<li><b>暴击弱点</b>减益现在提供 <span class="buff">+1% 总暴击命中率</span>（原为 <span class="old">基础暴击命中率</span>），这意味着它不再随命中暴击率的百分比修正而缩放。其默认持续时间现在为 <span class="buff">8 秒</span>（原 <span class="old">4 秒</span>），且最大叠层数现在为 <span class="nerf">10 层</span>（原 <span class="old">20 层</span>）。</li>
+<li>敌人身上的<b>破甲</b>与<b>完全破甲</b>现在基础持续时间为 <span class="buff">15 秒</span>（原 <span class="old">12 秒</span>）。</li>
+<li><b>完全破甲</b>现在使受到的物理伤害提高 <span class="buff">25%</span>（原 <span class="old">20%</span>）。</li>
+<li><b>碎裂护甲</b>现在额外使受到的物理伤害提高 <span class="buff">25%</span>（原 <span class="old">20%</span>）。</li>
+<li><b>穿刺</b>现在更容易施加，且天赋树上新增了可进一步投入穿刺的选项，但默认层数上限现在为 <span class="nerf">20 层</span>（原 <span class="old">60 层</span>）。</li>
+<li>从中毒目标身上抽取穿刺现在会引发爆炸，对目标以及 1.5 米范围内的所有其他目标造成无法缩放的次要物理伤害，数值等于该穿刺所储存的伤害。</li>
+<li>可施加穿刺的命中现在始终不会被用于抽取穿刺。传奇手套「恐惧之拳（Dreadfist）」不再拥有“暴击无法抽取穿刺”词缀，因为该效果现在已是其“暴击施加穿刺”词缀的自动结果。</li>
+<li><b>冻结</b>与<b>钉固</b>现在可以在定身被移除前对敌人多次消耗。默认情况下，普通与魔法敌人的冻结或钉固可被消耗一次，稀有敌人可被消耗两次，传奇怪物三次。以此方式被消耗减益的敌人，在效果被消耗足够次数以完全移除之前，不会获得免疫。此外还有可增加这些效果可被消耗次数的方法。</li>
+<li>针对药剂存在的若干问题进行了改动。主要动机在于我们注意到，投入药剂的角色在首领战中常会出现生命与魔力药剂充能耗尽的情况，导致无法使用技能，只能重生重试（或死亡）。这在游玩并非特别强力的构筑时尤为明显。目标是让对药剂的投入更有意义：大幅提升药剂效力，并提供更好的续航。作为对比，投入药剂充能续航应当与投入生命或魔力偷取是同样优秀的选择。这些改动的具体内容可见于下文的<b>天赋树改动</b>、<b>技能改动</b>、<b>传奇物品改动</b>与<b>物品改动</b>章节。</li>
+<li><b>枯萎（Withered）</b>减益现在使受到的持续伤害提高 <span class="buff">5%</span>，且最多可叠加 <span class="buff">10 次</span>（此前为受到的混沌伤害提高 <span class="old">5%</span>）。</li>
+<li><b>锯齿地面</b>现在基础持续时间为 4 秒。主动技能描述已相应更新，而具有该 4 秒基础持续时间的辅助宝石及其他来源，现在只会说明其会在相应条件下制造锯齿地面。</li>
+<li><b>锯齿地面</b>现在默认使区域内敌人的移动速度降低 <span class="buff">40%</span>。</li>
+<li><b>亡灵执政官（Archon of Undeath）</b>增益现在提供 <span class="nerf">25% 更多亡灵召唤物伤害</span>（原为 <span class="old">召唤物伤害</span>）、<span class="nerf">100% 提高亡灵召唤物指令技能的冷却回复速度</span>（原为 <span class="old">200% 更多指令技能的冷却回复速度</span>），并且临时召唤物技能拥有 100% 更多召唤物上限（未改动）。</li>
+<li><b>连击衰减</b>现在始终在 6 秒后发生，而不再由各技能与辅助宝石单独设定。</li>
+<li>双持时，单次使用中同时以两把武器命中的攻击，现在始终使用两把武器的平均攻击速度。此前各技能之间对此的处理并不一致。在多次使用间交替武器的技能仍使用所使用的那把武器的攻击速度。</li>
+<li>双持时，由武器命中触发的攻击现在统一使用该武器的伤害，其他触发攻击现在统一交替使用两把武器。</li>
+<li>由<b>通行仪式（Rite of the Passage）</b>或玩家身上其他任何来源提供的灵增益已改动。以下是每种灵增益现在提供的内容：</li>
+<li><b>猫头鹰之灵</b>：被猫头鹰之灵附身的玩家拥有 25% 提高的能量护盾回复速度、30% 提高的伤害，并获得 20% 伤害的额外冰霜伤害。玩家还会周期性召唤一只灵体猫头鹰，召唤出造成冻结与冰缓的冰冷龙卷风。</li>
+<li><b>毒蛇之灵</b>：被毒蛇之灵附身的玩家拥有 20% 伤害的额外混沌伤害、50% 提高的你施加的中毒幅度，以及 30% 提高的伤害。玩家还会被灵体蛇群伴随，周期性以造成中毒的混沌伤害打击敌人。</li>
+<li><b>灵长之灵</b>：被灵长之灵附身的玩家拥有 30% 提高的召唤物伤害、+23% 混沌抗性，以及 +3% 最大混沌抗性。玩家还会周期性召唤一群灵体灵长。</li>
+<li><b>熊之灵</b>：被熊之灵附身的玩家拥有 30% 提高的生命回复速度、60% 提高的晕眩阈值、60% 提高的晕眩累积，以及 8% 降低的受到伤害。玩家还会周期性召唤一只灵体熊，使用造成额外晕眩伤害的重击。</li>
+<li><b>野猪之灵</b>：被野猪之灵附身的玩家获得 20% 伤害的额外物理伤害、50% 提高的你施加的流血幅度，以及 8% 降低的受到伤害。玩家还会周期性召唤灵体野猪，它们会爆炸并造成物理伤害且使流血加重。</li>
+<li><b>公牛之灵</b>：被公牛之灵附身的玩家拥有 50% 降低的身上减益的减速效力、60% 提高的元素异常阈值与护甲，以及 8% 降低的受到伤害。玩家还会周期性召唤灵体公牛的践踏奔袭，碾碎敌人。</li>
+<li><b>狼之灵</b>：被狼之灵附身的玩家拥有 10% 提高的技能速度、5% 提高的移动速度，并造成等于所造成命中伤害 10% 的破甲。玩家还会周期性召唤一只灵体狼，使用造成致残的突进攻击。</li>
+<li><b>雄鹿之灵</b>：被雄鹿之灵附身的玩家拥有 +3% 所有最大元素抗性、10% 提高的技能速度、5% 提高的移动速度，并获得 20% 伤害的额外闪电伤害。玩家还会周期性召唤一只灵体雄鹿，召唤造成感电的闪电束。</li>
+<li><b>猫之灵</b>：被猫之灵附身的玩家拥有 60% 提高的闪避值、30% 提高的暴击命中率、10% 提高的技能速度与 5% 提高的移动速度。玩家还会周期性召唤一群肆虐的灵体猫，对低生命敌人造成沉重伤害。</li>
+<li>若引导技能在你未松开输入的情况下结束或被打断，现在只有在你松开并重新按下输入后才会再次使用，而不再在可以时立刻再次使用。<b>招架</b>是该行为的一个例外。</li>
+<li>当你的角色在使用技能后立即转向时，大多数情况下现在会在技能动画末尾平滑转身，而不再在动画结束后直接跳转到新方向。</li>
+<li>技能、辅助宝石与属性描述中大多数“敌人”一词已被替换为“目标”，以说明它们对冰晶或风暴之钟等玩家创造物同样生效。确实只对敌人生效的效果未被改动。</li>
+<li>在少数玩家的威能（Power）具有实际意义的情况下，玩家现在拥有 <span class="nerf">1 点威能</span>（原 <span class="old">5 点</span>）。</li>
+<li><b>伙伴</b>现在拥有独立的复活计时，在 <span class="nerf">15 秒</span>（原 <span class="old">7.5 秒</span>）后复活。非伙伴召唤物仍会在 7.5 秒后复活。</li>
+<li>对现有的危险物技能进行了调整：</li>
+<li><b>危险物</b>现在只能在待发状态下被触发。</li>
+<li><b>危险物</b>的持续时间现在只在待发状态下流逝。</li>
+<li>在持续时间结束时触发的<b>危险物</b>不再忽略预备时间。</li>
+<li>在持续时间结束时触发的<b>危险物</b>重新预备时不再重置该持续时间，这意味着它们在再次预备完成后会立刻触发。</li>
+<li>厘清了多处关于双持行为的措辞，明确指出双持时技能的默认行为是每次攻击交替使用武器，而双持时以两把武器同时命中的技能会进行两次独立的命中，而非一次合并命中。</li>
+<li>玩家的召唤物不再在闲置时偶尔四处移动。</li>
+<li>由于<b>间章（Interludes）</b>被移除，曾在奇玛（Qimah）的七柱地标获得加成的现有角色不再拥有该加成，因为否则将无法更改，可能使部分角色永久保留其永远无法去除的负面效果（来自阿莉玛的耻辱 Alima's Disgrace）。</li>
+</ul>
+
+<h2 id="ascendancy-changes" class="sec">升华改动</h2>
+<ul class="pn">
+<li>各职业升华原有的多选天赋点现在改为以列表形式显示，取代此前的环形选项。已点出这些天赋点的现有角色需要重新选择其选项。</li>
+</ul>
+<h3 id="warbringer">战争使者（Warbringer）</h3>
+<ul class="pn">
+<li>升华天赋<b>龟之护符（Turtle Charm）</b>现在使你承受来自格挡命中的 <span class="buff">15%</span> 伤害（原 <span class="old">20%</span>）。</li>
+<li>升华天赋<b>木墙（Wooden Wall）</b>现在使 <span class="buff">30%</span> 来自命中的伤害在由你承受之前，先由你最近的图腾的生命承受（原 <span class="old">20%</span>）。</li>
+<li>由升华天赋<b>应召而来（Answered Call）</b>赋予的<b>先祖之灵（Ancestral Spirits）</b>技能现在拥有 <span class="buff">额外效果</span>。</li>
+<li><b>先祖玉石投掷者（Ancestral Jadecaster）</b>现在使其钉固的敌人承受 <span class="buff">20%</span> 提高的物理伤害。</li>
+<li><b>先祖玉石巨汉（Ancestral Jade Hulk）</b>现在还会为其战吼所增益的友军提供 <span class="buff">25%</span> 超越几率，使其重击造成余震。</li>
+<li><b>先祖战号（Ancestral Warhorn）</b>现在使其增益的友军以打击造成溅射伤害。</li>
+<li><b>先祖灵龟（Ancestral Spirit Turtle）</b>现在使你在其光环内时每 <span class="buff">6</span> 秒获得一个耐力球。</li>
+<li>提供格挡率提高的小型天赋点，其数值现在为 <span class="buff">8%</span>（原 <span class="old">6%</span>）。</li>
+</ul>
+<h3 id="smith-of-kitava">基塔瓦的铁匠（Smith of Kitava）</h3>
+<ul class="pn">
+<li>由升华天赋<b>熔炉之热（Heat of the Forge）</b>赋予的<b>击中施放火焰法术（Fire Spell on Hit）</b>技能现在在 1-20 级时为插槽内的技能提供 20-400% 提高的伤害。品质现在提供 <span class="buff">0-30%</span> 提高的能量获取（原 <span class="old">0-15%</span>）。</li>
+<li>由升华天赋<b>活体武器（Living Weapon）</b>的<b>具现武器（Manifest Weapon）</b>所具现的武器已被重新锻造，现在造成 <span class="buff">50%</span> 更多伤害。</li>
+</ul>
+<h3 id="titan">泰坦（Titan）</h3>
+<ul class="pn">
+<li>升华天赋<b>破地者（Earthbreaker）</b>现在为你自身使用的重击技能提供 <span class="buff">35%</span> 超越几率，以造成一次额外余震（原 <span class="old">25%</span>）。</li>
+</ul>
+<h3 id="oracle">神谕者（Oracle）</h3>
+<ul class="pn">
+<li>升华天赋<b>内在和谐（Harmony Within）</b>现在还会为图腾所使用的技能提供 <span class="buff">50%</span> 提高的消耗效率。</li>
+<li>由显著天赋<b>既定结局（Forced Outcome）</b>赋予的<b>必然暴击（Inevitable Critical Hits）</b>现在每次未暴击都会使其暴击伤害加成减少 <span class="nerf">50%</span>（原 <span class="old">30%</span>）。</li>
+<li>由<b>未见之路（The Unseen Path）</b>揭示的显著天赋<b>初次蛰刺（First Sting）</b>现在对未被中毒的敌人提供 <span class="buff">50%</span> 中毒几率（原 <span class="old">30%</span>），并且现在对你所施加中毒的目标提供 <span class="nerf">30%</span> 提高的中毒幅度（原 <span class="old">80%</span>）。</li>
+</ul>
+<h3 id="tactician">战术家（Tactician）</h3>
+<ul class="pn">
+<li>升华天赋<b>价高者得（Whoever Pays Best）</b>现在使技能最多可以储存其最大荣耀的 <span class="buff">两倍</span>。它不再提供“你可以放置的战旗数量没有上限”，因为现在这已是标准行为。</li>
+</ul>
+<h3 id="witch-hunter">猎巫者（Witch Hunter）</h3>
+<ul class="pn">
+<li>由升华天赋<b>执迷仪式（Obsessive Rituals）</b>赋予的<b>巫术守护（Sorcery Ward）</b>技能，其屏障现在可承受相当于你护甲与闪避值 30% 的元素伤害，上限为 <span class="nerf">5,000</span>（原 <span class="old">32,000</span>）。</li>
+</ul>
+<h3 id="gemling-legionnaire">宝石军团兵（Gemling Legionnaire）</h3>
+<ul class="pn">
+<li>由升华天赋<b>高级奇术（Advanced Thaumaturgy）</b>赋予的额外品质效果已对以下技能进行更新（数值按 20 品质列出）：
+<ul>
+<li><b>先祖战士图腾</b>：现在每个激活的图腾提供 6% 提高的攻击速度（原 <span class="old">50% 提高的图腾生命</span>）。</li>
+<li><b>极地护甲</b>：现在每阶段提供 <span class="nerf">5%</span> 提高的护甲（原 <span class="old">20%</span>）。</li>
+<li><b>球状闪电</b>：现在有 +10% 几率呈环形发射 8 枚额外投射物（原 <span class="old">30% 更少投射物速度</span>）。</li>
+<li><b>弹幕（Barrage）</b>：现在有 <span class="nerf">10%</span> 几率在使用时不消耗充能（原 <span class="old">20%</span>）。</li>
+<li><b>狂暴（Berserk）</b>：现在 <span class="nerf">+5</span> 最大怒气（原 <span class="old">+8</span>）。</li>
+<li><b>骨笼（Bone Cage）</b>：现在有 20% 更多效果范围（原 <span class="old">40% 更多流血幅度</span>）。</li>
+<li><b>碎骨</b>：现在有 20% 更多效果范围（原 <span class="old">+2 米范围</span>）。</li>
+<li><b>骨暴（Bonestorm）</b>：现在有 60% 更多穿刺幅度（原 <span class="old">20% 几率在使用时不消耗充能</span>）。</li>
+<li><b>荆棘丛（Briarpatch）</b>：现在有 20% 更多效果范围（原 <span class="old">+0.6 米范围</span>）。</li>
+<li><b>暴击时触发</b>：现在增益提供 <span class="nerf">10%</span> 提高的暴击几率（原 <span class="old">20%</span>）。</li>
+<li><b>闪避时触发（Cast on Dodge）</b>：现在增益提供 <span class="nerf">0.5 米</span> 翻滚距离（原 <span class="old">1 米</span>）。</li>
+<li><b>充能长杖（Charged Staff）</b>：现在有 <span class="nerf">10%</span> 几率在使用时不消耗充能（原 <span class="old">20%</span>）。</li>
+<li><b>集束手雷</b>：现在获得 10% 伤害作为冰霜伤害，并获得 10% 伤害作为闪电伤害（原 <span class="old">40% 减少引爆时间</span>）。</li>
+<li><b>导电符文（Conductive Runes）</b>：现在有 20% 更多效果范围（原 <span class="old">+0.6 米范围</span>）。</li>
+<li><b>传染</b>：现在有 <span class="nerf">20%</span> 更多效果范围（原 <span class="old">50%</span>）。</li>
+<li><b>绝望（Despair）</b>：现在有 20% 更多效果范围（原 <span class="old">50% 减少魔力消耗</span>）。</li>
+<li><b>引爆活体（Detonate Living）</b>：现在有 20% 更多效果范围（原 <span class="old">+0.4 米范围</span>）。</li>
+<li><b>余烬齐射（Ember Fusillade）</b>：现在有 40% 更少持续时间，以及 <span class="nerf">25% 更少伤害</span>（原 <span class="old">40% 减少持续时间</span> 和 <span class="old">20% 更少施法速度</span>）。</li>
+<li><b>虚弱</b>：现在有 20% 更多效果范围（原 <span class="old">50% 减少魔力消耗</span>）。</li>
+<li><b>爆裂长矛</b>：现在获得 25% 伤害作为额外火焰伤害（原 <span class="old">20% 几率在使用时不消耗充能</span>）。</li>
+<li><b>冬之眼</b>：现在投射物有 <span class="nerf">20%</span> 几率返回你身边（原 <span class="old">50%</span>）。</li>
+<li><b>落雷</b>：现在有 20% 提高的感电幅度（原 <span class="old">20% 几率不消耗充能</span>）。</li>
+<li><b>野性祈唤（Feral Invocation）</b>：现在有 <span class="nerf">20%</span> 提高的保留效率（原 <span class="old">40%</span>）。</li>
+<li><b>烈焰爆破</b>：现在每阶段有 <span class="nerf">10%</span> 更多伤害性异常幅度（原 <span class="old">40%</span>）。</li>
+<li><b>闪击（Flicker Strike）</b>：现在对满生命的敌人造成 30% 更多伤害（原 <span class="old">20% 几率在使用时不消耗充能</span>）。</li>
+<li><b>冻结印记（Freezing Mark）</b>：现在增益提供 +10% 伤害作为冰霜伤害获得（原 <span class="old">50% 减少魔力消耗</span>）。</li>
+<li><b>冰霜弹（Frostbolt）</b>：现在有 +10% 几率呈环形发射 8 枚额外投射物（原 <span class="old">40% 更多投射物速度</span>）。</li>
+<li><b>冰霜飞镖（Frost Darts）</b>：现在额外分叉 1 次（原 <span class="old">额外分叉 2 次</span>）。</li>
+<li><b>霜焰新星（Frostflame Nova）</b>：现在对冻结敌人造成 <span class="buff">40%</span> 提高的伤害（原 <span class="old">20%</span>）。</li>
+<li><b>冰墙</b>：现在有 <span class="nerf">100%</span> 提高的冰晶生命（原 <span class="old">400%</span>）。</li>
+<li><b>山峦之怒</b>：现在 +3 裂隙上限（原 <span class="old">20% 更多攻击速度</span>）。</li>
+<li><b>冰川弩矢（Glacial Bolt）</b>：现在有 20% 更多效果范围（原 <span class="old">+1 米范围</span>）。</li>
+<li><b>冰川瀑布</b>：现在有 20% 更多效果范围（原 <span class="old">20% 更多攻击速度</span>）。</li>
+<li><b>冰川长枪</b>：现在获得 25% 伤害作为额外冰霜伤害（原 <span class="old">20% 几率在使用时不消耗充能</span>）。</li>
+<li><b>冰雹弹（Hailstorm Rounds）</b>：现在有 40% 更多冻结持续时间（原 <span class="old">穿透 60% 冰霜抗性</span>）。</li>
+<li><b>神之锤</b>：现在技能有 <span class="nerf">20%</span> 几率不消耗荣耀（原 <span class="old">50%</span>）。</li>
+<li><b>查尤拉之手</b>：现在获得 20% 伤害作为混沌伤害（原 <span class="old">50% 减少魔力消耗</span>）。</li>
+<li><b>鲜血之捷</b>：现在增益提供 <span class="buff">20%</span> 提高的物理伤害（原 <span class="old">15%</span>）。</li>
+<li><b>冰霜新星</b>：现在有 <span class="nerf">20%</span> 几率不消耗灌注（原 <span class="old">40%</span>）。</li>
+<li><b>冰霜射击</b>：现在有 <span class="nerf">20%</span> 减少的移动速度惩罚（原 <span class="old">40%</span>）。</li>
+<li><b>炼狱战吼</b>：现在有 20% 更多效果范围（原 <span class="old">+3 米范围</span>）。</li>
+<li><b>脉线</b>：现在有 20% 更多效果范围（原 <span class="old">+1 米范围</span>）。</li>
+<li><b>闪电导管</b>：现在若目标区域内有感电敌人，则 <span class="nerf">+2</span> 枚额外闪电（原 <span class="old">+4</span>）。</li>
+<li><b>避雷针（Lightning Rod）</b>：现在 +2 最大避雷针数量（原 <span class="old">20% 更多攻击速度</span>）。</li>
+<li><b>闪电长枪（Lightning Spear）</b>：现在消耗充能所带来的效果有 <span class="nerf">10%</span> 几率翻倍（原 <span class="old">20%</span>）。</li>
+<li><b>闪电传送</b>：现在有 <span class="nerf">20%</span> 更多施法速度（原 <span class="old">40%</span>）。</li>
+<li><b>月之突袭</b>：现在有 40% 更多冻结持续时间（原 <span class="old">穿透 20% 冰霜抗性</span>）。</li>
+<li><b>幻影弓手</b>（现更名为<b>投影幻影（Projected Mirage）</b>）：现在有 <span class="nerf">20%</span> 提高的保留效率（原 <span class="old">40%</span>）。</li>
+<li><b>油脂弹幕</b>：现在获得 25% 伤害作为额外闪电伤害（原 <span class="old">20% 几率在使用时不消耗充能</span>）。</li>
+<li><b>完美一击</b>：现在对重度晕眩的敌人造成 30% 更多伤害（原 <span class="old">40% 更多攻击速度</span>）。</li>
+<li><b>速射</b>：现在有 20% 更多攻击速度（原 <span class="old">+30 最大热量</span>）。</li>
+<li><b>滚动重击（Rolling Slam）</b>：现在有 20% 更多效果范围（原 <span class="old">破甲相当于所造成物理伤害的 40%</span>）。</li>
+<li><b>电链箭（Shockchain Arrow）</b>：现在每剩余一次连锁就获得 5% 更多投射物伤害（原 <span class="old">20% 更多攻击速度</span>）。</li>
+<li><b>骷髅牧师（Skeletal Cleric）</b>：现在召唤物受到的伤害减少 <span class="nerf">20%</span>（原 <span class="old">40%</span>）。</li>
+<li><b>骷髅掠夺者（Skeletal Reaver）</b>：现在破甲相当于所造成物理伤害的 <span class="nerf">15%</span>（原 <span class="old">30%</span>）。</li>
+<li><b>骷髅风暴法师（Skeletal Storm Mage）</b>：现在有 <span class="nerf">20%</span> 提高的召唤物施法速度（原 <span class="old">30%</span>）。</li>
+<li><b>天降</b>：现在对冻结敌人造成 <span class="buff">40%</span> 提高的伤害（原 <span class="old">20%</span>）。</li>
+<li><b>瞬爆（Snap）</b>：现在有 <span class="nerf">40%</span> 提高的冷却回复速度（原 <span class="old">100%</span>）。</li>
+<li><b>电火花</b>：现在发射 <span class="nerf">+3</span> 枚投射物（原 <span class="old">+4</span>）。</li>
+<li><b>长矛领域（Spearfield）</b>：现在 +20 最大激活长矛数量（原 <span class="old">20% 更多攻击速度</span>）。</li>
+<li><b>螺旋齐射</b>：现在消耗充能所带来的效果有 <span class="nerf">10%</span> 几率翻倍（原 <span class="old">20%</span>）。</li>
+<li><b>风暴之波（Storm Wave）</b>：现在有 20% 更多效果范围（原 <span class="old">+4 米范围</span>）。</li>
+<li><b>裂地</b>：现在击中完全破甲的目标时会施加碎裂护甲，使其承受 +10% 额外提高的物理伤害（原 <span class="old">20% 更多攻击速度</span>）。</li>
+<li><b>超载重击</b>：现在有 <span class="nerf">100%</span> 更多晕眩累积（原 <span class="old">300%</span>）。</li>
+<li><b>风暴之钟（Tempest Bell）</b>：现在钟在 <span class="nerf">+5</span> 次命中后被摧毁（原 <span class="old">+10</span>）。</li>
+<li><b>雷鸣跃击</b>：现在有 <span class="nerf">20%</span> 几率造成余震（原 <span class="old">40%</span>）。</li>
+<li><b>龙卷风</b>：现在 <span class="nerf">+1</span> 龙卷风上限（原 <span class="old">+2</span>）。</li>
+<li><b>旋风</b>：现在有 20% 更多持续时间（原 <span class="old">20% 更多投射物速度</span>）。</li>
+<li><b>挖掘（Unearth）</b>：现在有 <span class="nerf">30%</span> 更多召唤物攻击速度（原 <span class="old">50%</span>）。</li>
+<li><b>电压印记（Voltaic Mark）</b>：现在增益提供 +10% 伤害作为闪电伤害获得（原 <span class="old">50% 减少魔力消耗</span>）。</li>
+<li><b>易伤</b>：现在有 20% 更多效果范围（原 <span class="old">50% 减少魔力消耗</span>）。</li>
+<li><b>行走的灾厄（Walking Calamity）</b>：现在有 <span class="nerf">20%</span> 几率不消耗荣耀（原 <span class="old">25%</span>）。</li>
+<li><b>冰霜之波</b>：现在被此技能冻结的敌人承受 <span class="nerf">20%</span> 提高的伤害（原 <span class="old">40%</span>）。</li>
+<li><b>回旋斩（Whirling Slash）</b>：现在元素旋风获得 +15% 伤害作为对应类型的伤害（原 <span class="old">10% 更多攻击速度</span>）。</li>
+<li><b>回旋长枪</b>：现在元素旋风获得 +15% 伤害作为对应类型的伤害（原 <span class="old">50%</span>）。</li>
+<li><b>风爆</b>：现在破甲等于所造成物理伤害的 <span class="nerf">20%</span>（原 <span class="old">40%</span>）。</li>
+<li><b>风之舞者</b>：现在每阶段有 <span class="nerf">40%</span> 更多伤害（原 <span class="old">50%</span>）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="deadeye">神射手（Deadeye）</h3>
+<ul class="pn">
+<li>升华天赋<b>聚集之风（Gathering Winds）</b>不再提及“你在被命中时失去所有顺风”。这只是描述性改动，因为这本就是顺风的标准行为。</li>
+</ul>
+<h3 id="pathfinder">寻路者（Pathfinder）</h3>
+<ul class="pn">
+<li>升华天赋<b>疾行突袭（Running Assault）</b>现在使你移动时使用技能的移动速度惩罚减少 <span class="buff">40%</span>（原 <span class="old">30%</span>）。</li>
+<li>升华天赋<b>可持续做法（Sustainable Practices）</b>现在使 <span class="buff">60%</span> 的闪避值同时提供元素伤害减免（原 <span class="old">50%</span>）。</li>
+<li><b>碎裂药剂（Shattering Concoction）</b>：现在有 <span class="buff">90-281%</span> 附加攻击伤害效能（原 <span class="old">70-185%</span>）。</li>
+<li><b>碎裂药剂</b>：现在有 <span class="buff">12%</span> 暴击几率（原 <span class="old">11%</span>）。</li>
+<li><b>碎裂药剂</b>：现在提供 <span class="buff">20% 提高的冻结持续时间</span>。</li>
+<li><b>碎裂药剂</b>：品质现在提供 30% 提高的曝露效果（原 <span class="old">20% 提高的冻结持续时间</span>）。</li>
+<li><b>爆鸣药剂（Fulminating Concoction）</b>：现在有 <span class="buff">90-281%</span> 附加攻击伤害效能（原 <span class="old">70-185%</span>）。</li>
+<li><b>爆鸣药剂</b>：现在有 <span class="buff">9%</span> 暴击几率（原 <span class="old">8%</span>）。</li>
+<li><b>爆鸣药剂</b>：品质现在提供 30% 更多感电幅度（原 <span class="old">40% 更多感电几率</span>）。</li>
+<li><b>爆裂药剂（Explosive Concoction）</b>：现在在宝石等级 1 时造成 <span class="buff">17-25</span> 火焰伤害（原 <span class="old">14-21</span>），宝石等级 20 时提升至 <span class="buff">461-691</span> 伤害（原 <span class="old">384-576</span>）。</li>
+<li><b>爆裂药剂</b>：现在有 <span class="buff">100-408%</span> 附加攻击伤害效能（原 <span class="old">70-185%</span>）。</li>
+<li><b>爆裂药剂</b>的小型药剂瓶：现在有 <span class="buff">80-327%</span> 附加攻击伤害效能（原 <span class="old">50-145%</span>）。</li>
+<li><b>爆裂药剂</b>：爆炸半径现在为 <span class="buff">2 米</span>（原 <span class="old">1.8 米</span>）。</li>
+<li><b>爆裂药剂</b>的小型药剂瓶：爆炸半径现在为 <span class="buff">1.4 米</span>（原 <span class="old">1.2 米</span>）。</li>
+<li><b>流血药剂（Bleeding Concoction）</b>：现在有 <span class="buff">70-218%</span> 附加攻击伤害效能（原 <span class="old">70-185%</span>）。</li>
+</ul>
+<h3 id="spirit-walker">灵魂行者（Spirit Walker）</h3>
+<ul class="pn">
+<li>在点出升华天赋<b>自然法则（The Natural Order）</b>后可驯服的若干独特野兽已被更新：
+<ul>
+<li>驯服的<b>沙之母 阿沙尔（Ashar, the Sand Mother）</b>现在造成附加混沌伤害，而不再造成穿刺。</li>
+<li>驯服的<b>终末之刺 阿克提（Akthi, the Final Sting）</b>现在造成附加混沌伤害，而不再造成穿刺。</li>
+<li>驯服的<b>羽瘟疫 切扎（Chetza, the Feathered Plague）</b>现在造成更多物理伤害，而不再造成腐化之血。</li>
+<li>驯服的<b>沙丘居民 卡拉什（Karash, The Dune Dweller）</b>现在造成附加混沌伤害，而不再造成穿刺。</li>
+<li>驯服的<b>天空之灾（Scourge of the Skies）</b>现在造成更多物理伤害，而不再造成腐化之血。</li>
+</ul>
+</li>
+<li>新增了两只可在点出升华天赋<b>自然法则</b>后驯服的独特驯服野兽伙伴：<b>害虫之主（The Vermin Lord）</b>与<b>受折磨的野兽 西罗（Siro, the Tortured Beast）</b>。</li>
+<li><b>原始恩赐（Primal Bounty）</b>技能（由同名升华天赋赋予）现在在宝石等级 1-20 时为被强化的技能提供 <span class="nerf">20-25%</span> 提高的投射物速度（原 <span class="old">30-68%</span>）。它现在还会在宝石等级 1-20 时为被强化的技能提供 <span class="buff">5-8%</span> 伤害作为额外冰霜伤害。品质现在在 20% 品质时提供 <span class="nerf">20%</span> 提高的投射物速度（原 <span class="old">30%</span>）。</li>
+<li><b>原始恩赐</b>在点出<b>玛查的赠礼（Mhacha's Gift）</b>天赋时，与<b>奥洛斯之信念（Olroth's Conviction）</b>世系辅助的互动变得更有利。它现在会针对你消耗的每一根猫头鹰羽毛分别追踪剩余的技能强化次数，而不再总是在三次强化后移除增益。</li>
+<li>灵魂行者曾把女神的两面混为一谈，但神灵纠正了她。为体现这份新的智慧，两个灵魂行者升华天赋的名称已更新为<b>卡莎的指引（The Catha's Guidance）</b>与<b>莫瑞根的平衡（The Mórrigan's Balance）</b>。</li>
+</ul>
+<h3 id="ritualist">仪祭师（Ritualist）</h3>
+<ul class="pn">
+<li>由升华天赋<b>腐化生命之力（Corrupted Lifeforce）</b>赋予的<b>血沸（Blood Boil）</b>技能已被重做。施加血沸现在使目标在 1 秒内承受其腐化之血的 0.2-0.3% 作为物理伤害（每层血沸），并且带有血沸的目标死亡时爆开，对周围敌人施加相当于该目标最大生命 2% 的腐化之血。</li>
+</ul>
+<h3 id="blood-mage">血法师（Blood Mage）</h3>
+<ul class="pn">
+<li>新增升华天赋<b>鲜血统御（Dominion of Blood）</b>，赋予<b>统御（Dominate）</b>技能。该技能会在短暂延迟后诅咒区域内的所有目标，并将被击杀的怪物在短时间内召唤为你的手下。</li>
+<li>升华天赋<b>血刺（Blood Barbs）</b>已被重做，现在赋予<b>放血（Exsanguinate）</b>技能。该技能将你自身的血液以连锁的血色触须形式，从你面前的锥形区域喷出。被触须击中的敌人承受物理伤害并被施加腐化之血。</li>
+<li>升华天赋<b>血色潮汐（Sanguine Tides）</b>已被重做。它现在需要<b>活力虹吸（Vitality Siphon）</b>天赋，并赋予<b>鲜血蓄池（Blood Reservoir）</b>技能。该技能激活期间会储存相当于你从吸血中回复的生命一定比例的血液。使用该技能会猛烈释放所储存的血液，在短时间内伤害你周围的敌人。</li>
+<li>升华天赋<b>血腥尖刺（Gore Spike）</b>已被移除。</li>
+</ul>
+<h3 id="infernalist">炼狱师（Infernalist）</h3>
+<ul class="pn">
+<li>升华天赋<b>烈焰契约（Pyromantic Pact）</b>已被重做，现在赋予<b>烈焰契约</b>技能，并提供<span class="buff">5% 伤害作为额外火焰伤害</span>。该技能使你的非吟唱法术根据你的最大魔力消耗额外魔力，并根据你的当前魔力造成额外火焰伤害，两者在你拥有高魔力时翻倍。</li>
+<li>由升华天赋<b>忠诚地狱犬（Loyal Hellhound）</b>召唤的<b>炼狱猎犬</b>不再被视为伙伴，并且现在拥有命令技能，可命令该召唤物冲向目标并爆炸，造成火焰伤害。</li>
+<li>新增升华天赋<b>忠诚兽群（Loyal Pack）</b>，提供“额外召唤 2 只炼狱猎犬”。这需要先点出<b>忠诚地狱犬</b>。</li>
+<li>新增升华天赋<b>K'Tash 的封臣（Vassal of K'Tash）</b>，赋予<b>召唤恶魔法师（Summon Demon Magus）</b>技能。该技能会召唤一名会复活的恶魔法师，由它施放插槽内的法术。</li>
+<li>新增多选升华天赋<b>炼狱契约（Infernal Covenant）</b>。这些契约技能是区域型增益，消耗一定比例的资源来为你和区域内的友军提供增益。可选选项为：
+<ul>
+<li>赋予技能：<b>贝达特之约（Covenant of Beidat）</b>。结成贝达特之约，激活期间持续消耗你的魔力，并在施放时献祭你所有的亡灵召唤物，为你提供贝达特的贡品。在契约范围内时，你和友军造成更多法术伤害，并在击杀时回复魔力。</li>
+<li>赋予技能：<b>戈尔之约（Covenant of Ghorr）</b>。结成戈尔之约，激活期间持续消耗你的生命，每隔几秒创造一群枯萎巨蝇。在契约范围内时，你和友军造成更多持续伤害，并在击杀时回复生命。</li>
+<li>赋予技能：<b>K'Tash 之约（Covenant of K'Tash）</b>。结成 K'Tash 之约，激活期间持续消耗你的能量护盾并中断能量护盾回复。在契约范围内时，你和友军造成更多召唤物伤害，并在击杀时回复能量护盾。契约范围内的所有友方召唤物在任何友军于契约范围内击杀时获得一个灵魂。</li>
+</ul>
+</li>
+<li>升华天赋<b>贝达特的凝视（Beidat's Gaze）</b>、<b>贝达特之手（Beidat's Hand）</b>与<b>贝达特的意志（Beidat's Will）</b>现在各自保留 <span class="nerf">33%</span> 最大生命（原 <span class="old">25%</span>）。</li>
+<li>升华天赋<b>变异血肉（Altered Flesh）</b>现在提供“15% 的物理伤害以火焰伤害形式承受”（原 <span class="old">20% 的物理伤害以混沌伤害形式承受</span>）。</li>
+<li>升华天赋<b>烈焰使者（Bringer of Flame）</b>、<b>狞笑自焚（Grinning Immolation）</b>与<b>沸腾之躯（Seething Body）</b>已被移除。</li>
+</ul>
+<h3 id="lich">巫妖（Lich）</h3>
+<ul class="pn">
+<li>升华天赋<b>力量代价（The Price of Power）</b>现在明确指出，它无法为已经消耗暴击球的法术增加额外的暴击球消耗，也无法为其增加伤害；现在的表述为“不消耗暴击球的法术，若能够消耗暴击球，则会消耗一个暴击球以造成 40% 更多伤害”。这并非功能性改动。</li>
+</ul>
+<h3 id="abyssal-lich">深渊巫妖（Abyssal Lich）</h3>
+<ul class="pn">
+<li>由升华天赋<b>暗影之井（Umbral Well）</b>赋予的<b>暗影之魂（Umbral Souls）</b>，其增益已作调整：
+<ul>
+<li>骷髅战士现在提供 10% 提高的格挡几率（原 <span class="old">15% 提高的攻击伤害</span>）。</li>
+<li>骷髅狙击手现在提供 25% 穿刺几率（原 <span class="old">15% 提高的投射物速度</span>）。</li>
+<li>骷髅牧师现在提供 15% 提高的最大能量护盾（原 <span class="old">30% 提高的能量护盾回复速度</span>）。</li>
+<li>骷髅纵火者现在提供 20% 提高的点燃幅度（原 <span class="old">15% 提高的效果范围</span>）。</li>
+<li>骷髅风暴法师现在提供 20% 提高的魔力回复速度（原 <span class="old">25% 提高的法术伤害</span>）。</li>
+<li>骷髅冰霜法师现在提供 10% 伤害作为额外冰霜伤害获得（原 <span class="old">35% 提高的最大能量护盾</span>）。</li>
+<li>骷髅蛮兵现在提供 25% 提高的定身累积（原 <span class="old">60% 提高的晕眩累积</span>）。</li>
+<li>骷髅掠夺者现在提供 20% 提高的穿刺幅度（原 <span class="old">6% 提高的技能速度</span>）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="disciple-of-varashta">瓦拉什塔的门徒（Disciple of Varashta）</h3>
+<ul class="pn">
+<li>由升华天赋<b>凯拉里的诅咒（Kelari's Malediction）</b>赋予的<b>凯拉里的诅咒</b>技能，其甲虫生成频率不再因技能效果持续时间提高而负面缩放。它现在改为随冷却回复速度缩放。</li>
+<li>升华天赋<b>鲁赞的陷阱（Ruzhan's Trap）</b>及其赋予的技能已更名为<b>鲁赞的奇谋（Ruzhan's Gambit）</b>。</li>
+</ul>
+<h3 id="acolyte-of-chayula">查尤拉的信徒（Acolyte of Chayula）</h3>
+<ul class="pn">
+<li>新增升华天赋<b>守护者教团（Order of the Keepers）</b>。它为你提供一个伙伴：<b>火焰守护者（Keeper of the Flame）</b>。守护者会使用插槽内的长棍攻击。</li>
+<li>新增升华天赋<b>共享教诲（Shared Teachings）</b>，赋予<b>入梦者之路（Dreamer's Path）</b>技能，可让你取代火焰守护者的位置，并引爆你留下的身躯。你或你的守护者的近战命中会为对方提供<b>火焰训练（Flame Training）</b>，每层使攻击获得额外混沌伤害。</li>
+<li>升华天赋<b>崩解（Unravelling）</b>现在需要<b>清醒之梦（Waking Dream）</b>，并且现在是拥有 4 个选项的多选天赋。其中一个选项提供崩解原有的增益，另外 3 个为：
+<ul>
+<li>你的混沌伤害也会累积冻结。</li>
+<li>你的混沌伤害也会累积易燃与点燃幅度。</li>
+<li>你的混沌伤害也会累积感电几率。</li>
+</ul>
+</li>
+<li>升华天赋<b>查尤拉的赠礼（Chayula's Gift）</b>现在还会提供 <span class="buff">20%</span> 的物理伤害以混沌伤害形式承受。</li>
+<li>升华天赋<b>内心动荡（Inner Turmoil）</b>已被移除。</li>
+<li>由升华天赋<b>虚空之握（Grasp of the Void）</b>赋予的<b>虚空幻影（Void Illusion）</b>技能所创造的幻象现在是一个暗影（Shade）。其行为在其他方面保持不变。</li>
+<li><b>查尤拉的执政官（Archon of Chayula）</b>：现在拥有“持续（Sustained）”标签。</li>
+</ul>
+<h3 id="martial-artist">武道家（Martial Artist）</h3>
+<ul class="pn">
+<li>由升华技能<b>空无之形技法（Hollow Form Technique）</b>赋予的<b>空无之形（Hollow Form）</b>技能现在具有“使用此技能时无法获得暴击球”。</li>
+<li>由升华天赋<b>石之道（Way of the Stone）</b>提供的<b>石之拳（Fist of Stone）</b>手套词缀已作调整：
+<ul>
+<li>基础暴击几率词缀现在最多提供 <span class="nerf">+2%</span> 暴击几率（原 <span class="old">+3%</span>）。</li>
+<li>攻击效果范围词缀现在最多提供 <span class="nerf">22%</span> 提高的攻击效果范围（原 <span class="old">32%</span>）。</li>
+<li>能量护盾更快开始回复词缀现在最多提供 <span class="nerf">33%</span> 更快的能量护盾开始回复速度（原 <span class="old">55%</span>）。</li>
+</ul>
+</li>
+<li>原本为“每 1 点玩家等级”的显性词缀与隐性词缀，现在改为<span class="nerf">每 2 点玩家等级</span>，例如“每 2 点玩家等级 +1 最大能量护盾”。</li>
+</ul>
+<h3 id="invoker">祈求者（Invoker）</h3>
+<ul class="pn">
+<li>升华天赋<b>“我是暴风雪……”（I am the Blizzard...）</b>现在提供 <span class="buff">15%</span> 伤害作为额外冰霜伤害（原 <span class="old">10%</span>）。</li>
+<li>升华天赋<b>“我是雷霆……”（I am the Thunder...）</b>现在提供 <span class="buff">15%</span> 伤害作为额外闪电伤害（原 <span class="old">10%</span>）。</li>
+<li>由升华天赋<b>“……而我应当狂怒”（...and I Shall Rage）</b>赋予的<b>解放化身（Unbound Avatar）</b>技能现在在解放状态下提供 <span class="buff">50%</span> 更多元素伤害（原 <span class="old">40%</span>），并使所有造成的伤害都能累积感电、点燃、冰缓与冻结。它<span class="nerf">不再提供元素异常的额外几率或累积</span>。</li>
+<li>升华天赋<b>“……并护我免于伤害”（...and Protect me from Harm）</b>现在提供 <span class="buff">25%</span> 更少闪避值（原 <span class="old">35%</span>）。</li>
+<li>由升华天赋<b>“……并将他们散于风中”（...and Scatter Them to the Winds）</b>赋予的<b>元素显化（Elemental Expression）</b>技能现在是一次攻击。烈焰爆炸将 100% 物理伤害转化为火焰伤害，并在 1-20 级时造成 95-296% 基础伤害。弧光闪电将 100% 物理伤害转化为闪电伤害，并在 1-20 级时造成 85-265% 基础伤害。冰霜之波将 100% 物理伤害转化为冰霜伤害，并在 1-20 级时造成 75-234% 基础伤害。</li>
+</ul>
+
+<h2 id="passive-tree-changes" class="sec">天赋树改动</h2>
+<ul class="pn">
+<li>由于天赋树的新增、移除与改动数量极为庞大，现有角色已获得一次免费的天赋树重置。</li>
+<li>包含完整改动范围的天赋树数据与 JSON 将在正式上线前不久公布！</li>
+<li><b>珠宝插槽</b><span class="nerf">不再出现在天赋树的主属性大道上</span>。现在天赋树中共有 63 个珠宝插槽，它们出现在显著天赋之后，并连接天赋树的各个部分。此改动的目标是奖励玩家投入到构筑的关键方向，并改善天赋树的连通性。因插槽消失而导致已镶嵌珠宝丢失的现有角色，可使用 /reclaimjewels 聊天命令将丢失的珠宝取回至主物品栏。</li>
+<li>在天赋树的<b>决斗者</b>与<b>佣兵</b>区域新增 140 个决斗者主题天赋。</li>
+<li>在天赋树的<b>暗影</b>与<b>武僧</b>区域新增 166 个暗影主题天赋。</li>
+<li>在天赋树的<b>女猎手</b>与<b>游侠</b>区域新增 31 个女猎手主题天赋。</li>
+<li>在天赋树的<b>战士</b>区域新增 22 个裂隙主题天赋。</li>
+<li>在天赋树中新增 20 个与碎片技能互动的天赋。</li>
+<li>在天赋树的<b>战士</b>与<b>德鲁伊</b>区域新增 37 个图腾天赋。</li>
+<li>在天赋树的<b>女巫</b>与<b>女术士</b>区域新增 23 个物理法术与钉固天赋。</li>
+<li>在天赋树的<b>女巫</b>与<b>女术士</b>区域新增 23 个魔力药剂天赋。</li>
+<li>在天赋树的<b>女猎手</b>与<b>游侠</b>区域新增 35 个药剂天赋。</li>
+<li>在天赋树的<b>女巫</b>与<b>女术士</b>区域新增 12 个腐朽天赋。</li>
+<li>在天赋树的<b>德鲁伊</b>区域新增 5 个回补速度天赋。提供回补的小型天赋现在的数值为 <span class="buff">4%</span>（原 <span class="old">3%</span>）。</li>
+<li>在天赋树的<b>佣兵</b>区域新增 8 个与点燃速度及火焰伤害相关的天赋。</li>
+<li>在决斗者/佣兵起始位置东南方新增一个核心天赋：<b>紧急救援</b>。其效果为：你的伙伴在进入低生命状态时会使用你的生命药剂。</li>
+<li>在决斗者/佣兵起始位置东南方新增一个核心天赋：<b>特拉森巧思（Trarthan Ingenuity）</b>。其效果为：你可以用任意主手军用武器使用手雷技能，且手雷技能需要消耗 10 点魔力药剂充能。</li>
+<li>在游侠/女猎手起始位置以东新增一个核心天赋：<b>奥术箭术</b>。其效果为：你可以在持弓时装备法杖，且从已装备法杖获得的加成降低 50%。</li>
+<li>在女巫/女术士起始位置东北方新增一个核心天赋：<b>凋零崩解</b>。其效果为：你施加的凋零同时也会提高敌人承受的混沌击中伤害，且你不会造成持续伤害。</li>
+<li>在女巫/女术士起始位置西北方新增一个核心天赋：<b>不屈意志</b>。其效果为：将最大能量护盾的一定百分比加到你的晕眩或异常状态阈值上的词缀，改为将最大魔力的一定百分比加到你的晕眩或异常状态阈值上。</li>
+<li>在暗影/武僧起始位置东北方新增一个核心天赋：<b>拥抱暗夜</b>。其效果为：你没有灵，基础最大夜卫（Nightguard）为 100，每级 +10 最大夜卫，受到的伤害会先从被保留的夜卫中扣除，之后才从生命或能量护盾中扣除，且夜卫保留持续 5 秒。</li>
+<li><b>苦痛共鸣（Pain Attunement）</b>核心天赋已重做。现在提供：“处于低生命时被敌人击中后，在 8 秒内造成 20% 更多伤害”，以及“击中你的伤害有 50% 更多暴击伤害加成”。</li>
+<li><b>坚定不移（Unwavering Stance）</b>核心天赋已重做。现在提供：“不会陷入轻度晕眩”，“冲刺时受到的击中会造成 35% 重度晕眩累积，而非直接造成重度晕眩”，以及“冲刺加成减半”。</li>
+<li><b>死亡之舞</b>核心天赋已重做，并移至天赋树的决斗者区域，现在提供：“招架时的击中会使敌人陷入重度晕眩，除非你已拥有死亡之舞”，“以招架造成重度晕眩时获得死亡之舞，每点怪物强度持续 2 秒”，“使用招架时受到的击中会使你陷入重度晕眩，除非你在过去 0.5 秒内开始使用招架”，以及“使用招架会使你累积 20% 重度晕眩”。</li>
+<li>除了原本提供 +2 的显著天赋之外，天赋树中提供最大耐力球、最大狂怒球与最大暴击球的来源均已被移除；这些显著天赋现在改为提供 <span class="nerf">+1</span> 对应球的最大数量（原 <span class="old">+2</span>）。</li>
+<li>此前提供 +1 最大球数量的显著天赋，现在改为在其搭配的其他属性上提供<span class="buff">更高的数值</span>。</li>
+<li>所有重击余震几率的来源现在都是超越级（Surpassing），且这类属性可获得的数值总量已<span class="buff">提高</span>。</li>
+<li>天赋树中<span class="nerf">几乎所有提高暴击率的来源都已被移除</span>，这是让暴击成长与其他伤害成长途径看齐、并避免 100% 暴击率被轻易达成的一系列改动之一。现有天赋节点大体上已改为由暴击命中或暴击伤害加成提供的条件性伤害。</li>
+<li>天赋树中<span class="nerf">提供流血与中毒的来源已被移除</span>，以支持让这些异常状态更难施加、但更强大的目标。这包括割裂（Incision）的来源。</li>
+<li>天赋树中<span class="nerf">提供破甲、致盲、迷眩与穿刺的来源已被移除</span>。这些减益过于容易获得，使它们更像一个勾选项而非有价值的成长途径；让它们更难施加，可以让它们更强大，并为投入其中的构筑带来更有趣的互动。</li>
+<li>在药剂效果期间提供额外加成的药剂天赋，已改为在固定持续时间内提供这些加成。通常在使用药剂时，你会希望尽快回复该资源、回到满生命或满魔力以继续战斗。此前，投入提升药剂效力反而可能成为劣势，因为资源回满时药剂效果就会被移除。而在额外加成拥有固定持续时间后，即使投入药剂相关天赋，你也能完整享受这些效果。</li>
+<li>魔力药剂回复速度天赋的数值已提升至当前数值的约 2.5 倍。这使得大多数此类天赋现在提供 <span class="buff">25%</span>（原 <span class="old">10%</span>）。</li>
+<li>药剂生命回复天赋的数值已提升至当前数值的约 2 倍。这使得大多数此类天赋现在提供 <span class="buff">20%</span>（原 <span class="old">10%</span>）。</li>
+<li>提供每秒药剂充能的药剂天赋，其数值已提升至当前数值的约 2.5 倍。这使得大多数此类天赋现在提供 <span class="buff">0.25</span> 充能/秒（原 <span class="old">0.1</span>）。</li>
+<li>除了原本提供 +2 的显著天赋之外，天赋树中提供最大耐力球、最大狂怒球与最大暴击球的来源均已被移除；这些显著天赋现在改为提供 <span class="nerf">+1</span> 对应球的最大数量（原 <span class="old">+2</span>）。</li>
+<li><b>渐增的危难（Growing Peril）</b>涂油专属显著天赋现在提供：每点上限混沌抗性使混沌持续伤害提高 1%（原为每点波动提高 1% 混沌持续伤害）。</li>
+<li><b>水晶免疫（Crystal Immunities）</b>显著天赋的描述已更新，以明确其要求是某一种颜色的辅助宝石数量多于其他任一颜色，而不是同色辅助宝石超过你辅助宝石总数的一半。</li>
+</ul>
+
+<h2 id="skill-changes" class="sec">技能改动</h2>
+<ul class="pn">
+<li>兜帽者现在可以消耗金币为你重塑技能宝石与辅助宝石，将其转化为对应类型与等级的未切割宝石。无法用未切割宝石制作的宝石不能被重塑。</li>
+<li>所有此前拥有“总攻击时间”的技能均已移除该属性，改为“附加攻击时间”。这使这些技能能够完整受益于全局攻击速度加成，同时仍保持降低武器对其攻击速度影响的目标。作为该改动的一部分，少数位移技能现在拥有最小攻击时间。正常流派预计不会触及这些数值，它们仅仅是为了防止这些技能在攻击速度极高的流派中达到不合理的移动速度。各项受影响技能的具体改动见下文。</li>
+<li>玩家技能冷却的运作方式已作调整：
+<ul>
+<li>大多数带冷却的技能现在是在其效果开始时进入冷却，而非在你开始使用技能时立即进入冷却。这意味着被打断不再会使技能进入冷却。</li>
+<li>绕过技能冷却现在也会重启其冷却。</li>
+<li>改进并统一了部分与冷却相关的属性描述。</li>
+</ul>
+</li>
+<li>玩家技能中由动画驱动的移动，例如向敌人踏出一步以击中对方、或跃入空中进行重击，已经重做。其行为变化如下：
+<ul>
+<li>该移动现在可以绕开障碍物寻路（此前无法做到的情况），减少了被小块地形或其他敌人卡住的情况。</li>
+<li>若该移动在技能使用开始时发动、且方向与你开始使用技能前的移动方向相近，则移动距离现在会随你的移动速度加成而提高。这避免了此类技能此前在高速移动中使用时出现的动量骤减。移动速度对移动距离的影响在技能开始时最大，并随着技能推进而逐渐减弱（各技能细节有所不同）。</li>
+<li>移动距离现在会根据技能的使用速度而降低，减少了在极高攻击速度下反复使用某些带有明显内置位移的攻击比奔跑更快的状况。许多近战攻击此前已有此行为，这些技能未再作调整。</li>
+<li>以上改动均不适用于冲刺、传送、大跳跃以及其他移动是技能主要组成部分的情况（不过其中大多数本来就能绕开障碍物寻路）。</li>
+</ul>
+</li>
+<li>所有能够从元素地面效果中获得增益的风系技能，现在可以同时获得全部三种元素的增益。</li>
+<li>灵体打击（Spirit Strikes，例如由先祖强化打击所创造的那些）已经重做，以修复若干错误，并让其能在更多场合下使用。除其他改动外，它们现在总是会被创造出来，而不再需要有敌人作为目标；并且现在会在玩家之后稍晚发动攻击，而非与玩家完全同时。</li>
+<li>先祖强化打击现在会创造 2 个先祖，其在游戏各处的行为大幅改善，通常能够命中同一目标。先祖造成伤害时视同为你本人，但造成 50% 更少伤害。</li>
+<li>吟唱打击技能现在可以被先祖强化。灵体将按照玩家吟唱的时长来吟唱该技能，对于持续型技能则以该技能的维持时间为上限。</li>
+<li>带有使用条件（例如需要荣耀）的技能，无法再被先祖强化产生的先祖灵体使用。</li>
+<li>由“敌人异常状态阈值百分比”修正的技能在产生能量时，现在与描述一致，且该百分比上限为 100%，使得每次能量产生所能生成的最大基础能量等于目标的怪物强度。此前，相对于敌人异常状态阈值将伤害提升到一定程度后，会产生更多能量。</li>
+<li>图腾使用技能的费用，现在每次使用时都必须由玩家支付。</li>
+<li>为你使用技能的对象（例如图腾）在使用你的技能时，现在使用你技能的冷却，而不再拥有各自独立的冷却。这些对象也可以消耗你的球或灌注来使用这些技能。</li>
+<li>本身具有触发机制、且魔力消耗为 0 的技能与辅助，现在改为“无消耗”。此前这会导致增加消耗的来源（魔力、生命消耗、怒气）作用于这些触发技能。受此改动影响的技能与辅助如下：加速生长（Accelerated Growth）、护甲爆炸（Armour Explosion）、战吼猛击（Battershout）、鲜血爆炸（Blood Explosion）、骨片爆炸（Bone Shrapnel Explosion）、荆棘重击（Brambleslam）、燃烧铭文（Burning Inscription）、爆裂沼泽蟾蜍（Bursting Fen Toads）、铁蒺藜（Caltrops）、催化释放（Catalysing Discharge）、充能印记辅助（Charged Mark Support）、腐化之吼（Corrupted Cry）、奔流电流（Coursing Current）、坠雷（Crash Lightning）、陨坑（Crater）、蔓延之寒（Creeping Chill）、黑暗后果（Dark Consequences）、致命决心（Deadly Resolve）、分解（Decompose）、电磁（Electromagnetism）、元素释放（Elemental Discharge）、元素涌动（Elemental Surge）、拥抱坠落（Embrace The Fall）、强化火花（Empowered Sparks）、煽风点火（Fan the Flames）、炽烈死亡（Fiery Death）、炽烈回收（Fiery Reclamation）、烈焰之柱（Flame Pillar）、坚毅之吼（Fortifying Cry）、碎裂自我（Fragment Self）、狂风之力（Gale Force）、阴森复生（Grim Resurrection）、骇人火葬（Grisly Pyre）、血晶（Haemocrystals）、冰雹风暴（Hailstorm）、冰碎片（Ice Fragments）、铁壁守护（Iron Ward）、活体闪电（Living Lightning）、魔力耀斑（Mana Flare）、陨石（Meteor）、熔岩雨（Molten Shower）、瘟疫携带者（Plague Bearer）、瘟疫爆发（Plague Burst）、毒孢子（Poison Spores）、亵渎腐朽（Profane Decay）、羽刺爆发（Quill Burst）、正义降临（Righteous Descent）、破碎怨恨（Shattering Spite）、疾行石（Skittering Stone）、翱翔午夜（Soaring Midnight）、星生猛攻（Starborn Onslaught）、星陨（Starfall）、静电冲击（Static Shocks）、召唤狼（Summon Wolf）、塔沃亚的复仇（Tawhoa's Vengeance）、扭曲契约（Twisted Pact）、瓦拉科的冲锋（Valako's Charge）、火山喷发（Volcanic Eruption）与火山步（Volcanic Steps）。</li>
+<li>熔岩裂隙（Molten Fissure）的余震（来自熔岩裂隙技能或锻造之锤等技能）现在若有多道裂隙同时在目标下方发生余震，可以多次命中同一目标。就此规则而言，分叉裂隙属于同一道裂隙。</li>
+<li>熔岩裂隙余震之间的最小间隔现在为 <span class="nerf">0.5 秒</span>（原 <span class="old">0.2 秒</span>），并且所有创造熔岩裂隙的技能，其余震现在造成 <span class="nerf">70% 更少伤害</span>。</li>
+<li>为处于亡灵怪物类别的召唤物技能新增了“亡灵”类型。目前包括：唤起僵尸、灵魂水晶、召唤骷髅纵火者、召唤骷髅蛮兵、召唤骷髅牧师、召唤骷髅霜法师、召唤骷髅掠夺者、召唤骷髅狙击手、召唤幽魂、召唤骷髅风暴法师、召唤骷髅战士以及掘尸。</li>
+<li>召唤物伤害计算已标准化并统一，修复了幽魂与驯服野兽的若干问题。修复的问题中有两项对平衡影响显著：
+<ul>
+<li>原本用于设定幽魂或驯服野兽基础物理攻击伤害的计算，错误地作用于其全部伤害。修复后，幽魂与驯服野兽的咒语伤害大幅降低，从攻击的固定附加伤害中获得的收益也大幅减少——在宝石等级 10 时约 <span class="nerf">少 25%</span>，宝石等级 20 时约 <span class="nerf">少 55%</span>，宝石等级 30 时约 <span class="nerf">少 70%</span>。</li>
+<li>高威力召唤物本应从攻击的固定附加伤害中获得比弱小召唤物更多的收益。由于一个无关的错误，这一机制未对幽魂与驯服野兽生效。该问题现已修复，在多数情况下影响很小，但对高威力的攻击型幽魂与驯服野兽而言，能显著抵消前一项修复带来的削弱。例如，Quadrillas 获得的附加伤害提高 <span class="buff">100%</span>，而强力银拳（Mighty Silverfist）更是提高 <span class="buff">363%</span>！</li>
+</ul>
+</li>
+<li>升级召唤召唤物的技能等级时，现在会明确说明这些召唤物的基础属性将得到提升。</li>
+<li>持续型召唤物宝石的宝石品质，现在也会作用于这些召唤物受指挥时使用的技能，而不再只影响玩家用来召唤该召唤物的持续技能。</li>
+<li>招架与举盾现在拥有从 1 级到 20 级的固有宝石等级成长，此前这些技能只有 1 个等级。现有物品不受此改动影响。</li>
+<li>由物品提供的持续增益技能，不再允许额外存在一份该技能的生效副本。若角色装备了提供同一技能的持续增益宝石，此前就可能出现这种情况。</li>
+<li>当某技能的活动对象数量超过其上限时，使用该上限技能现在只会移除与新创建对象数量相等的对象，而不再移除对象直到达到技能上限。这让使用多个共享同一上限但数值不同的技能时更为宽容。图腾上限不受此改动影响，因为图腾本来就是这样的行为。</li>
+<li>毒云不再在接触到被点燃的敌人时引爆。</li>
+<li>碎裂护甲与裂痕护甲现在在施加时会刷新目标身上“完全破甲”的持续时间，并继承该“完全破甲”的持续时间（此前这些效果会在“完全破甲”结束时到期，或于 6 秒后到期）。</li>
+<li>破势现在在施加时会刷新目标身上已有“迷眩”的持续时间，并继承该“迷眩”的持续时间（此前持续 60 秒或直到迷眩减益结束，且不会刷新迷眩的持续时间）。</li>
+</ul>
+<h3 id="bow-skills">弓类技能改动</h3>
+<ul class="pn">
+<li><b>爆破箭</b>（Detonating Arrow）：基础魔力消耗<span class="buff">降低 20%</span>。</li>
+<li><b>电殛箭</b>（Electrocuting Arrow）：现在默认拥有“击中身上附着有电棒的敌人时，获得 <span class="buff">20%</span> 伤害作为额外闪电伤害”。</li>
+<li><b>脱逃射击</b>：现在拥有 0.4 秒附加攻击时间（原为 0.4 秒总攻击时间）。移动距离<span class="nerf">降低 15%</span>。现在拥有 0.5 秒的最小使用时间。冰碎片现在造成 <span class="buff">60-245%</span> 伤害（原 <span class="old">60-187%</span>）。</li>
+<li><b>毒气箭</b>：毒气云现在施加坏死毒性。爆炸现在在宝石等级 7-20 时造成 <span class="buff">307-876%</span> 攻击伤害（原 <span class="old">147-281%</span>），毒气云现在造成 <span class="buff">273-779%</span> 攻击伤害（原 <span class="old">115-218%</span>）。</li>
+<li><b>冰霜射击</b>：现在作为阶级 5 技能宝石提供。碎片投射物数量不再能被修改。碎片现在在所有等级发射 <span class="nerf">7</span> 枚投射物（原在宝石等级 9-20 时为 <span class="old">8-11</span> 枚）。</li>
+<li><b>冰尖箭</b>：现在作为阶级 9 技能宝石提供。冰碎片现在<span class="nerf">每次技能使用对每个敌人只能触发一次</span>。</li>
+<li><b>闪电箭</b>：攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">90%</span>）。</li>
+<li><b>毒爆箭</b>：中毒持续时间为 <span class="buff">4 秒</span>（原 <span class="old">3 秒</span>）。</li>
+<li>由剧毒领域与毒孢子辅助创造的脓疱（Pustules）：不再预估目标在施加瞬间会承受多少中毒伤害，而是随着目标正常承受该中毒的伤害而随时间获得加成。目标承受的中毒伤害量仍按可影响该目标的中毒数量上限正常受限，而此前这些脓疱实际上是绕过了该上限。因此，目标身上提高中毒伤害承受的修正（例如处于感电状态或降低混沌抗性）会影响脓疱成长的速度。这也意味着在脓疱施加前目标身上已有的中毒同样会影响其成长。</li>
+<li><b>箭雨</b>：现在在消耗狂怒球时<span class="buff">更频繁地发射箭矢</span>。箭矢落点的选取行为也已改进。</li>
+<li><b>狙击</b>：现在拥有“<span class="buff">在释放前不会打破潜行</span>”。基础魔力消耗<span class="buff">降低 50%</span>。冰爆爆炸现在在宝石等级 3-20 时造成 <span class="nerf">484-2337%</span> 攻击伤害（原 <span class="old">764-3067%</span>），并且<span class="nerf">不再拥有“源自传奇敌人的爆炸有 33-50% 更多命中伤害”</span>。与其他消耗冻结的技能一样，狙击现在可以在稀有与传奇敌人身上多次消耗冻结。</li>
+<li><b>狙击印记</b>：印记在普通或魔法怪物身上被消耗时，现在给予 <span class="buff">1 个狂怒球</span>；在稀有怪物身上被消耗时给予 <span class="buff">2 个</span>；在传奇怪物身上被消耗时给予 <span class="buff">3 个</span>。</li>
+<li><b>螺旋齐射</b>：现在拥有 +0.4 秒附加攻击时间，而非 +0.4 秒总攻击时间。现在每消耗一个狂怒球获得 <span class="buff">60% 更多伤害</span>（原 <span class="old">30%</span>）。现在每消耗一个狂怒球连锁 <span class="buff">2 次</span>（原 <span class="old">1 次</span>）。</li>
+<li><b>唤雷箭</b>：攻击速度现在为基础值的 <span class="buff">90%</span>（原 <span class="old">80%</span>）。弩矢的落雷现在在宝石等级 3-20 时造成 <span class="buff">110-367%</span> 伤害（原 <span class="old">109-281%</span>）。</li>
+<li><b>剧毒领域</b>：在剧毒绽放范围内施展时，植物类技能现在会<span class="buff">进入过度生长状态</span>。</li>
+<li><b>剧毒领域</b>：剧毒脓疱的爆炸现在在宝石等级 13-20 时造成 <span class="buff">89-138%</span> 伤害（原 <span class="old">84-119%</span>）。处于领域内时的生命回复现在为每秒 <span class="buff">52.87-81.67</span> 生命（原 <span class="old">27.27-41.67</span>）。脓疱爆炸也已调整，使提升宝石等级时的成长更平滑。此前，让脓疱更快引爆所需的每等级中毒伤害，可能导致玩家放弃提升剧毒领域的等级，因为脓疱引爆耗时过长。虽然这种情况仍可能发生，但已显著改善。</li>
+<li><b>剧毒滋生</b>：现在发射 <span class="nerf">4</span> 个脓疱（原 <span class="old">5</span> 个），上限为 <span class="buff">12</span> 个（原 <span class="old">5</span> 个）。魔力消耗现在为 <span class="buff">16-64</span>（原 <span class="old">24-98</span>）。脓疱爆炸现在在宝石等级 5-20 时造成 <span class="nerf">45-93%</span> 攻击伤害（原 <span class="old">46-100%</span>）。品质现在提供 <span class="buff">0-20% 更多</span>所施加中毒的幅度（发射 +0-1 个脓疱，上限 +0-1 个脓疱）。脓疱爆炸已调整，使提升宝石等级时的成长更平滑。此前，让脓疱更快引爆所需的每等级中毒伤害，可能导致玩家放弃提升剧毒滋生的等级，因为脓疱引爆耗时过长。虽然这种情况仍可能发生，但已显著改善。</li>
+<li><b>藤蔓箭</b>：藤蔓持续时间为 <span class="buff">12 秒</span>（原 <span class="old">8 秒</span>）。以中毒使植物每秒造成的额外混沌伤害等于中毒每秒伤害的 50%，该数值现在在 20 级时可提升至中毒每秒伤害的 <span class="buff">67%</span>。</li>
+</ul>
+<h3 id="crossbow-skills">弩类技能改动</h3>
+<ul class="pn">
+<li>弩类技能已经重做，以使技能之间的组合更令人满意，改善手雷与弩矢之间的关系，并总体上让弩矢更有价值。</li>
+<li>弩类弹药技能现在在使用其他弹药技能时会于后台继续装填。这使它们更容易作为连招使用。</li>
+<li>弩类弹药技能现在在使用技能时支付其消耗（原为装填时支付）。</li>
+<li>手雷现在每从弩上发射一枚，就消耗 1 次冷却；额外的手雷现在会以快速连发的手雷弹幕形式接连射出，而非同时并排发射。评估此改动时，也应考虑到现在有新的方式来投资冷却，以及一个可恢复手雷冷却的新保留技能。</li>
+<li><b>火炮弩炮</b>：弩矢现在在宝石等级 7-20 时造成 <span class="buff">29-52%</span> 基础攻击伤害（原 <span class="old">24-40%</span>）。现在拥有 <span class="nerf">35% 更少生命</span>。</li>
+<li><b>集束手雷</b>：现在消耗 <span class="buff">5</span> 点热量（原 <span class="old">15</span> 点）。</li>
+<li><b>破片弹</b>：<span class="nerf">不再拥有“源自传奇敌人的爆炸有 50% 更多命中伤害”</span>。</li>
+<li><b>爆炸手雷</b>：现在消耗 <span class="buff">5</span> 点热量（原 <span class="old">15</span> 点）。</li>
+<li><b>爆炸射击</b>（Explosive Shot）：现在击中被点燃的敌人时会引发爆炸，在敌人周围区域内造成该点燃每秒伤害的一部分。爆炸射击<span class="nerf">不再能够点燃</span>。</li>
+<li><b>电流碎片</b>（Galvanic Shards）：已更名为电震碎片（Shockburst Shards）。现在命中感电敌人时会产生一次伤害脉冲，根据命中的碎片数量造成更多伤害并拥有更大范围效果。<span class="nerf">它不再能够感电或累积电殛，也不再连锁</span>。现在是阶级 9 技能（原为阶级 5）。</li>
+<li><b>毒气手雷</b>：现在在所有宝石等级下的基础半径为 1.8 米（原 1.4-2 米）。现在随等级提升获得额外冷却次数，在宝石等级 20 时最多可达 <span class="buff">6</span> 次冷却（原在所有等级为 <span class="old">3</span> 次）。毒云现在扩散更快，并根据宝石等级扩散至更大范围。爆炸现在在宝石等级 5-20 时造成 <span class="buff">261-735%</span> 攻击伤害（原 <span class="old">218-612%</span>），毒气云现在造成 <span class="buff">232-779%</span> 攻击伤害（原 <span class="old">218-612%</span>）。</li>
+<li><b>高速弹</b>：裂痕护甲现在的持续时间与破甲相同（15 秒），并在施加时刷新持续时间。</li>
+<li><b>冰碎片</b>：现在基础持续时间为 <span class="nerf">10 秒</span>（原为<span class="old">无限持续时间</span>）。</li>
+<li><b>燃烧射击</b>：现在你以此技能施加的点燃造成伤害的速度快 200%（原为“快 200%”），单次命中中每枚碎片使点燃持续时间延长 30% 更多（原为“增加”），并且攻击伤害在 3-20 级时为 <span class="buff">13-40%</span>（原 <span class="old">11-36%</span>）。现在消耗 <span class="buff">5</span> 点热量（原 <span class="old">15</span> 点）。</li>
+<li><b>迫击炮</b>：现在拥有与所镶嵌手雷技能相同的冷却。现在持续时间为 <span class="buff">12 秒</span>（原 <span class="old">8 秒</span>），并且拥有 <span class="nerf">35% 更少生命</span>。现在放置费用<span class="buff">降低 50%</span>，且被辅助手雷技能的魔力消耗<span class="buff">降低 50%</span>。修复了迫击炮默认上限为 2、但描述为上限 1 的问题。</li>
+<li><b>等离子爆破</b>：为防止意外取消，若你已充能至 90%，等离子爆破将无法被取消，它会继续充能至 100% 然后释放弩矢。现在拥有 +2 秒附加攻击时间（原为 +2 秒总攻击时间）。使用点击移动操作的玩家在吟唱时可以更快地转向。</li>
+<li><b>攻城弩炮</b>：火炮现在在宝石等级 9-20 时造成 <span class="buff">54-87%</span> 攻击伤害（原 <span class="old">44-66%</span>）。爆炸现在在宝石等级 9-20 时造成 <span class="buff">108-174%</span> 攻击伤害（原 <span class="old">88-132%</span>）。现在持续时间为 <span class="buff">12 秒</span>（原 <span class="old">8 秒</span>），并且拥有 <span class="nerf">35% 更少生命</span>。</li>
+<li><b>速射</b>：<span class="buff">不再过热</span>，意味着你可以在达到最大热量后继续射击。</li>
+<li><b>电震弹</b>（Shockburst Rounds）：已更名为电流弹（Galvanic Rounds）。<span class="buff">不再拥有“无法感电”</span>。现在命中敌人时会发射连锁闪电光束。现在在宝石等级 1-20 时造成 <span class="buff">30-190%</span> 攻击伤害（原 <span class="old">10-36%</span>），并拥有 <span class="buff">400% 更多感电几率</span>。光束造成的伤害与投射物相同，并连锁两次。现在是阶级 5 技能（原为阶级 11）。</li>
+<li><b>风暴爆破弩矢</b>：现在若被弧形射击命中（例如被电流弹连锁至），可以被引爆。爆炸现在在宝石等级 9-20 时造成 <span class="buff">267-632%</span> 攻击伤害（原 <span class="old">222-470%</span>），并且被引爆器引爆时造成 <span class="buff">30% 更多伤害</span>。现在是阶级 11 技能（原为阶级 9）。</li>
+</ul>
+<h3 id="elemental-skills">元素技能改动</h3>
+<ul class="pn">
+<li>由活体炸弹、霜爆（Frost Bomb）与风暴之球产生的灌注，现在会被施法者<span class="buff">自动收集</span>，无论距离多远。</li>
+<li>以下技能的冷却已被移除：烈焰爆破、冬之眼、冰裂（Snap）与闪电导管。</li>
+<li><b>电弧</b>：现在在宝石等级 5 时造成 <span class="buff">3-59</span> 闪电伤害（原 <span class="old">2-39</span>），在宝石等级 20 时提升至 <span class="buff">31-585</span> 闪电伤害（原 <span class="old">20-386</span>），并且在闪电灌注时造成 <span class="nerf">100% 更多伤害</span>（原 <span class="old">200%</span>）。</li>
+<li><b>球状闪电</b>：现在在宝石等级 11 时造成 <span class="buff">2-35</span> 闪电伤害（原 <span class="old">2-33</span>），在宝石等级 20 时提升至 <span class="buff">6-119</span> 闪电伤害（原 <span class="old">6-105</span>）。现在拥有 <span class="buff">500% 更多感电几率</span>（原 <span class="old">375%</span>）。</li>
+<li><b>彗星</b>：不再拥有 +1 秒总施法时间。现在基础施法时间为 <span class="nerf">2.4 秒</span>（原 <span class="old">1 秒</span>）。</li>
+<li><b>元素弱点</b>：现在在宝石等级 7-20 时的持续时间为 <span class="buff">8.4-9 秒</span>（原 <span class="old">6.4-7.4 秒</span>）。</li>
+<li><b>冬之眼</b>：现在在宝石等级 13 时造成 <span class="nerf">9-13</span> 冰霜伤害（原 <span class="old">16-24</span>），在宝石等级 20 时提升至 <span class="nerf">22-32</span> 冰霜伤害（原 <span class="old">40-59</span>）。现在每秒发射 <span class="nerf">20</span> 枚碎片投射物（原 <span class="old">30</span>），在经过元素地面效果或法球时获得伤害的 <span class="nerf">50%</span> 作为对应类型的额外伤害（原 <span class="old">100%</span>），施法时间为 <span class="nerf">2 秒</span>（原 <span class="old">1.4 秒</span>）。每次使用该技能对每个敌人的首次命中造成 <span class="nerf">400% 更多伤害</span>（原 <span class="old">900%</span>）。</li>
+<li><b>火球</b>：现在在宝石等级 3 时造成 <span class="buff">16-24</span> 火焰伤害（原 <span class="old">15-22</span>），在宝石等级 20 时提升至 <span class="buff">266-399</span> 火焰伤害（原 <span class="old">224-336</span>）。</li>
+<li><b>火焰风暴</b>：现在在宝石等级 11 时造成 <span class="buff">37-56</span> 火焰伤害（原 <span class="old">31-47</span>），在宝石等级 20 时提升至 <span class="buff">133-200</span> 火焰伤害（原 <span class="old">111-167</span>）。冰霜弹现在在宝石等级 11 时造成 <span class="buff">32-48</span> 冰霜伤害（原 <span class="old">27-40</span>），在宝石等级 20 时提升至 <span class="buff">114-171</span> 冰霜伤害（原 <span class="old">95-143</span>）；闪电弹现在在宝石等级 11 时造成 <span class="buff">5-101</span> 闪电伤害（原 <span class="old">4-85</span>），在宝石等级 20 时提升至 <span class="buff">19-361</span> 闪电伤害（原 <span class="old">16-302</span>）。火焰灌注提供 <span class="buff">100% 更多伤害</span>（原为“增加伤害”）。</li>
+<li><b>冰墙</b>：现在只有 <span class="nerf">1</span> 次冷却使用次数（原 <span class="old">3</span> 次）。冷却现在为 <span class="buff">3 秒</span>（原 <span class="old">5 秒</span>）。</li>
+<li><b>焚烧</b>：现在在宝石等级 9-20 时每秒造成 <span class="buff">39-201.4</span> 火焰伤害（原 <span class="old">11.2-57.6</span>）。现在在使用技能期间拥有 <span class="buff">50%</span> 移动速度惩罚（原 <span class="old">70%</span>）。</li>
+<li><b>闪电导管</b>：不再拥有 +1 秒总施法时间。现在施法时间为 <span class="nerf">2.4 秒</span>（原 <span class="old">1 秒</span>），在宝石等级 13 时造成 <span class="nerf">49-146</span> 闪电伤害（原 <span class="old">69-208</span>），在宝石等级 20 时提升至 <span class="nerf">133-398</span> 闪电伤害（原 <span class="old">189-568</span>）。添加了“收益”标签，但由于该技能本来就无法感电，这不影响实际功能。</li>
+<li><b>闪电传送</b>：减益持续时间为 <span class="buff">6 秒</span>（此前 <span class="old">4 秒</span>）。</li>
+<li><b>活体炸弹</b>：1 个活动种子的上限现在<span class="buff">按每个敌人计算</span>（原为全局）。</li>
+<li><b>风暴之球</b>：现在作为阶级 5 技能宝石提供（原为阶级 3）。</li>
+<li><b>冰裂</b>：现在施法时间为 <span class="nerf">0.75 秒</span>（原 <span class="old">0.5 秒</span>），并且现在可以在稀有与传奇敌人身上多次消耗冻结。现在作为阶级 3 技能宝石提供（原为阶级 5）。<span class="nerf">不再拥有“源自传奇敌人的爆炸有 50% 更多命中伤害”</span>。</li>
+<li><b>电火花</b>：同时发射的投射物对同一目标最多每 <span class="nerf">1 秒</span>命中一次（原为每 <span class="old">0.66 秒</span>）。</li>
+<li><b>时空锁链</b>：现在在宝石等级 7-20 时的持续时间为 <span class="buff">8.4-9 秒</span>（原 <span class="old">6.4-7.4 秒</span>）。</li>
+</ul>
+<h3 id="mace-skills">锤类技能改动</h3>
+<ul class="pn">
+<li>许多锤类技能的攻速惩罚已被移除，改为附加攻击时间，其数值随攻击速度缩放。总体而言，这些技能在双手锤下会更快，在单手锤下则表现相近或略有改善。</li>
+<li>许多锤类技能的视觉效果已更新。</li>
+<li><b>破甲者</b>：攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">80%</span>），并且拥有 0.15 秒附加攻击时间。双持时拥有 <span class="nerf">30% 更多攻击速度</span>（原 <span class="old">40%</span>），并且<span class="nerf">不再拥有 +0.2 米近战打击距离</span>。品质现在提供“<span class="buff">0-20% 更多</span>护甲破坏”（原为“<span class="old">0-20% 增加</span>护甲破坏”）。</li>
+<li><b>先祖战士图腾</b>：放置时<span class="buff">不再消耗魔力</span>。</li>
+<li><b>碎骨</b>：现在在晕眩敌人时给予耐力球。晕眩普通与魔法怪物给予 <span class="buff">1 个</span>耐力球，稀有怪物给予 <span class="buff">2 个</span>，传奇怪物给予 <span class="buff">3 个</span>。品质现在在 20% 品质时提供 <span class="buff">20% 更多物理伤害</span>（原为 <span class="old">20% 增加攻击速度</span>）。攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">60%</span>），并且拥有 0.45 秒附加攻击时间。<span class="nerf">不再拥有 +0.2 米近战打击距离</span>。</li>
+<li><b>地震</b>：<span class="nerf">不再拥有 100% 增加</span>其创造的锯齿地面的幅度。地震的锯齿地面喷发前的延迟现在改为引爆时间，而非技能效果持续时间。地震不再被限制无法在已有地面上创造锯齿地面。攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">75%</span>），并且拥有 0.2 秒附加攻击时间。</li>
+<li><b>大地破碎</b>：大地破碎的尖刺已更名为大地之柱。现在在 7-20 级时最多拥有 <span class="buff">6-9</span> 根大地之柱（原在所有等级为 <span class="old">6</span> 根），基础持续时间为 <span class="buff">8 秒</span>（原 <span class="old">6 秒</span>）。攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">80%</span>），并且拥有 0.1 秒附加攻击时间。攻击时现在会向前迈出一步，与熔岩裂隙类似。</li>
+<li><b>锻造之锤</b>：攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">70%</span>），并且拥有 0.3 秒附加攻击时间。</li>
+<li><b>神之锤</b>：锤落的持续时间现在<span class="nerf">无法被缩放</span>。</li>
+<li><b>炼狱战吼</b>：燃烧（Combust）现在根据你的武器伤害造成攻击伤害，在宝石等级 3-20 时造成 61-181% 攻击伤害（原为<span class="old">基础火焰攻击伤害</span>）。</li>
+<li><b>跃击</b>：现在拥有 +0.65 秒附加攻击时间，并根据移动距离额外最多 0.5 秒（原为总攻击时间）。现在拥有 0.65 秒的最小使用时间。</li>
+<li><b>熔岩爆破</b>：攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">75%</span>），并且拥有 0.2 秒附加攻击时间。现在其施加的点燃还会造成等同于点燃伤害 <span class="buff">50%</span> 的破甲。</li>
+<li><b>完美一击</b>：现在可以在移动中充能。</li>
+<li><b>盾墙</b>：现在基础攻击时间为 <span class="buff">1 秒</span>（原 <span class="old">1.25 秒</span>）。</li>
+<li><b>震荡波图腾</b>：魔力消耗<span class="buff">降低 70%</span>。</li>
+<li><b>践踏</b>：开始奔跑前的蓄力时间<span class="buff">缩短约 70%</span>。蓄力时间不再随攻击速度缩放，与技能的其余部分保持一致。</li>
+<li><b>裂地</b>：动画已更改，使其使用起来流畅得多。若你在移动中使用，现在会保留动量。攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">40%</span>），附加攻击时间为 0.7 秒，随攻击速度缩放。</li>
+<li><b>超载重击</b>：现在可以在移动中充能。</li>
+<li><b>熔岩裂隙</b>：攻击速度现在为基础值的 <span class="buff">100%</span>（原 <span class="old">80%</span>），并且拥有 0.15 秒附加攻击时间。</li>
+</ul>
+
+<h3 id="occult-skills">秘术技能改动</h3>
+<ul class="pn">
+<li>我们对精魄吸取（Essence Drain）这类混沌持续伤害技能在游戏后期被其他选择超越感到不满，尽管它们在前期显得极为强大。我们在此调整了数值成长，目标是让该流派在进入更高等级内容时仍能立足：使其在前期战役中造成的伤害略微降低，但能够向终局内容成长得更远。我们还新增了技能并重做了辅助宝石，例如灵魂抽取（Soul Extraction）与更新后的腐朽诅咒（Decaying Hex），它们能为提升终局伤害提供更多选择。</li>
+<li><b>精魄吸取</b>（Essence Drain）：持续伤害在宝石等级 3-20 时每秒造成 <span class="nerf">16.5</span>-<span class="buff">454.8</span> 点混沌伤害（原 <span class="old">19.3-443.5</span>）。该数值在更高等级会继续变强，例如在等级 30 时现在每秒造成 <span class="buff">2368.1</span> 点混沌伤害（原 <span class="old">1955.8</span>）。</li>
+<li><b>灵魂抽取</b>（Soul Extraction）：新增技能。撕裂身前敌人的灵魂，造成混沌伤害。移除敌人身上的腐朽，以造成大幅提高的伤害。</li>
+<li><b>灵魂撕裂</b>（Soul Rend）：新增技能，可通过新的基础物品撕裂法杖（Rending Staff）获得。该技能会移除目标身上的腐朽，以造成大幅提高的伤害，机制与灵魂抽取类似。</li>
+<li><b>束缚幽魂</b>（Bind Spectre）：召唤幽魂所需的灵，对于生命与伤害较低的怪物最多降低 <span class="buff">35%</span>，对于生命与伤害极高的怪物则无变化。</li>
+<li><b>骸骨奉献</b>（Bone Offering）：爆炸现在正确地受到范围类词缀影响。</li>
+<li><b>骸骨奉献</b>（Bone Offering）：带盾的召唤物会吸收第一次超过其最大生命 <span class="buff">5%</span> 的击中（原 <span class="old">25%</span>），目的是让该效果更容易触发。带盾的召唤物在护盾失去后，还会在 1 秒内承受 <span class="buff">30%</span> 更少伤害。</li>
+<li><b>传染</b>（Contagion）：现在会将杀死目标身上的每一种中毒各自传播给范围内的一名敌人，而非将每一种都传播给所有敌人。若可能，每种中毒会分别传播给不同的敌人。现在在宝石等级 1-20 时造成每秒 <span class="buff">1-47</span> 点腐朽。</li>
+<li><b>虚弱</b>（Enfeeble）：现在在宝石等级 3-20 时持续 <span class="buff">8-9</span> 秒（原 <span class="old">6.2-7.4</span>）。</li>
+<li><b>黑暗雕像</b>（Dark Effigy）：魔力消耗降低 <span class="buff">70%</span>。</li>
+<li><b>诅咒爆破</b>（Hexblast）：不再需要诅咒已流逝一半持续时间才能以敌人为目标，但在这种情况下造成的伤害降低 <span class="nerf">65%</span>，范围效果降低 <span class="nerf">50%</span>。</li>
+<li><b>亵渎仪式</b>（Profane Ritual）：现在在宝石等级 7-20 时造成每秒 <span class="buff">39-326.1</span> 点腐朽。</li>
+<li><b>贪婪虫群</b>（Ravenous Swarm）：虫群现在攻击速度提高 <span class="buff">40%</span>，且不再在持续时间结束后消失。</li>
+<li><b>骷髅纵火者</b>（Skeletal Arsonist）：因“爆裂消亡”（Explosive Demise）指令技能效果而爆炸的召唤物，现在被视为引爆源。</li>
+<li><b>骷髅蛮兵</b>（Skeletal Brute）：整体伤害提高 <span class="buff">20%</span>，“指令：碎裂咆哮”现在在宝石等级 13 时造成 <span class="buff">125-187</span> 点冰霜伤害（原 <span class="old">79-118</span>），在宝石等级 20 时提升至 <span class="buff">326-489</span> 点（原 <span class="old">188-282</span>）。此外，其冷却时间现在为 <span class="buff">3</span> 秒（原 <span class="old">8 秒</span>）。</li>
+<li><b>骷髅冰霜法师</b>（Skeletal Frost Mage）：“指令：寒冰护甲”的冷却时间现在为 <span class="buff">6</span> 秒（原 <span class="old">12 秒</span>），寒冰护甲的持续时间现在为 <span class="nerf">4</span> 秒（原 <span class="old">6 秒</span>）。</li>
+<li><b>骷髅狙击手</b>（Skeletal Snipers）：“指令：毒气箭”的冷却时间现在为 <span class="buff">4</span> 秒（原 <span class="old">6 秒</span>）。</li>
+<li><b>易伤</b>（Vulnerability）：现在在宝石等级 7-20 时持续 <span class="buff">8.4-9</span> 秒（原 <span class="old">6.4-7.4</span>）。</li>
+</ul>
+
+<h3 id="primal-skills">原始技能改动</h3>
+<ul class="pn">
+<li><b>十字斩</b>（Cross Slash）：现在从宝石等级中获得的伤害比此前更多。</li>
+<li><b>凶猛咆哮</b>（Ferocious Roar）：每次强化击中的破甲量降低约 <span class="nerf">30%</span>。</li>
+<li><b>烈焰吐息</b>（Flame Breath）：现在冷却时间为 <span class="buff">6</span> 秒（原 <span class="old">10 秒</span>）。使用期间的移动速度惩罚现在为 <span class="buff">30%</span>（原 <span class="old">40%</span>）。</li>
+<li><b>狂怒重击</b>（Furious Slam）：现在在 20% 品质时获得相当于伤害 20% 的额外物理伤害（原为提高 40% 晕眩阈值）。</li>
+<li><b>山峦之怒</b>（Fury of the Mountain）：基础魔力消耗降低 <span class="buff">25%</span>。现在具有火焰标签。</li>
+<li><b>月之突袭</b>（Lunar Assault）：现在在 20% 品质时获得相当于伤害 <span class="buff">20%</span> 的额外冰霜伤害（原 <span class="old">10%</span>）。</li>
+<li><b>油脂弹幕</b>（Oil Barrage）：强化油脂弹幕现在具有<span class="nerf">使用此技能时无法获得暴击球</span>。</li>
+<li><b>扑击</b>（Pounce）：现在具有 0.35 秒附加攻击时间（原为 0.2 秒总攻击时间）。现在具有 0.5 秒最低使用时间。</li>
+<li><b>暴走</b>（Rampage）：现在每秒消耗 <span class="buff">4</span> 点怒气（原 <span class="old">5</span>）。现在所有等级下造成的伤害提高约 <span class="buff">6%</span>。这属于增强。</li>
+<li><b>滚动熔岩</b>（Rolling Magma）：现在基础攻击速度为 <span class="buff">100%</span>（原 <span class="old">80%</span>）。使用期间的移动速度惩罚现在为 <span class="buff">50%</span>（原 <span class="old">70%</span>）。</li>
+<li><b>法术图腾</b>（Spell Totem）：现在使镶嵌技能每消耗一个暴击球就造成 <span class="buff">20%</span> 更多伤害（原 <span class="old">10%</span>）。</li>
+<li><b>鞭笞藤蔓</b>（Thrashing Vines）：藤蔓锁定附近目标的间隔现在受施法速度词缀影响。</li>
+<li><b>雷暴</b>（Thunderstorm）：品质现在提供 0-20% 更高的浸透（Drenched）幅度（原提供 0-5% 更高的冻结累积与 0-10% 更高的感电几率）。</li>
+<li><b>龙卷风</b>（Tornado）：现在所有宝石等级下造成 <span class="buff">50%</span> 更多物理伤害。现在具有火焰、冰霜与闪电标签。</li>
+<li><b>火山</b>（Volcano）：喷发现在在等级 1 时造成 2-6 点火焰伤害，在等级 20 时提升至 <span class="buff">129-194</span> 点火焰伤害（原等级 20 时为 <span class="old">121-181</span>）。投射物现在在等级 1 时造成 3-5 点火焰伤害，在等级 20 时提升至 <span class="buff">99-149</span> 点火焰伤害（原等级 20 时为 <span class="old">92-138</span>）。现在在宝石等级 10 时获得 <span class="buff">+1</span> 上限，在宝石等级 20 时获得 <span class="buff">+2</span> 上限。吟唱时可以更快地重新指定目标。</li>
+<li><b>翼击</b>（Wing Blast）：现在具有 0.3 秒附加攻击时间（原为 0.3 秒总攻击时间）。现在所有等级下造成的伤害提高约 <span class="buff">10%</span>。</li>
+</ul>
+
+<h3 id="spear-skills">长矛技能改动</h3>
+<ul class="pn">
+<li>许多长矛技能在使用技能时的移动速度惩罚现在更小，目的是让该武器成为更灵活的远程选择。具体而言，以下技能在使用技能时的移动速度惩罚现在为 <span class="buff">50%</span>（原 <span class="old">70%</span>）：闪电长矛（Lightning Spear）、旋风、冰川长枪、爆裂长矛、回旋长枪与风暴长枪。</li>
+<li><b>鲜血狩猎</b>（Blood Hunt）：现在具有 0.15 秒附加攻击时间（原为 0.15 秒总攻击时间）。</li>
+<li><b>斩杀弱者</b>（Cull the Weak）：现在在成功斩杀敌人时会额外击中其他目标。</li>
+<li><b>脱离</b>（Disengage）：现在具有 0.2 秒附加攻击时间（原为 0.2 秒总攻击时间）。</li>
+<li><b>元素断裂</b>（Elemental Sundering）：现在攻击速度为基底的 <span class="buff">80%</span>（原 <span class="old">55%</span>）。寒冰脉冲不再对源自传奇敌人的脉冲具有<span class="nerf">50% 更多伤害</span>。</li>
+<li><b>爆裂长矛</b>（Explosive Spear）：狂怒球充能变体现在在宝石等级 1-20 时造成 <span class="buff">200-817%</span> 伤害（原 <span class="old">200-724%</span>），并具有 <span class="buff">100% 更多</span>点燃幅度（原为 100% 提高点燃幅度）。</li>
+<li><b>冰川长枪</b>（Glacial Lance）：爆炸现在在宝石等级 7-20 时造成 <span class="buff">314-755%</span> 攻击伤害（原 <span class="old">307-670%</span>）。</li>
+<li><b>耙击</b>（Rake）：不再具有<span class="nerf">100% 更高</span>的流血幅度。现在具有 0.4 秒附加攻击时间（原为 0.4 秒总攻击时间）。</li>
+<li><b>耙击</b>（Rake）：品质现在提供根据移动距离最多额外 <span class="buff">40%</span> 更多伤害（原 <span class="old">30%</span>）。</li>
+<li><b>索拉里斯之矛</b>（Spear of Solaris）：现在具有 1.4 秒附加攻击时间（原为 1.4 秒总攻击时间），脉冲现在在宝石等级 13-20 时造成 <span class="buff">75-122%</span> 攻击伤害（原 <span class="old">67-110%</span>）。</li>
+<li><b>风暴长枪</b>（Storm Lance）：狂怒球充能变体现在在宝石等级 5-20 时造成 <span class="buff">36-102%</span> 攻击伤害（原 <span class="old">36-91%</span>），引爆现在造成 <span class="buff">189-531%</span> 攻击伤害（原 <span class="old">185-405%</span>）。</li>
+<li><b>雷鸣跃击</b>（Thunderous Leap）：现在具有 1.1 秒附加攻击时间（原为 1.1 秒总攻击时间）。最大移动距离降低 <span class="nerf">15%</span>。现在具有 0.7 秒最低使用时间。</li>
+<li><b>旋风</b>（Twister）：现在在宝石等级 1-20 时造成 <span class="nerf">65-171%</span> 攻击伤害（原 <span class="old">80-232%</span>）。</li>
+<li><b>旋风</b>（Twister）：同时发射的旋风对同一目标最多每 <span class="nerf">1 秒</span>命中一次（原为每 <span class="old">0.66 秒</span>最多命中一次）。</li>
+<li><b>回旋长枪</b>（Whirlwind Lance）：回旋现在造成投射物伤害，而非近战伤害。</li>
+<li><b>风蛇之怒</b>（Wind Serpent's Fury）：毒蛇现在在宝石等级 13-20 时造成 <span class="buff">258-398%</span> 伤害（原 <span class="old">129-199%</span>）。</li>
+</ul>
+
+<h3 id="quarterstaff-skills">长杖技能改动</h3>
+<ul class="pn">
+<li><b>落雷</b>（Falling Thunder）：现在在 20% 品质时每颗暴击球获得 <span class="buff">30%</span> 更多伤害（原 <span class="old">20%</span>）。</li>
+<li><b>闪击</b>（Flicker Strike）：第一次之后的闪击现在以降低 <span class="buff">35%</span> 的距离寻找目标。</li>
+<li><b>冰封领域</b>（Frozen Locus）：现在在 20% 宝石品质时获得 20% 更多冰霜伤害（原为 20% 更高冰缓幅度）。</li>
+<li><b>冰川瀑布</b>（Glacial Cascade）：最终爆发现在会消耗敌人身上的冻结，在等级 1 时造成 <span class="buff">250%</span> 更多伤害，在等级 20 时提升至 <span class="buff">345%</span>（原为所有等级下对非传奇敌人造成 <span class="old">250%</span> 更多伤害、对传奇敌人造成 <span class="old">425%</span> 更多伤害）。现在基础攻击速度为 <span class="buff">80%</span>（原 <span class="old">75%</span>）。现在在 20% 品质时获得相当于伤害 <span class="buff">20%</span> 的额外冰霜伤害（原 <span class="old">15%</span>）。</li>
+<li><b>查尤拉之手</b>（Hand of Chayula）：现在攻击速度为基底的 <span class="buff">100%</span>（原 <span class="old">89%</span>），附加攻击时间为 0.5 秒（原为 0.35 秒总攻击时间）。</li>
+<li><b>聚集风暴</b>（Gathering Storm）：现在具有 0.8 秒附加攻击时间（原为 0.8 秒总攻击时间）。</li>
+<li><b>杀戮掌</b>（Killing Palm）：现在在宝石等级 1-20 时可冲刺并击打 2-4 个额外有效目标。此前该效果意外地没有上限，导致额外冲刺会不受控制地击中大量敌人。</li>
+<li><b>毁灭真言</b>（Mantra of Destruction）：现在被视为法术。</li>
+<li><b>虹吸打击</b>（Siphoning Strike）：感电消耗伤害现在随宝石等级成长得更多。品质现在在 20% 品质时提供 30% 更多晕眩累积（原为 50% 迷眩几率）。</li>
+<li><b>风暴连击</b>（Tempest Flurry）：第三与第四段攻击现在所有等级下造成 <span class="buff">15%</span> 更多伤害。</li>
+<li><b>翻越冲击</b>（Vaulting Impact）：现在具有 1 秒附加攻击时间（原为 1 秒总攻击时间）。破碎姿态（Broken Stance）现在储存击中物理伤害的 <span class="buff">20%</span>（原 <span class="old">10%</span>）。</li>
+<li><b>冰霜之波</b>（Wave of Frost）：所有宝石等级下伤害提高 <span class="buff">12%</span>。</li>
+<li><b>旋转突袭</b>（Whirling Assault）：现在具有 1.5 秒附加攻击时间（原为 1 秒总攻击时间）。品质现在提供 30% 更多晕眩累积（原为提高 20% 攻击速度）。<span class="nerf">不再随等级获得更多范围效果</span>。</li>
+<li><b>风爆</b>（Wind Blast）：现在所有宝石等级下造成 <span class="buff">10%</span> 更多伤害。</li>
+</ul>
+
+<h3 id="kalguuran-skills">卡尔古尔技能改动</h3>
+<ul class="pn">
+<li><b>阴森石柱</b>（Grim Pillars）：喷发现在在等级 20 时造成 <span class="nerf">74-111</span> 点冰霜伤害（原等级 20 时为 <span class="old">99-149</span>），爆炸现在在等级 20 时造成 <span class="nerf">128-191</span> 点冰霜伤害（原等级 20 时为 <span class="old">159-239</span>）。现在施法时间为 <span class="nerf">1.00</span> 秒（原 <span class="old">0.70 秒</span>），并且现在所有等级下都会创造 <span class="nerf">5</span> 根阴森石柱（原 <span class="old">8</span>）。</li>
+<li><b>脉线</b>（Leylines）：现在在宝石等级 1-20 时提供在脉线上时造成 <span class="buff">10-29%</span> 更多伤害（原仅为法术伤害）。</li>
+<li><b>驳斥</b>（Refutation）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>卡尔古尔的残迹</b>（Remnants of Kalguur）：现在在定身敌人时有 <span class="buff">50%</span> 几率生成残迹（原仅在你晕眩敌人时）。宝石军团兵（Gemling Legionnaire）的进阶奇术（Advanced Thaumaturgy）所提供的品质加成现在也会正确生效。</li>
+<li><b>排斥</b>（Repulsion）：符文护盾（Runic Ward）消耗降低约 <span class="buff">66%</span>，并且现在每次爆炸都会产生符文护盾消耗。现在在宝石等级 3-20 时持续 <span class="buff">8-9</span> 秒（原 <span class="old">6.2-7.4</span>）。</li>
+<li><b>天降</b>（Skyfall）：不再具有 +1 秒总施法时间。现在基础施法时间为 <span class="nerf">2.4</span> 秒（原 <span class="old">1 秒</span>）。</li>
+</ul>
+
+<h3 id="spirit-skills">精魄技能改动</h3>
+<ul class="pn">
+<li><b>战旗技能</b>：不再共享全局上限，现在每种战旗限 1 个。它们现在需要 <span class="buff">100</span> 点荣耀才能使用（原 <span class="old">200</span>），但战旗每次击中现在只产生一半的荣耀。战旗技能现在所有宝石等级下持续 <span class="buff">10</span> 秒（原在等级 4-20 时为 <span class="old">6-9.8 秒</span>），战旗光环半径现在在宝石等级 4-20 时为 <span class="nerf">4.5</span>-<span class="buff">6.1</span> 米（原所有宝石等级下为 <span class="old">6 米</span>）。战旗技能攻击传奇怪物时现在产生 <span class="nerf">50% 更少</span>荣耀。</li>
+<li><b>炼金术士之恩</b>（Alchemist's Boon）：现在是 4 级持续增益宝石（原为 14 级）。现在在等级 4-20 时提供每秒获得 <span class="buff">0.40-0.67</span> 点药剂充能（原 <span class="old">0.22-0.23</span>）。品质现在在 20% 时提供每秒 <span class="buff">+0.10</span> 点药剂充能（原 <span class="old">+0.03</span>）。</li>
+<li><b>极地护甲</b>（Arctic Armour）：不再每层造成冰霜伤害。现在在宝石等级 20 时造成 <span class="buff">164-246</span> 点冰霜伤害（原每层 <span class="old">101-152</span>），冰缓幅度提高 <span class="buff">300% 更多</span>（原 <span class="old">100%</span>），冻结累积提高 <span class="buff">200% 更多</span>（原 <span class="old">100%</span>）。</li>
+<li><b>树皮术</b>（Barkskin）：品质现在在 20% 品质时提供相当于已损失能量护盾 <span class="buff">15%</span> 的额外护甲（原 <span class="old">5%</span>）。</li>
+<li><b>暴击时触发</b>（Cast on Critical）：移除了一项隐藏倍率，该倍率此前会导致产生的能量高于预期。</li>
+<li><b>元素异常时触发</b>（Cast on Elemental Ailment）：由点燃获得的能量现在正确地受到点燃将造成的伤害占敌人异常状态阈值的百分比影响。此改动的结果是，提高点燃的持续时间与幅度现在会产生更多能量。</li>
+<li><b>充能调节</b>（Charge Regulation）：现在在宝石等级 14-20 时，在你拥有暴击球时提供 27-30% 提高暴击几率（原为 24-26% 更多暴击几率）。现在还在你拥有狂怒球时提供 <span class="nerf">18-19%</span> 提高技能速度（原 <span class="old">24-25%</span>）。</li>
+<li><b>康复</b>（Convalescence）：<span class="nerf">不再在精魄宝石切割菜单的女巫页面中提供</span>。</li>
+<li><b>灰烬之捷</b>（Herald of Ash）：现在在宝石等级 4-20 时，点燃视为造成相当于过量伤害 <span class="buff">30-49%</span> 的火焰伤害，而非按每秒造成过量伤害 <span class="old">17.67-23%</span> 的火焰伤害来点燃。这不会影响技能的基本功能，但修复了若干导致其点燃无法正常生效的错误。</li>
+<li><b>岩浆屏障</b>（Magma Barrier）：现在注明冷却回复速度词缀同样作用于注能时间，这仅是描述性改动。充能时间现在属于可被冷却影响的重复间隔。现在在 <span class="buff">4</span> 秒后完全注能（原 <span class="old">8 秒</span>）。</li>
+<li><b>鲜血之捷</b>（Herald of Blood）：不再摧毁其引发爆炸的敌人尸体。现在在宝石等级 4-20 时提供 <span class="buff">10-29%</span> 提高你施加的流血幅度，并且<span class="nerf">不再提供 43-59% 的加重流血几率</span>。</li>
+<li><b>瘟疫之捷</b>（Herald of Plague）：现在会传播被击杀目标身上的所有普通中毒，而非只传播最强的那一种，但每种中毒只会传播给单个敌人，并尽可能优先选择不同的敌人。</li>
+<li><b>幻影弓手</b>（Mirage Archer）：已更名为投射幻影（Projected Mirage）。现在具有 <span class="nerf">20%</span> 提高保留效率（原 <span class="old">40%</span>）。</li>
+<li><b>瘟疫携带者</b>（Plague Bearer）：现在会根据你施加且正在影响其目标的中毒幅度，随时间储存中毒。瘟疫携带者造成的伤害现在无法被增幅，因为它是根据已经过一次增幅的中毒伤害计算的。现在储存预期中毒伤害的 <span class="buff">6%</span>（原 <span class="old">4%</span>），在宝石等级 4-20 时最高为 <span class="buff">296-22886</span>（原 <span class="old">197-15257</span>）。现在施加坏死毒性。</li>
+<li><b>压倒性存在</b>（Overwhelming Presence）：现在使你周围领域内的敌人在宝石等级 8-20 时具有 <span class="buff">18-24% 更低</span>的元素异常阈值（原为降低元素异常阈值），以及 <span class="buff">19-25% 更低</span>的晕眩阈值（原为降低晕眩阈值）。</li>
+<li><b>狂怒之灵</b>（Raging Spirits）：现在在精魄宝石切割菜单的女巫页面中提供，而非法师页面。</li>
+<li><b>铁蒺藜轨迹</b>（Trail of Caltrops）：现在当你闪避或使用位移技能时会创造 <span class="buff">3</span> 个铁蒺藜（原仅在你闪避时）。</li>
+<li><b>风之舞者</b>（Wind Dancer）：疾风（Gale Force）触发的攻击不再造成近战伤害，无论你装备何种武器。</li>
+</ul>
+
+<h3 id="item-skills">物品技能改动</h3>
+<ul class="pn">
+<li><b>电流场</b>（Galvanic Field）：球体持续时间现在为 <span class="buff">8</span> 秒（原 <span class="old">6 秒</span>）。</li>
+<li><b>招架</b>（Parry）：现在随等级成长，在宝石等级 1-20 时造成 <span class="buff">65-171%</span> 伤害（原所有等级均为 <span class="old">65%</span>）。</li>
+<li><b>招架</b>（Parry）：现在根据已装备盾牌的护甲与闪避值获得附加物理伤害（原仅基于闪避值）。</li>
+<li><b>力量印记</b>（Sigil of Power）：现在会列出其上限，该上限此前可以被提高但未作说明。</li>
+</ul>
+
+<h2 id="support-gem-changes" class="sec">辅助宝石改动</h2>
+<ul class="pn">
+<li><b>暗舌之斥</b>（Darktongue's Reproach）：新增世系辅助宝石。</li>
+<li><b>巨狼之灾</b>（Greatwolf's Bane）：新增世系辅助宝石。</li>
+<li><b>希瑞之引</b>（Hyrri's Draw）：新增世系辅助宝石。</li>
+<li><b>纯真之志</b>（Innocence's Ambition）：新增世系辅助宝石。</li>
+<li><b>伦达拉之疾风</b>（Lundara's Gale）：新增世系辅助宝石。</li>
+<li><b>梅吉诺德之傲</b>（Meginord's Pride）：新增世系辅助宝石。</li>
+<li><b>恩加马胡之火</b>（Ngamahu's Fire）：新增世系辅助宝石。</li>
+<li><b>塞维拉之虔诚</b>（Sevira's Devotion）：新增世系辅助宝石。</li>
+<li><b>塞维拉之恶意</b>（Sevira's Malice）：新增世系辅助宝石。</li>
+<li><b>赛拉斯之饥渴</b>（Silas' Hunger）：新增世系辅助宝石。</li>
+<li><b>索莱拉之怨毒</b>（Solerai's Spite）：新增世系辅助宝石。</li>
+<li><b>维里迪之引领</b>（Viridi's Lead）：新增世系辅助宝石。</li>
+<li><b>丰沛残迹 I</b>（Abundant Remnants I）：新增辅助宝石。</li>
+<li><b>丰沛残迹 II</b>（Abundant Remnants II）：新增辅助宝石。</li>
+<li><b>增幅</b>（Amplification）：新增辅助宝石。</li>
+<li><b>先祖优势</b>（Ancestral Advantage）：新增辅助宝石。</li>
+<li><b>先祖炼狱</b>（Ancestral Inferno）：新增辅助宝石。</li>
+<li><b>护甲内爆</b>（Armour Implosion）：新增辅助宝石。</li>
+<li><b>大气魔力</b>（Atmospheric Mana）：新增辅助宝石。</li>
+<li><b>魅惑暗影</b>（Beguiling Shades）：新增辅助宝石。</li>
+<li><b>利刃喷发</b>（Blade Eruption）：新增辅助宝石。</li>
+<li><b>鲜血撕裂</b>（Blood Reave）：新增辅助宝石。</li>
+<li><b>嗜血</b>（Bloodthirst）：新增辅助宝石。</li>
+<li><b>破钉</b>（Breaking Pin）：新增辅助宝石。</li>
+<li><b>劈砍姿态</b>（Cleaving Stance）：新增辅助宝石。</li>
+<li><b>冰霜抑制</b>（Cold Inhibitor）：新增辅助宝石。</li>
+<li><b>燃烧</b>（Combustion）：新增辅助宝石。</li>
+<li><b>隐匿</b>（Conceal）：新增辅助宝石。</li>
+<li><b>腐朽</b>（Decay）：新增辅助宝石。</li>
+<li><b>防御姿态</b>（Defensive Stance）：新增辅助宝石。</li>
+<li><b>肢解 I</b>（Dismember I）：新增辅助宝石。</li>
+<li><b>肢解 II</b>（Dismember II）：新增辅助宝石。</li>
+<li><b>耐久 II</b>（Durability II）：新增辅助宝石。</li>
+<li><b>元素穿透</b>（Elemental Penetration）：新增辅助宝石。</li>
+<li><b>侵蚀之沙</b>（Eroding Sands）：新增辅助宝石。</li>
+<li><b>渐强图腾</b>（Escalating Totems）：新增辅助宝石。</li>
+<li><b>割除</b>（Excision）：新增辅助宝石。</li>
+<li><b>爆裂撤退</b>（Explosive Retreat）：新增辅助宝石。</li>
+<li><b>火焰抑制</b>（Fire Inhibitor）：新增辅助宝石。</li>
+<li><b>愤怒之泉</b>（Font of Anger）：新增辅助宝石。</li>
+<li><b>自冰封之缘</b>（From the Icy Brink）：新增辅助宝石。</li>
+<li><b>电流淬刃 I</b>（Galvanising Blades I）：新增辅助宝石。</li>
+<li><b>电流淬刃 II</b>（Galvanising Blades II）：新增辅助宝石。</li>
+<li><b>荣耀屠戮</b>（Glorious Carnage）：新增辅助宝石。</li>
+<li><b>凿击</b>（Gouge）：新增辅助宝石。</li>
+<li><b>接地棒</b>（Grounding Rod）：新增辅助宝石。</li>
+<li><b>蓄势风暴</b>（Growing Storm）：新增辅助宝石。</li>
+<li><b>临头末日</b>（Imminent Doom）：新增辅助宝石。</li>
+<li><b>穿刺之刃 I</b>（Impaling Blade I）：新增辅助宝石。</li>
+<li><b>穿刺之刃 II</b>（Impaling Blade II）：新增辅助宝石。</li>
+<li><b>穿刺之刃 III</b>（Impaling Blade III）：新增辅助宝石。</li>
+<li><b>炼狱赋能</b>（Infernal Empowerment）：新增辅助宝石。</li>
+<li><b>灌注抑制</b>（Infusion Inhibitor）：新增辅助宝石。</li>
+<li><b>闪电抑制</b>（Lightning Inhibitor）：新增辅助宝石。</li>
+<li><b>月之轰击</b>（Lunar Bombardment）：新增辅助宝石。</li>
+<li><b>多重陷阱</b>（Multitrap）：新增辅助宝石。</li>
+<li><b>裂开伤口</b>（Open Wound）：新增辅助宝石。</li>
+<li><b>裂开伤口 II</b>（Open Wound II）：新增辅助宝石。</li>
+<li><b>过载通道</b>（Overchannel）：新增辅助宝石。</li>
+<li><b>压倒之怒</b>（Overpowering Fury）：新增辅助宝石。</li>
+<li><b>钉牢</b>（Pinned）：新增辅助宝石。</li>
+<li><b>预定引信</b>（Planned Fuse）：新增辅助宝石。</li>
+<li><b>延长电殛</b>（Prolonged Electrocution）：新增辅助宝石。</li>
+<li><b>傀儡大师 I</b>（Puppet Master I）：新增辅助宝石。</li>
+<li><b>傀儡大师 II</b>（Puppet Master II）：新增辅助宝石。</li>
+<li><b>淬灭</b>（Quench）：新增辅助宝石。</li>
+<li><b>缓刑</b>（Reprieve）：新增辅助宝石。</li>
+<li><b>坚韧暗影 I</b>（Resilient Shades I）：新增辅助宝石。</li>
+<li><b>坚韧暗影 II</b>（Resilient Shades II）：新增辅助宝石。</li>
+<li><b>沙暴</b>（Sandstorm）：新增辅助宝石。</li>
+<li><b>灼热火焰 III</b>（Searing Flame III）：新增辅助宝石。</li>
+<li><b>磨砺利刃</b>（Sharpened Blades）：新增辅助宝石。</li>
+<li><b>碎裂招架</b>（Shattering Parry）：新增辅助宝石。</li>
+<li><b>待宰羔羊</b>（Sitting Duck）：新增辅助宝石。</li>
+<li><b>疾行机器人</b>（Skitterbots）：新增辅助宝石。</li>
+<li><b>幽灵失衡射击</b>（Spectral Staggershot）：新增辅助宝石。</li>
+<li><b>幽灵双发</b>（Spectral Twinshot）：新增辅助宝石。</li>
+<li><b>碎裂寒冰</b>（Splintering Ice）：新增辅助宝石。</li>
+<li><b>不稳定地面</b>（Unstable Ground）：新增辅助宝石。</li>
+<li><b>吸血</b>（Vampirism）：新增辅助宝石。</li>
+<li><b>易爆暗影</b>（Volatile Shades）：新增辅助宝石。</li>
+<li><b>风刃</b>（Wind Blades）：新增辅助宝石。</li>
+<li>带有造成攻击或法术伤害的触发效果的辅助宝石，现在可以镶嵌进法术与攻击宝石，并按所辅助的技能造成法术或攻击伤害。该改动影响以下已有辅助宝石：<b>加速生长</b>、<b>加速生长 II</b>、<b>催化元素</b>、<b>电磁</b>、<b>煽风点火 I</b>、<b>煽风点火 II</b>、<b>魔力闪耀</b>、<b>活性闪电 I</b>、<b>活性闪电 II</b>与<b>静电电震</b>。</li>
+<li>辅助宝石不再假定攻击会命中敌人，这意味着不会命中的攻击（目前为<b>空灵形态</b>与投掷陷阱）将不再被许多辅助宝石辅助。这些宝石在可能的情况下仍会辅助镶嵌进空灵形态或陷阱触发技能中的技能。此改动的主要目的是避免把无法辅助伤害技能的辅助宝石误导性地镶入空灵形态，此前即使毫无实际效果也能镶入。许多辅助攻击的辅助宝石描述已作相应调整。</li>
+<li>许多原本要求你使敌人感电的辅助宝石，现在在你<span class="buff">电殛敌人时也会生效</span>。包括<b>涌流</b>（Coursing Current）、<b>电磁</b>、<b>杀戮快感</b>与<b>静电电震</b>。</li>
+<li>更新了<b>激励</b>、<b>骨片</b>（Bone Shrapnel）与<b>冰封怨恨</b>的描述，以明确它们需要击杀。这不是功能改动。</li>
+</ul>
+
+<ul class="pn">
+<li><b>加速生长 I</b>（Accelerated Growth I）：触发的爆炸在宝石等级 1 时造成 <span class="nerf">3-5</span>（原 <span class="old">4-6</span>）物理伤害，等级 20 时提升至 <span class="buff">150-225</span>（原 <span class="old">111-167</span>）。</li>
+<li><b>加速生长 II</b>（Accelerated Growth II）：已更名为<b>恶性生长</b>（Malignant Growth）。触发的爆炸<span class="nerf">不再在命中时致盲敌人</span>，爆炸半径为 <span class="buff">2.5 米</span>（原 <span class="old">1.8 米</span>），且爆炸在 <span class="nerf">3 秒</span>（原 <span class="old">1.2 秒</span>）后发生。现在在等级 1 时造成 <span class="buff">5-7</span>（原 <span class="old">4-6</span>）物理伤害，等级 20 时提升至 <span class="buff">225-338</span>（原 <span class="old">111-167</span>）。</li>
+<li><b>尖刻</b>（Acrimony）：魔力消耗倍率为 <span class="nerf">120%</span>（原 <span class="old">110%</span>）。现在使受辅助技能造成的非异常持续伤害所影响的敌人生命回复率降低 <span class="buff">100%</span>（原 <span class="old">50%</span>），并使受辅助技能造成 <span class="buff">20% 更多</span>非异常持续伤害。</li>
+<li><b>掺合物</b>（Admixture）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>黏性手雷 I</b>（Adhesive Grenades I）：<span class="buff">不再使受辅助的手雷技能造成 10% 更少伤害</span>。</li>
+<li><b>黏性手雷 II</b>（Adhesive Grenades II）：<span class="buff">现在额外使受辅助技能投出的手雷每静止 1 秒造成 10% 更多伤害，最多 40%</span>。</li>
+<li><b>艾莉丝之钟</b>（Ailith's Chimes）：现在在消耗连击时<span class="buff">获得 1 个暴击球</span>（原每消耗 1 点连击有 <span class="old">25% 超越几率</span>）。</li>
+<li><b>校准 I、II、III</b>（Alignment I, II, and III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>阿玛纳姆之贡</b>（Amanamu's Tithe）：<span class="nerf">不再有 50% 几率在受辅助技能的召唤物死亡时获得深渊词缀</span>。现在改为在你用受辅助技能斩杀敌人时，获得一个持续 20 秒的深渊词缀。以此方式获得的深渊怪物词缀上限为 <span class="nerf">1</span>（原 <span class="old">3</span>）。现在需要等级 <span class="nerf">65</span>（原 <span class="old">25</span>）。</li>
+<li><b>伏击</b>（Ambush）：已更名为<b>寻找弱点</b>（Find Weakness）。<span class="nerf">不再使受辅助技能对满血敌人拥有 100% 更多暴击几率</span>。现在改为：受辅助技能命中满血敌人时施加 <span class="buff">5 层暴击弱点</span>。</li>
+<li><b>弹药节省 III</b>（Ammo Conservation III）：已更名为<b>精准弹药节省</b>（Measured Ammo Conservation），现在使受辅助的弩类攻击发射的弩矢有 <span class="buff">35%</span>（原 <span class="old">25%</span>）几率不消耗弹药。</li>
+<li><b>仲裁者之触</b>（Arbiter's Reach）：现在使周围领域内的友方每 6 秒获得等同于你最大生命 10% 的守护，持续 <span class="buff">6 秒</span>（原 <span class="old">4 秒</span>），需有受辅助技能处于激活状态。</li>
+<li><b>破甲 I、II、III</b>（Armour Break I, II, III）：<span class="nerf">不再能够获得</span>。已有的宝石现在提供与<b>破耐力</b>（Break Endurance）相同的效果，并归入与破耐力相同的类别。</li>
+<li><b>护甲摧毁 I 与 II</b>（Armour Demolish I and II）：现在辅助会命中的技能。</li>
+<li><b>奥术涌动</b>（Arcane Surge）：现在当你为受辅助技能消耗最大魔力的 <span class="buff">40%</span>（原 <span class="old">100%</span>）后获得奥术涌动。它现在授予的奥术涌动为默认的 <span class="nerf">8 秒</span>（原 <span class="old">10 秒</span>）持续时间。</li>
+<li><b>护甲爆炸</b>（Armour Explosion）：现在在等级 1-20 时造成 <span class="buff">75-365%</span>（原 <span class="old">30% 默认攻击伤害</span>）攻击伤害，并复制其父宝石的等级；爆炸半径为 <span class="buff">1.6 米</span>（原 <span class="old">1.4 米</span>）。</li>
+<li><b>星界投射</b>（Astral Projection）：<span class="buff">不再使受辅助技能拥有 25% 更小的范围效果</span>。</li>
+<li><b>阿兹里之魅</b>（Atziri's Allure）：<span class="buff">不再使受辅助技能拥有 20% 更小的诅咒效果</span>。</li>
+<li><b>猛击怒吼</b>（Battershout）：现在额外具有随镶嵌技能宝石等级提升的固定物理伤害部分，在等级 20 时造成 <span class="buff">215-322</span> 物理伤害。暴击几率为 <span class="buff">5%</span>（原 <span class="old">无</span>）。</li>
+<li><b>倒刺 III</b>（Barbs III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>斩首 I</b>（Behead I）：现在使受辅助的打击技能对稀有怪物造成击杀时，给予其一个词缀，持续 <span class="buff">30 秒</span>（原 <span class="old">20 秒</span>）。</li>
+<li><b>巴泰尔之复仇</b>（Bhatair's Vengeance）：现在可以辅助<span class="buff">你自己使用或触发的技能</span>（此前仅限你自己使用的技能）。</li>
+<li><b>号令 III</b>（Bidding III）：已更名为<b>主人意志</b>（Master's Will）。</li>
+<li><b>刺骨寒霜 I</b>（Biting Frost I）：<span class="nerf">不再使受辅助技能对冻结的传奇敌人造成 20% 更多伤害</span>。</li>
+<li><b>刺骨寒霜 II</b>（Biting Frost II）：<span class="nerf">不再使受辅助技能对冻结的传奇敌人造成 20% 更多伤害</span>。</li>
+<li><b>流血 I、II、III 与 IV</b>（Bleed I, II, III, and IV）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>致盲 I</b>（Blind I）：已更名为<b>突袭</b>（Surprise Attack），现在使受辅助技能<span class="nerf">在命中时仅致盲满血敌人</span>（原 <span class="old">在命中时致盲敌人</span>）。</li>
+<li><b>致盲 II</b>（Blind II）：已更名为<b>致盲强度</b>（Blinding Potency）。<span class="nerf">不再使受辅助技能在命中时致盲敌人</span>，现在使受辅助技能施加的致盲效果提高 <span class="buff">40%</span>（原 <span class="old">20%</span>）。</li>
+<li><b>偷袭</b>（Blindside）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>赏金</b>（Bounty）：已重做，现在在你用受辅助技能击杀敌人时获得 5 点生命药剂、魔力药剂与护符充能，并在你用受辅助技能击杀敌人 4 秒后获得 10 点生命药剂、魔力药剂与护符充能。</li>
+<li><b>赏金 II</b>（Bounty II）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>荆棘重击</b>（Brambleslam）：触发技能不再具有“此技能的攻击伤害为默认攻击伤害的 35%”，而是改为随受辅助技能的等级提升，在等级 20 时造成 50-109% 武器伤害。</li>
+<li><b>分叉裂隙</b>（Branching Fissures）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>破耐力</b>（Break Endurance）：<span class="buff">已重新开放获取</span>。现在使受辅助技能完全破甲的每点敌人力量提供 10% 超越几率获得 1 个耐力球。</li>
+<li><b>破势</b>（Break Posture）：<span class="buff">再次可以获取</span>。</li>
+<li><b>脆化护甲</b>（Brittle Armour）：<span class="buff">现在还会使你用受辅助技能施加的完全破甲同时提高所受击中的冰霜伤害</span>。</li>
+<li><b>残暴 I</b>（Brutality I）：现在获得 25% 伤害作为额外物理伤害，并造成 50% 更少元素伤害（原造成 25% 更多物理伤害、不造成元素伤害、不造成混沌伤害）。</li>
+<li><b>残暴 II</b>（Brutality II）：现在获得 30% 伤害作为额外物理伤害，并造成 50% 更少元素伤害（原造成 30% 更多物理伤害、不造成元素伤害、不造成混沌伤害）。</li>
+<li><b>残暴 III</b>（Brutality III）：已更名为<b>纯粹残暴</b>（Pure Brutality）。<span class="nerf">不再使受辅助技能的击中拥有 20% 几率无视敌人的物理伤害减免</span>。</li>
+<li><b>布鲁图斯之脑</b>（Brutus' Brain）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>铁蒺藜</b>（Caltrops）：触发技能不再具有“此技能的攻击伤害为默认攻击伤害的 75%”，而是改为随受辅助技能的等级提升，在等级 20 时造成 75-234% 武器伤害。</li>
+<li><b>催化元素</b>（Catalysing Elements）：触发技能在所有等级下的冷却为 <span class="buff">0.5 秒</span>（原 <span class="old">1 秒</span>），且现在等级 1 时造成 <span class="buff">25% 更多伤害</span>，后续等级的伤害成长更高。</li>
+<li><b>卡塔之辉</b>（Catha's Brilliance）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>宣泄</b>（Catharsis）：<span class="nerf">不再能够获得</span>，登录时已有的该宝石将被删除。</li>
+<li><b>连锁 I、连锁 II 与连锁 III</b>（Chain I, Chain II and Chain III）：伤害惩罚现在不作用于第一次击中，仅作用于连锁。</li>
+<li><b>混沌调谐</b>（Chaos Attunement）：<span class="buff">不再使受辅助技能造成 50% 更少非混沌伤害</span>。现在使受辅助技能获得 <span class="nerf">20%</span>（原 <span class="old">25%</span>）伤害作为额外混沌伤害。</li>
+<li><b>冰霜曝露</b>（Cold Exposure）：现在使受辅助技能在造成冻结时施加 <span class="buff">8 秒的曝露</span>（此前冰霜伤害暴击时施加）。</li>
+<li><b>冰霜穿透</b>（Cold Penetration）：<span class="nerf">不再能够获得</span>，已有物品已转换为新的<b>元素穿透</b>辅助宝石。</li>
+<li><b>连击终结 I</b>（Combo Finisher I）：现在使受辅助技能在 <span class="buff">6 秒</span>（原 <span class="old">4 秒</span>）内未生成连击时失去连击，使受辅助技能造成 <span class="buff">40%</span>（原 <span class="old">25%</span>）更多伤害，且使用受辅助技能需要 <span class="nerf">6 点</span>（原 <span class="old">3 点</span>）连击。</li>
+<li><b>连击终结 II</b>（Combo Finisher II）：现在使受辅助技能造成 <span class="buff">50%</span>（原 <span class="old">40%</span>）更多伤害，且使用受辅助技能需要 <span class="nerf">8 点</span>（原 <span class="old">5 点</span>）连击。</li>
+<li><b>悲悯</b>（Commiserate）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>受控毁灭</b>（Controlled Destruction）：现在使受辅助的法术造成 <span class="buff">30%</span>（原 <span class="old">25%</span>）更多击中伤害。</li>
+<li><b>冷却回复 I</b>（Cooldown Recovery I）：现在使受辅助技能拥有 <span class="buff">30%</span>（原 <span class="old">25%</span>）提高的冷却回复速度。</li>
+<li><b>冷却回复 II</b>（Cooldown Recovery II）：现在使受辅助技能拥有 <span class="buff">40%</span>（原 <span class="old">30%</span>）提高的冷却回复速度。</li>
+<li><b>腐蚀</b>（Corrosion）：现在破甲量等于中毒伤害的 <span class="nerf">30%</span>（原 <span class="old">80%</span>）。</li>
+<li><b>腐化战吼</b>（Corrupting Cry）：已重做，以适配新的腐化之血机制。现在造成 <span class="buff">21-1033</span> 腐化之血（随父宝石等级提升）。现在还会对传奇敌人施加 <span class="buff">50% 更多腐化之血</span>。</li>
+<li><b>噼啪屏障</b>（Crackling Barrier）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>坑洞</b>（Crater）：触发技能不再具有“此技能的攻击伤害为默认攻击伤害的 35%”，而是改为随受辅助技能的等级提升，在等级 20 时造成 50-109% 武器伤害。裂隙现在持续 <span class="buff">10 秒</span>（原 <span class="old">6 秒</span>）。</li>
+<li><b>疯狂召唤物</b>（Crazed Minions）：现在使受辅助技能的召唤物在近期复活过时造成 <span class="buff">40%</span>（原 <span class="old">30%</span>）更多伤害，且魔力消耗倍率为 <span class="buff">100%</span>（原 <span class="old">115%</span>）。</li>
+<li><b>蔓延冰缓</b>（Creeping Chill）：现在根据受辅助技能的等级每秒造成冰霜伤害，在宝石等级 1-20 时每秒造成 9.7-469.6 冰霜伤害。</li>
+<li><b>渐强 II</b>（Crescendo II）：现在使受辅助技能中不属于终结技的攻击拥有 25% 提高的攻击速度（原 15% 更多攻击速度）。</li>
+<li><b>渐强 III</b>（Crescendo III）：已更名为<b>先祖渐强</b>（Ancestral Crescendo）。</li>
+<li><b>顶点 I 与 II</b>（Culmination I and II）：<span class="nerf">现在只辅助你自己使用的技能</span>。</li>
+<li><b>致命决心</b>（Deadly Resolve）：现在在宝石等级 1-20 时拥有 <span class="buff">90-438%</span>（原 <span class="old">90-367%</span>）攻击伤害。</li>
+<li><b>腐朽诅咒</b>（Decaying Hex）：亵渎腐朽现在改为施加一个非伤害性减益，造成持续腐朽（此前造成持续混沌伤害）。</li>
+<li><b>延迟反应</b>（Delayed Reaction）：<span class="buff">现在使没有持续时间的危险区域获得 2 秒基础持续时间</span>。</li>
+<li><b>错乱</b>（Derange）：<span class="nerf">不再使受辅助技能获得等同于你智力的能量护盾消耗，也不再使受辅助技能每 100 点智力获得 8% 更多非异常持续伤害</span>。现在使受辅助技能获得等同于魔力消耗 100% 的额外能量护盾消耗，并使受辅助技能造成 <span class="buff">30% 更多</span>非异常持续伤害。<span class="buff">现在还可以辅助吟唱技能</span>。</li>
+<li><b>双管 I 与 II</b>（Double Barrel I and II）：魔力消耗倍率现在为 <span class="buff">100%</span>（原 <span class="old">110%</span>）。</li>
+<li><b>双管 III</b>（Double Barrel III）：魔力消耗倍率现在为 <span class="buff">100%</span>（原 <span class="old">110%</span>）。<span class="nerf">不再使受辅助技能在用其重度晕眩敌人时自动装填</span>，也<span class="buff">不再使受辅助技能拥有 20% 更少装填速度</span>。</li>
+<li><b>梦者之钟</b>（Dreamer's Knell）：触发技能不再具有“此技能的攻击伤害为默认攻击伤害的 40%”，而是改为随受辅助技能的等级提升，在等级 20 时造成 40-125% 武器伤害。</li>
+<li><b>电殛</b>（Electrocute）：<span class="buff">不再使受辅助技能无法造成感电</span>。</li>
+<li><b>元素武装 III</b>（Elemental Armament III）：已重做并更名为<b>元素汇流</b>（Elemental Conflux）。现在使受辅助技能造成 20% 更多元素攻击伤害、无法造成元素异常状态，并对命中的敌人每有一种元素异常就造成 5% 更多攻击伤害。</li>
+<li><b>元素释放</b>（Elemental Discharge）：不再基于你智力的百分比造成伤害，现在改为根据它所辅助的宝石等级获得法术伤害成长。</li>
+<li><b>苦涩</b>（Embitter）：魔力消耗倍率为 <span class="buff">100%</span>（原 <span class="old">120%</span>）。</li>
+<li><b>强化电火花 I</b>（Empowered Sparks I）：已更名为<b>充能电火花</b>（Charged Sparks）。用受辅助技能生成暴击球现在会提供一个增益，使你接下来的 3 次法术施放触发充能电火花（原强化 3 次攻击）。<span class="nerf">不再能消耗冰霜灌注来灌注充能电火花</span>。</li>
+<li><b>强化电火花 II</b>（Empowered Sparks II）：已更名为<b>极地电火花</b>（Polar Sparks）并重做。用受辅助技能生成暴击球现在会提供一个增益，使你接下来的 3 次法术施放触发极地电火花。</li>
+<li><b>侵蚀地表</b>（Encroaching Ground）：现在每秒提供 10% 更多半径，最多 50%（原每秒 20% 提高范围效果，最多 100%）。</li>
+<li><b>持久冲击 I</b>（Enduring Impact I）：已重做，现在在用受辅助技能重度晕眩时，每点敌人力量提供 +10% 超越几率获得 1 个耐力球。</li>
+<li><b>持久冲击 II</b>（Enduring Impact II）：已重做，现在在用受辅助技能重度晕眩时，每点敌人力量提供 +15% 超越几率获得 1 个耐力球。</li>
+<li><b>伊欧尼尔之雷</b>（Eonyr's Thunder）：触发的爆炸“伏特轰雷”<span class="buff">不再有冷却</span>，且不再随父宝石等级提升。现在还注明它无法为电殛累积做出贡献，因为此前并未明确说明。现在造成等同于尸体最大生命 <span class="buff">15%</span>（原 <span class="old">5-14%</span>）的闪电伤害，爆炸半径为 2 米（原 1.5-2.1 米）。</li>
+<li><b>永恒之火 I</b>（Eternal Flame I）：<span class="buff">不再拥有 25% 更小的易燃幅度</span>。现在使敌人身上的点燃持续时间提高 <span class="nerf">75%</span>（原 <span class="old">100%</span>）。</li>
+<li><b>永恒之火 III</b>（Eternal Flame III）：已更名为<b>炼狱</b>（Inferno），且不再与永恒之火同属一个辅助宝石类别。</li>
+<li><b>切除</b>（Excise）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>憎恶</b>（Execrate）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>扩张</b>（Expanse）：现在使受辅助技能拥有 <span class="buff">100%</span>（原 <span class="old">50%</span>）提高的范围效果。此外它现在属于“提高范围效果”辅助宝石家族。由于此改动会造成辅助宝石组合无效，已有角色如果镶嵌了“提高范围效果”家族中的另一个辅助宝石，可能需要调整其辅助宝石。</li>
+<li><b>利用弱点</b>（Exploit Weakness）：魔力消耗倍率为 <span class="buff">120%</span>（原 <span class="old">130%</span>）。</li>
+<li><b>煽风点火</b>（Fan the Flames）：现在有 <span class="buff">10</span>（原 <span class="old">5</span>）层冷却充能，且每 <span class="buff">0.2 秒</span>（原 <span class="old">0.5 秒</span>）获得 1 层冷却充能。</li>
+<li><b>狂乱进食 II</b>（Feeding Frenzy II）：现在使受辅助技能的召唤物造成 <span class="buff">35%</span>（原 <span class="old">30%</span>）更多伤害，并使受辅助技能的召唤物承受 <span class="nerf">30%</span>（原 <span class="old">15%</span>）更多伤害。</li>
+<li><b>火焰穿透</b>（Fire Penetration）：<span class="nerf">不再能够获得</span>，已有物品已转换为新的<b>元素穿透</b>辅助宝石。</li>
+<li><b>火焰穿透 II</b>（Fire Penetration II）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>战争之拳 III</b>（Fist of War III）：现在使受辅助技能的攻击获得先祖强化，每 <span class="buff">10 秒</span>（原 <span class="old">14 秒</span>）最多一次。</li>
+<li><b>堡垒 II</b>（Fortress II）：<span class="buff">不再使受辅助技能拥有 20% 更小的范围效果</span>。</li>
+<li><b>狂怒反击</b>（Frenzied Riposte）：<span class="nerf">现在使受辅助技能无法施加“被招架”</span>。</li>
+<li><b>崭新弹夹 I</b>（Fresh Clip I）：已更名为<b>崭新弹夹</b>（Fresh Clip）。现在使受辅助的弩类技能在过去 <span class="buff">8 秒</span>（原 <span class="old">6 秒</span>）内每装填 1 支弩矢，就造成 1% 更多伤害。</li>
+<li><b>崭新弹夹 II</b>（Fresh Clip II）：已更名为<b>迅捷弹夹</b>（Rapid Clip）。现在使受辅助的弩类技能在过去 <span class="nerf">4 秒</span>（原 <span class="old">8 秒</span>）内每装填 1 支弩矢造成 <span class="buff">2%</span>（原 <span class="old">1%</span>）更多伤害。</li>
+<li><b>霜火</b>（Frostfire）：现在消耗敌人身上所有冻结消耗层数，造成 <span class="buff">25% 更多点燃伤害</span>，每消耗 1 层冻结消耗额外造成 <span class="buff">25% 更多点燃伤害</span>。</li>
+<li><b>冰封怨恨</b>（Frozen Spite）：现在可以辅助任何会命中敌人的技能，而不再仅限攻击。</li>
+<li><b>赌博射击</b>（Gambleshot）：<span class="buff">不再使受辅助技能的投射物造成 15% 更少伤害</span>，但魔力消耗倍率变为 <span class="nerf">120%</span>（原 <span class="old">100%</span>）。</li>
+<li><b>加鲁坎之决心</b>（Garukhan's Resolve）：现在属于连击终结家族。现在使用受辅助技能需要 12 点连击。</li>
+<li><b>血晶</b>（Haemocrystals）：<span class="nerf">不再使受辅助技能消耗流血</span>，改为在击中流血敌人时触发创造晶体的技能。现在被视为碎片技能，触发的血晶现在表现为碎片。基础半径为 <span class="buff">1.5 米</span>（原 <span class="old">1.0 米</span>）。</li>
+<li><b>和谐残迹 I</b>（Harmonic Remnants I）：现在使受辅助技能创造的残迹可在远 <span class="buff">40%</span>（原 <span class="old">35%</span>）的距离外被拾取。</li>
+<li><b>和谐残迹 II</b>（Harmonic Remnants II）：现在使受辅助技能创造的残迹可在远 <span class="buff">60%</span>（原 <span class="old">35%</span>）的距离外被拾取，并<span class="nerf">不再提供 20% 几率使受辅助技能创造一个额外残迹</span>。</li>
+<li><b>强化充能</b>（Heightened Charges）：现在使受辅助技能消耗充能所获得的收益有 <span class="buff">25%</span>（原 <span class="old">20%</span>）几率翻倍。</li>
+<li><b>强化诅咒</b>（Heightened Curse）：现在是 5 阶辅助宝石。</li>
+<li><b>诅咒绽放</b>（Hexbloom）：现在是 2 阶辅助宝石。</li>
+<li><b>神圣降临</b>（Holy Descent）：现在使受辅助技能在落地时创造持续 <span class="buff">8 秒</span>（原 <span class="old">4 秒</span>）的圣化地面。</li>
+<li><b>冰噬 I</b>（Ice Bite I）：现在可以辅助<span class="buff">你自己使用或触发的技能</span>（此前仅限你自己使用的技能）。现在在用受辅助技能冻结敌人时，获得 25% 伤害作为冰霜伤害，持续 <span class="buff">6 秒</span>（原 <span class="old">5 秒</span>），并且<span class="buff">在冻结传奇敌人时获得 50% 更多增益持续时间</span>。</li>
+<li><b>冰噬 II</b>（Ice Bite II）：现在可以辅助<span class="buff">你自己使用或触发的技能</span>（此前仅限你自己使用的技能）。现在<span class="buff">在冻结传奇敌人时获得 50% 更多增益持续时间</span>。</li>
+<li><b>点燃 I</b>（Ignite I）：现在使受辅助技能拥有 <span class="nerf">30%</span>（原 <span class="old">100%</span>）更多易燃幅度，且受辅助技能造成的点燃<span class="buff">造成伤害的速度加快 20%</span>。</li>
+<li><b>点燃 II</b>（Ignite II）：现在使受辅助技能拥有 <span class="nerf">40%</span>（原 <span class="old">150%</span>）更多易燃幅度，且受辅助技能造成的点燃<span class="buff">造成伤害的速度加快 25%</span>。</li>
+<li><b>点燃 III</b>（Ignite III）：现在使受辅助技能拥有 <span class="nerf">50%</span>（原 <span class="old">200%</span>）更多易燃幅度，且受辅助技能造成的点燃造成伤害的速度加快 <span class="buff">30%</span>（原 <span class="old">15%</span>）。</li>
+<li><b>迫近末日</b>（Impending Doom）：现在改为在受辅助技能诅咒的目标死亡时触发“末日爆破”，而不再在受辅助技能的诅咒到期时触发。</li>
+<li><b>切口</b>（Incision）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>无情暴击 I</b>（Inexorable Critical I）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>无情暴击 II</b>（Inexorable Critical II）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>抑制者</b>（Inhibitor）：已重做并更名为<b>充能抑制</b>（Charge Inhibitor）。现在辅助你使用或触发的任何技能，使它们在你拥有充能时造成更多伤害，但阻止它们消耗充能。</li>
+<li><b>激励</b>（Innervate）：现在在用受辅助技能感电或电殛敌人时获得 25% 伤害作为闪电伤害，持续 5 秒，而不再是<span class="buff">在击杀被感电的敌人时</span>获得。</li>
+<li><b>锯齿地面 I</b>（Jagged Ground I）：基础持续时间现在为 <span class="buff">8 秒</span>（原 <span class="old">4 秒</span>）。</li>
+<li><b>锯齿地面 II</b>（Jagged Ground II）：已更名为<b>地壳地面</b>（Tectonic Ground）。</li>
+<li><b>闪电穿透</b>（Lighting Penetration）：<span class="nerf">不再能够获得</span>，已有物品已转换为新的<b>元素穿透</b>辅助宝石。</li>
+<li><b>长引信 I 与 II</b>（Long Fuse I and II）：<span class="buff">不再有“受辅助技能的手雷在其引爆时间结束前无法爆炸”的限制</span>。这意味着你可以提前引爆它们以获得额外伤害。</li>
+</ul>
+
+<ul class="pn">
+<li><b>魔力闪耀</b>（Mana Flare）：<span class="nerf">现在只辅助你自己使用的技能</span>。</li>
+<li><b>死亡印记</b>（Mark for Death）：现在使被你用受辅助技能标记的敌人受到的破甲提高 30%（原对被受辅助技能标记目标的击中造成等同于所造成物理伤害 10% 的破甲）。</li>
+<li><b>死亡印记 II</b>（Mark for Death II）：现在使被你用受辅助技能标记的敌人受到的破甲提高 40%（原对被受辅助技能标记目标的击中造成等同于所造成物理伤害 15% 的破甲）。</li>
+<li><b>梅德韦德之伐</b>（Medved's Felling）：已重做，现在若能够支付每 5 点怒气 1% 最大生命的消耗，则受辅助技能获得“梅德韦德之伐”。梅德韦德之伐使受辅助技能在近战命中时获得最大怒气的 20%，且每 5 点怒气提供 5% 提高的攻击速度。</li>
+<li><b>摩根娜之暴风</b>（Morgana's Tempest）：<span class="buff">不再使受辅助技能拥有 35% 更少伤害</span>。</li>
+<li><b>集结</b>（Muster）：<span class="nerf">不再使受辅助的召唤物为你召唤的每种不同复活召唤物提供 7% 更多伤害</span>。现在改为使受辅助的不死召唤物为你召唤的每种不同不死复活召唤物提供 7% 更多伤害。</li>
+<li><b>神秘主义 I</b>（Mysticism I）：已重做，现在使你在此辅助技能激活且能量护盾全满时获得神秘主义。神秘主义是一种增益，提供 15% 更多法术伤害，且魔力消耗被转换为能量护盾消耗。</li>
+<li><b>神秘主义 II</b>（Mysticism II）：已重做，现在使你在此辅助技能激活且能量护盾全满时获得神秘主义，并使此辅助技能激活时神秘主义的效果提高 35%。</li>
+<li><b>新星投射物 II</b>（Nova Projectiles II）：已更名为<b>爆裂新星</b>（Burst Nova），现在增加 <span class="buff">4 秒</span>（原 <span class="old">8 秒</span>）冷却。</li>
+<li><b>奥尔罗斯之信念</b>（Olroth's Conviction）：现在使受辅助技能消耗 +500 符文护盾，而不再使受辅助技能获得等同于生命与魔力消耗 100% 的额外符文护盾消耗。</li>
+<li><b>超载</b>（Overcharge）：已更名为<b>超量增幅</b>（Overamplification）。</li>
+<li><b>过度伸展</b>（Overreach）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>完美</b>（Perfection）：完美增益现在最多叠加 <span class="nerf">3</span>（原 <span class="old">4</span>）次，每层提供 <span class="buff">8%</span>（原 <span class="old">5%</span>）更多伤害。</li>
+<li><b>持久地面 I</b>（Persistent Ground I）：现在是 3 阶辅助（原 2 阶）。</li>
+<li><b>持久地面 II</b>（Persistent Ground II）：现在是 5 阶辅助（原 3 阶）。</li>
+<li><b>持久地面 III</b>（Persistent Ground III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>钉固 I</b>（Pin I）：已更名为<b>钉固</b>（Pin）。</li>
+<li><b>钉固 II</b>（Pin II）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>钉固 III</b>（Pin III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>精准暴击</b>（Pinpoint Critical）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>中毒 I、II 与 III</b>（Poison I, II, and III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>剧毒孢子</b>（Poison Spores）：脓疱爆炸现在在宝石等级 1-20 时造成 <span class="nerf">38-110%</span>（原 <span class="old">38-119%</span>）攻击伤害。冷却现在为 <span class="nerf">1 秒</span>（原 <span class="old">0.1 秒</span>）。脓疱爆炸已作调整，使提升宝石等级时的成长更平滑。此前，使脓疱更快引爆所需的每等级中毒伤害，可能导致玩家放弃提升剧毒孢子辅助的等级，因为脓疱需要太长时间才能引爆。虽然这种情况仍可能发生，但已显著改善。</li>
+<li><b>强力曝露</b>（Potent Exposure）：现在使曝露效果提高 <span class="buff">30%</span>（原 <span class="old">20%</span>）。</li>
+<li><b>实用魔法 I</b>（Practical Magic I）：现在使你在用受辅助技能重度晕眩敌人时获得 15% 更多法术伤害，持续 8 秒（原提高法术伤害）。</li>
+<li><b>实用魔法 II</b>（Practical Magic II）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>熟练连击</b>（Practiced Combo）：现在有 <span class="buff">50%</span>（原 <span class="old">40%</span>）几率在命中时额外累积 1 点连击。</li>
+<li><b>亵渎 II</b>（Profanity II）：已更名为<b>弥漫亵渎</b>（Pervasive Profanity）。</li>
+<li><b>投射物加速 I</b>（Projectile Acceleration I）：<span class="nerf">不再使受辅助技能拥有 40% 更多投射物速度</span>。现在改为使受辅助技能拥有 40% 提高的投射物速度。</li>
+<li><b>投射物加速 II</b>（Projectile Acceleration II）：已更名为<b>相位</b>（Phasing）。<span class="nerf">不再使受辅助技能拥有 40% 更多投射物速度，也不再使受辅助技能的投射物有 40% 几率穿透敌人</span>。现在改为使受辅助技能拥有 40% 提高的投射物速度，且受辅助技能的投射物<span class="buff">无法与 6 米内的敌人碰撞</span>。</li>
+<li><b>投射物加速 III</b>（Projectile Acceleration III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>投射物减速 I</b>（Projectile Deceleration I）：已更名为<b>重型投射物 I</b>（Heavy Projectiles I），并额外使受辅助技能的投射物造成 <span class="buff">10% 更多伤害</span>。</li>
+<li><b>投射物减速 II</b>（Projectile Deceleration II）：已更名为<b>重型投射物 II</b>（Heavy Projectiles II），并额外使受辅助技能的投射物造成 <span class="buff">15% 更多伤害</span>。</li>
+<li><b>贯穿</b>（Punch Through）：现在以 <span class="buff">15%</span> 的幅度施加“易伤目标”（原每米预期击退距离 3%）。</li>
+<li><b>追击 III</b>（Pursuit III）：现在使受辅助技能在你近期用投射物攻击击中伤害过敌人时造成 <span class="buff">35%</span>（原 <span class="old">30%</span>）更多近战伤害；<span class="buff">不再要求在最近两秒内</span>（原 <span class="old">在最近两秒内</span>）用投射物攻击击中伤害过敌人。</li>
+<li><b>狂怒战吼</b>（Raging Cry）：现在属于狂怒战吼家族。</li>
+<li><b>拉基亚塔之流</b>（Rakiata's Flow）：<span class="nerf">现在只辅助被强化的法术或攻击</span>（此前辅助任何会命中的技能）。</li>
+<li><b>快速攻击 II</b>（Rapid Attacks II）：现在提供 <span class="nerf">20%</span>（原 <span class="old">25%</span>）提高的攻击速度。</li>
+<li><b>快速攻击 III</b>（Rapid Attacks III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>快速攻击 III</b>（Rapid Attacks III）：已更名为<b>狂暴快速攻击</b>（Frantic Rapid Attacks）。</li>
+<li><b>拉塔之突袭</b>（Ratha's Assault）：<span class="buff">不再属于快速攻击类别</span>，因此可与快速攻击辅助宝石搭配。<span class="nerf">不再提供 10% 提高的攻击速度</span>。</li>
+<li><b>重新装填 I</b>（Rearm I）：现在是 1 阶辅助宝石（原 3 阶）。现在有 <span class="buff">25%</span>（原 <span class="old">20%</span>）超越几率使危险区域在触发后重新装填。</li>
+<li><b>重新装填 II</b>（Rearm II）：现在有 <span class="buff">35%</span>（原 <span class="old">30%</span>）超越几率使危险区域在触发后重新装填。</li>
+<li><b>折射 III</b>（Refraction III）：已更名为<b>征服</b>（Subjugation）。现在使受辅助战旗范围内的敌人每 1000 点玩家护甲获得 2% 元素曝露，最多 <span class="nerf">50%</span>（原 <span class="old">80%</span>）。<span class="nerf">不再使受辅助战旗对其范围内的敌人施加折射消解，也不再使折射消解每 1000 点玩家护甲施加 2% 元素曝露、最多 80%</span>。所能施加的最大元素曝露降低，除此之外功能相同。</li>
+<li><b>强化图腾 I 与 II</b>（Reinforced Totems I and II）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>残迹效力 I</b>（Remnant Potency I）：现在使残迹效果提高 <span class="buff">25%</span>（原 <span class="old">20%</span>），且现在是 3 阶辅助（原 2 阶）。</li>
+<li><b>残迹效力 II</b>（Remnant Potency II）：已更名为<b>残迹共鸣</b>（Remnant Resonance）。现在使 <span class="buff">40%</span>（原 <span class="old">30%</span>）提高的残迹效果在 <span class="nerf">5 秒</span>（原 <span class="old">4 秒</span>）后生效，且现在是 5 阶辅助（原 3 阶）。</li>
+<li><b>残迹效力 III</b>（Remnant Potency III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>撕裂之巅</b>（Rending Apex）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>反击 I</b>（Retaliate I）：已重做，现在使受辅助技能在你拥有晕眩累积时造成 35% 更多攻击伤害（原使受辅助技能随晕眩条提升造成最多 40% 更多攻击伤害）。</li>
+<li><b>反击 II</b>（Retaliate II）：已重做，现在使受辅助技能在你拥有晕眩累积时造成 40% 更多攻击伤害（原使受辅助技能随晕眩条提升造成最多 40% 更多攻击伤害）。</li>
+<li><b>撤退 III</b>（Retreat III）：现在使受辅助技能在你近期用近战击中伤害过敌人时造成 <span class="buff">35%</span>（原 <span class="old">30%</span>）更多投射物伤害；<span class="buff">不再要求在最近两秒内</span>（原 <span class="old">在最近两秒内</span>）用近战击中伤害过敌人。</li>
+<li><b>跳弹 I</b>（Ricochet I）：现在使受辅助技能的投射物有 <span class="buff">75%</span>（原 <span class="old">40%</span>）几率从地形额外连锁一次，且魔力消耗倍率为 <span class="nerf">120%</span>（原 <span class="old">100%</span>）。</li>
+<li><b>跳弹 II</b>（Ricochet II）：现在使受辅助技能的投射物有 <span class="buff">100%</span>（原 <span class="old">50%</span>）几率从地形额外连锁一次，且魔力消耗倍率为 <span class="nerf">120%</span>（原 <span class="old">100%</span>）。</li>
+<li><b>撕裂</b>（Rip）：现在使以此方式创造的残迹在被拾取时提供 10% 提高的生命回复率，持续 <span class="buff">8 秒</span>（原 <span class="old">5 秒</span>），最多 100%。</li>
+<li><b>升腾风暴</b>（Rising Tempest）：现在表述为：过去 8 秒内每使用过一种元素类型的技能，受辅助技能就造成 12% 更多元素伤害，而不再是：近期每使用过一种不同元素类型的技能，受辅助技能就造成 12% 更多元素伤害。底层功能未变，但现在追踪技能使用的时间延长了一倍。</li>
+<li><b>灼热火焰 I</b>（Searing Flame I）：现在使受辅助技能造成 <span class="buff">10%</span>（原 <span class="old">25%</span>）更少击中伤害，并使受辅助技能施加的点燃幅度提高 <span class="nerf">50%</span>（原 <span class="old">75%</span>）。</li>
+<li><b>灼热火焰 II</b>（Searing Flame II）：现在使受辅助技能造成 <span class="buff">20%</span>（原 <span class="old">30%</span>）更少击中伤害，并使受辅助技能施加的点燃幅度提高 <span class="nerf">75%</span>（原 <span class="old">100%</span>）。</li>
+<li><b>第二次呼吸 I、II 与 III</b>（Second Wind I, II, and III）：现在明确说明它辅助你自己使用的非瞬发技能，而不再表述为无法辅助元技能、瞬发技能、触发技能或召唤物使用的技能。这只是描述性改动。</li>
+<li><b>无私残迹</b>（Selfless Remnants）：现在是 5 阶辅助（原 2 阶）。</li>
+<li><b>幽灵齐射</b>（Spectral Volley）：<span class="buff">不再使受辅助技能在非由幽灵投射物发射时造成 60% 更少伤害</span>，现在改为使受辅助技能<span class="nerf">在由幽灵投射物发射时造成 20% 更少伤害</span>（原 <span class="old">20% 更多</span>）。</li>
+<li><b>碎片图腾 I</b>（Splinter Totem I）：<span class="buff">不再使受辅助技能创造的图腾每碎裂一次就有 10% 更少技能速度，也不再使其每碎裂一次就有 20% 更少最大生命</span>。</li>
+<li><b>碎片图腾 II</b>（Splinter Totem II）：<span class="buff">不再使受辅助技能创造的图腾每碎裂一次就有 7% 更少技能速度，也不再使其每碎裂一次就有 15% 更少最大生命</span>。</li>
+<li><b>疾行石 I</b>（Skittering Stone I）：疾行石召唤物现在持续 <span class="buff">20 秒</span>（原 <span class="old">10 秒</span>）。受辅助技能创造的每个地岩构造现在在碎裂时触发疾行石（此前击杀 5 个敌人后）。召唤物行为已改进，使其能更稳定地仇恨敌人。</li>
+<li><b>疾行石 II</b>（Skittering Stone II）：受辅助技能创造的每个地岩构造现在在碎裂时触发疾行石（此前击杀 5 个敌人后），且疾行石现在创造 <span class="nerf">1 个</span>（原 <span class="old">2 个</span>）疾行石。召唤物行为已改进，使其能更稳定地仇恨敌人。</li>
+<li><b>坚忍 I</b>（Stoicism I）：现在每秒提供 <span class="buff">4%</span>（原 <span class="old">1%</span>）更多伤害。</li>
+<li><b>坚忍 II</b>（Stoicism II）：现在每秒提供 <span class="buff">5%</span>（原 <span class="old">2%</span>）更多伤害。</li>
+<li><b>践踏之地</b>（Stomping Ground）：触发的冲击波不再具有“此技能的攻击伤害为默认攻击伤害的 50%”。现在改为随父宝石等级提升，在等级 1-20 时造成 50-156% 武器伤害。</li>
+<li><b>风暴之火</b>（Stormfire）：现在使被受辅助技能感电的目标身上的点燃造成等同火焰伤害 <span class="buff">25%</span>（原 <span class="old">20%</span>）的额外闪电伤害。</li>
+<li><b>流线弹</b>（Streamlined Rounds）：现在造成 <span class="buff">50%</span>（原 <span class="old">60%</span>）更少伤害，以及 <span class="buff">30%</span>（原 <span class="old">50%</span>）更少装填速度。</li>
+<li><b>晕眩 III</b>（Stun III）：已更名为<b>无情晕眩</b>（Relentless Stun）。</li>
+<li><b>斯提恩之山</b>（Styrn's Mountain）：现在在使用受辅助技能时，使重度晕眩的晕眩阈值提高 <span class="nerf">25%</span>（原 <span class="old">50%</span>）。</li>
+<li><b>超临界</b>（Supercritical）：现在使受辅助技能拥有 <span class="nerf">75%</span>（原 <span class="old">100%</span>）提高的暴击伤害加成。</li>
+<li><b>迅捷折磨 I 与 II</b>（Swift Affliction I and II）：现在在其其他效果之外，额外提供 <span class="buff">30% 更多</span>伤害性异常幅度。</li>
+<li><b>迅捷折磨 III</b>（Swift Affliction III）：已更名为<b>剧烈折磨</b>（Acute Affliction）。</li>
+<li><b>朔望</b>（Syzygy）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>塔萨里奥之韵律</b>（Tasalio's Rhythm）：受辅助技能现在每层塔萨里奥之韵律造成 <span class="buff">15%</span>（原 <span class="old">10%</span>）更多伤害，且每层使其完美时机窗口缩短 <span class="nerf">50%</span>（原 <span class="old">30%</span>）。现在最多叠加 <span class="nerf">3</span>（原 <span class="old">5</span>）次。</li>
+<li><b>地壳重击</b>（Tectonic Slams）：现在使余震造成 <span class="buff">35%</span>（原 <span class="old">45%</span>）更少伤害。</li>
+<li><b>杀戮快感</b>（Thrill of the Kill）：已更名为<b>杀戮快感 I</b>（Thrill of the Kill I），现在使<span class="buff">所有伤害</span>获得 25% 伤害作为闪电伤害（此前仅限攻击）。</li>
+<li><b>杀戮快感 II</b>（Thrill of the Kill II）：现在使<span class="buff">所有伤害</span>获得 25% 伤害作为闪电伤害（此前仅限攻击）。</li>
+<li><b>不倦</b>（Tireless）：现在辅助能够强化特定次数其他技能使用的技能（此前仅限战吼）。</li>
+<li><b>乌特雷德之星座</b>（Uhtred's Constellation）：<span class="nerf">不再能辅助触发类宝石</span>。魔力消耗倍率现在为 <span class="nerf">150%</span>（原 <span class="old">100%</span>）。</li>
+<li><b>乌特雷德之仪</b>（Uhtred's Rite）：现在使受辅助技能在你过去 8 秒内使用过生命药剂时造成 20% 更多伤害（此前药剂效果期间），并在你过去 8 秒内使用过魔力药剂时拥有 20% 提高的魔力消耗效率（此前药剂效果期间）。</li>
+<li><b>隆起 II</b>（Upheaval II）：已更名为<b>地震隆起</b>（Seismic Upheaval）。</li>
+<li><b>涌流 I 与 II</b>（Upwelling I and II）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>紧急图腾 III</b>（Urgent Totems III）：<span class="nerf">不再能够获得</span>。</li>
+<li><b>乌尔·内托之拥</b>（Uul Netol's Embrace）：现在破甲量等于受辅助技能所造成混沌伤害的 <span class="nerf">5%</span>（原 <span class="old">20%</span>）。</li>
+<li><b>先锋 I</b>（Vanguard I）：现在随父宝石的等级提升。现在在你晕眩敌人时提供 10-66 守护（原每 10 点力量 2 点），在重度晕眩时提供 10-200 守护（原每 10 点力量 4 点）。</li>
+<li><b>先锋 II</b>（Vanguard II）：现在随父宝石的等级提升。现在在你晕眩敌人时提供 10-66 守护（原每 10 点力量 2 点），在重度晕眩时提供 15-300 守护（原每 10 点力量 6 点）。</li>
+<li><b>波动</b>（Volatility）：<span class="nerf">不再能够获得</span>，登录时已有物品将被删除。</li>
+<li><b>火山喷发</b>（Volcanic Eruption）：触发技能不再具有“此技能的攻击伤害为默认攻击伤害的 20%”，而是改为随受辅助技能的等级提升，在等级 20 时造成 20-62% 武器伤害。</li>
+<li><b>伏特</b>（Volt）：现在每移动 1 米获得 <span class="buff">4</span> 层伏特充能，最多 <span class="buff">40</span> 层（原 <span class="old">2 层，最多 30 层</span>），并额外提供每 40 层伏特充能获得 1 次连锁。</li>
+<li><b>沃拉娜之围攻</b>（Vorana's Siege）：现在对孤立目标造成 <span class="buff">25%</span>（原 <span class="old">20%</span>）更多击中伤害。</li>
+<li><b>符文护盾召唤物</b>（Wardbound Minions）：<span class="buff">不再具有“可重复”标签</span>，现在具有冰霜标签。</li>
+<li><b>机会之窗 II</b>（Window of Opportunity II）：现在在完美时机释放时造成 <span class="buff">45%</span>（原 <span class="old">35%</span>）更多伤害，并<span class="nerf">不再提供等同于闪避值 15% 的偏转值，持续 8 秒</span>。</li>
+<li><b>凋零之触</b>（Withering Touch）：<span class="buff">不再使受辅助技能造成 25% 更少伤害</span>。</li>
+<li><b>希巴夸之撕裂</b>（Xibaqua's Rending）：爆炸造成等同于尸体最大生命 <span class="buff">10%</span>（原 <span class="old">6%</span>）的基础火焰伤害，半径现在为 <span class="buff">2 米</span>（原 <span class="old">1.5 米</span>）。</li>
+</ul>
+
+<h2 id="item-changes" class="sec">物品改动</h2>
+<ul class="pn">
+<li>进行了一系列改动，以降低宝石等级词缀在法术流派中相对其他所有伤害来源的领先程度：</li>
+<li><b>法杖</b>词缀现在最多可提供 <span class="nerf">+4</span> 所有法术宝石等级（原 <span class="old">+6</span>），且这些词缀现在是前缀而非后缀。</li>
+<li><b>法杖</b>词缀现在最多可提供 <span class="nerf">+5</span> 特定法术宝石标签等级（原 <span class="old">+7</span>），且这些词缀现在是前缀而非后缀。</li>
+<li><b>魔杖</b>词缀现在最多可提供 <span class="nerf">+3</span> 所有法术宝石等级（原 <span class="old">+4</span>），且这些词缀现在是前缀而非后缀。</li>
+<li><b>魔杖</b>词缀现在最多可提供 <span class="nerf">+4</span> 特定法术宝石标签等级（原 <span class="old">+5</span>），且这些词缀现在是前缀而非后缀。</li>
+<li><b>法器</b>词缀现在可提供 <span class="nerf">+1</span> 所有法术宝石等级（原最多 <span class="old">+2</span>），且该词缀现在是前缀而非后缀。</li>
+<li>法杖、魔杖与法器上提供提高法术伤害或提高特定类型伤害的前缀，已改为提供对应类型的更多伤害。这些词缀的数值尚未最终确定，但总体上会低于它们所替换的词缀，尤其是在较高阶级时。</li>
+<li>法杖、魔杖与法器将新增额外的后缀词缀。这些词缀的细节尚未最终确定，请稍后再来查看。</li>
+<li>新增镶嵌物：<b>维佐玛的灵魂核心</b>（Soul Core of Vizoma）。</li>
+<li><b>天界合金</b>（Celestial Alloy）用于军用武器时，现在提供 <span class="buff">5-8% 提高暴击几率</span>（原 <span class="old">5-8% 提高攻击速度</span>）。</li>
+<li><b>迅捷合金</b>（Swift Alloy）用于腰带时<span class="nerf">不再提供药剂每秒获得 0.75-1 次充能</span>。</li>
+<li><b>冰寒、炽焰、爆裂与虚空涌流</b>（Chilling, Blazing, Crackling and Void Fluxes）现在会将单个随机词缀转化为其对应类型，并且不再能生成多个同类型词缀。</li>
+<li><b>碎裂宝珠</b>现在只能用于至少拥有 <span class="nerf">4 个可碎裂词缀</span>的稀有物品（原 <span class="old">4 个词缀</span>）。</li>
+<li>亵渎词缀现在会注明其无法被碎裂。</li>
+<li><b>裂隙精华</b>现在以碎裂词缀的形式提供 <span class="buff">+20% 最大品质</span>。</li>
+<li>由<b>奥杜尔的传承</b>（Aldur's Legacy）生成的符文<span class="nerf">不再能镶嵌进其来源的同一件传奇物品</span>。</li>
+<li>新增 7 个奥杜尔的传承符文。</li>
+<li>奥杜尔的传承符文现在是<span class="nerf">镶嵌绑定</span>。由于此改动，传承符文<span class="nerf">不再能镶嵌进武僧的符文经络纹身</span>。武僧可输入 <b>/reclaimsocketboundtattooedrunes</b> 聊天命令来取回已被纹身的传承符文。</li>
+<li><b>鬃猪传承符文</b><span class="nerf">不再提供暴击时获得 10 点怒气</span>。它现在改为提供<span class="buff">每点怒气同时提供每秒 1 点生命回复</span>。</li>
+<li><b>释放者传承符文</b>现在提供：若能量护盾低于一半，则受到击中的伤害有 <span class="buff">20%</span> 穿透能量护盾（原 <span class="old">25%</span>）。</li>
+<li><b>漫游之欲传承符文</b>现在提供你身上减益的减速效能降低 <span class="nerf">66%</span>（原 <span class="old">你的速度不受减速影响</span>）。</li>
+<li><b>猎猪传承符文</b>现在提供 <span class="nerf">+3%</span> 暴击几率（原 <span class="old">+5%</span>）。</li>
+<li><b>寻符者之唤传承符文</b>现在为魔杖提供 <span class="nerf">65%</span> 提高镶嵌符文的效应（原 <span class="old">75%</span>）。</li>
+<li><b>王卫传承符文</b>已被禁用，现有物品不受这些改动影响。</li>
+<li><b>微笑骑士传承符文</b>现在提供暴击时有 <span class="nerf">50%</span> 几率加剧流血（原 <span class="old">100%</span>）。其绑定词缀现在提供 <span class="nerf">15%</span> 提高暴击几率（原 <span class="old">20%</span>）。</li>
+<li><b>埃迪恩之牙传承符文</b><span class="nerf">不再提供击中时有 50% 几率造成流血，也不再使你身上的减速效能降低 50%</span>。它现在改为提供 <span class="buff">+120-160 物理荆棘伤害</span>。</li>
+<li><b>血棘传承符文</b>现在附加 <span class="buff">10-17</span> 物理伤害（原 <span class="old">4-8</span>），并且不再在击中时造成流血。其绑定词缀也已改为提供 +5% 荆棘暴击几率（原 <span class="old">提高 10% 你所造成流血的幅度</span>）。</li>
+<li><b>埃莱沃传承符文</b>现在提供偏转击中时使用一个随机护符（原 <span class="old">护符每秒获得 1 次充能，+1 护符栏位</span>）。</li>
+<li><b>可敬之敌传承符文</b>已更名为<b>符文之父之眼传承符文</b>。</li>
+<li><b>恶毒花饰传承符文</b>的绑定词缀现在提供 +10 力量（原 <span class="old">攻击有 20% 几率造成流血</span>）。</li>
+<li><b>杂技符文</b>已更名为<b>解放符文</b>，镶嵌进武器时现在提供 <span class="buff">+1 护符栏位</span>。</li>
+<li><b>左结晶预兆</b>与<b>右结晶预兆</b>现在注明它们对合金同样生效，这纯粹是描述性改动。</li>
+<li><b>躯体符文</b>现在镶嵌在军用武器上时提供吸取 <span class="buff">5/6/7/8%</span> 物理伤害作为生命（原 <span class="old">3/4/5/6%</span>），镶嵌在魔杖或法杖上时提供 <span class="buff">+30/45/60/75</span> 最大能量护盾（原 <span class="old">+30/40/50/60</span>），镶嵌在护甲物品上时提供 <span class="buff">+30/60/75/90</span> 最大生命（原 <span class="old">+30/45/60/75</span>）。</li>
+<li><b>沙漠符文</b>现在镶嵌在魔杖或法杖物品上时提供获得 <span class="buff">12/14/16/18%</span> 伤害作为额外火焰伤害（原 <span class="old">6/8/10/12%</span>）。</li>
+<li><b>冰川符文</b>现在镶嵌在魔杖或法杖物品上时提供获得 <span class="buff">12/14/16/18%</span> 伤害作为额外冰霜伤害（原 <span class="old">6/8/10/12%</span>）。</li>
+<li><b>钢铁符文</b>现在镶嵌在魔杖或法杖物品上时提供 <span class="buff">25/40/50/60%</span> 提高法术伤害（原 <span class="old">20/25/30/35%</span>）。</li>
+<li>魔杖或法杖上的<b>钢铁符文绑定词缀</b>现在提供 15% 提高定身累积（原 <span class="old">法术暴击时破甲，数值等于所造成物理伤害的 12%</span>）。</li>
+<li><b>心灵符文</b>现在镶嵌在军用武器上时提供吸取 <span class="buff">5/6/7/8%</span> 物理伤害作为魔力（原 <span class="old">2/3/4/5%</span>）。</li>
+<li><b>岩石符文</b>现在镶嵌在护甲物品上时提供 <span class="buff">+50/80/110/140</span> 晕眩与异常状态阈值（原 <span class="old">+50/75/100/125 仅晕眩阈值</span>）。</li>
+<li><b>风暴符文</b>现在镶嵌在魔杖或法杖物品上时提供获得 <span class="buff">12/14/16/18%</span> 伤害作为额外闪电伤害（原 <span class="old">6/8/10/12%</span>）。</li>
+<li><b>萨卡瓦尔的天空符文</b>现在为魔杖或法杖物品提供获得 <span class="buff">7%</span> 伤害作为所有元素的额外伤害（原 <span class="old">5%</span>）。</li>
+<li><b>斯鲁德之力</b>符文<span class="nerf">不再允许其镶嵌的物品掷出提高速度或暴击词缀幅度</span>。</li>
+<li><b>阿斯特丽德的创造力符文</b>现在是<span class="nerf">镶嵌绑定</span>。</li>
+<li><b>视觉符文</b><span class="nerf">不再能获得</span>。</li>
+<li><b>春分守护符文</b>现在提供 <span class="nerf">60%</span> 更少魔力回复率（原 <span class="old">40%</span>）。</li>
+<li><b>基波拉特尔的灵魂核心</b>现在<span class="nerf">限 1 个</span>。</li>
+<li><b>狐狸神像</b>镶嵌进胸甲时<span class="nerf">不再提供其自身绑定词缀的增益</span>。</li>
+<li><b>斯鲁尔达纳神像</b>镶嵌在军用武器上时现在提供<span class="buff">目标可同时受到你额外 +1 层中毒影响</span>，你施加的中毒造成伤害的速度慢 10%（原 <span class="old">中毒持续时间降低 25%</span>）。</li>
+<li><b>马克萨里乌斯神像</b>镶嵌进权杖时现在提供 <span class="buff">+0.30</span> 每秒药剂充能（原 <span class="old">+0.20</span>）。</li>
+<li><b>古老的强效液态忧郁情绪</b>现在提供的是将半径升级为<span class="nerf">大型</span>的工艺词缀（原 <span class="old">超大型</span>）。</li>
+<li>盾牌已拆分为三种不同的物品类别：<b>塔盾</b>、<b>冠饰盾</b>与<b>圆盾</b>。这三种以及轻盾仍被视为盾牌。现有物品已更新为各自的新物品类别。</li>
+<li><b>圆盾</b>现在提供招架而非举盾。</li>
+<li>调整了许多军用武器的攻击速度、暴击几率与基础伤害。攻击速度与暴击几率的改动列于下方，但基础伤害改动数量过多，无法一一列出。若某武器有攻击速度调整，其基础伤害也经过了改动。</li>
+<li>双手军用武器现在造成约 <span class="nerf">1.3 倍</span>单手军用武器的伤害（原约 <span class="old">1.4 倍</span>）。这影响长棍、双手锤与十字弩。</li>
+<li>双手武器上的物理与元素附加伤害显性词缀也已降低约 <span class="nerf">9%</span>。</li>
+<li><b>翼矛</b>、<b>符文锻造翼矛</b>与<b>高翔矛</b>现在每秒攻击 <span class="nerf">1.6</span> 次（原 <span class="old">1.7</span>）。</li>
+<li><b>战争长矛</b>、<b>符文锻造战争长矛</b>、<b>迅捷长矛</b>、<b>飞翼长矛</b>与<b>交叉刃矛</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>）。</li>
+<li><b>海玻璃矛</b>与<b>阿科扬长矛</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），并且基础暴击几率为 <span class="buff">7.5%</span>（原 <span class="old">7%</span>）。</li>
+<li><b>构装战锤</b>、<b>结构战锤</b>与<b>加固战锤</b>现在每秒攻击 <span class="nerf">1.3</span> 次（原 <span class="old">1.4</span>）。</li>
+<li><b>镶甲钉锤</b>、<b>行军钉锤</b>、<b>符文锻造行军钉锤</b>与<b>王冠钉锤</b>现在每秒攻击 <span class="nerf">1.35</span> 次（原 <span class="old">1.4</span>）。</li>
+<li><b>晨星</b>与<b>符文锻造晨星</b>现在每秒攻击 <span class="nerf">1.35</span> 次（原 <span class="old">1.45</span>）。</li>
+<li><b>战镐</b>、<b>符文锻造战镐</b>、<b>战斗战镐</b>与<b>争斗战镐</b>现在每秒攻击 <span class="nerf">1.4</span> 次（原 <span class="old">1.45</span>）。</li>
+<li><b>锻造锤</b>、<b>尖刺棍棒</b>、<b>强盗钉锤</b>、<b>翡翠棍棒</b>、<b>炽热战锤</b>、<b>匪徒钉锤</b>、<b>熔岩战锤</b>、<b>掠夺钉锤</b>与<b>阿科扬棍棒</b>现在每秒攻击 <span class="nerf">1.4</span> 次（原 <span class="old">1.45</span>）。</li>
+<li><b>符文锻造尖刺棍棒</b>现在每秒攻击 <span class="nerf">1.4</span> 次（原 <span class="old">1.5</span>）。</li>
+<li><b>细身钉锤</b>、<b>符文锻造细身钉锤</b>、<b>喇叭钉锤</b>与<b>棱缘钉锤</b>现在每秒攻击 <span class="nerf">1.45</span> 次（原 <span class="old">1.55</span>）。</li>
+<li><b>伐倒巨棒</b>、<b>符文锻造伐倒巨棒</b>与<b>符文大师伐倒巨棒</b>现在每秒攻击 <span class="buff">1.2</span> 次（原 <span class="old">1.1</span>）。</li>
+<li><b>镶钉巨棒</b>、<b>符文锻造镶钉巨棒</b>与<b>符文大师镶钉巨棒</b>现在每秒攻击 <span class="buff">1.15</span> 次（原 <span class="old">1.1</span>）。</li>
+<li><b>熔炉重锤</b>、<b>符文锻造熔炉重锤</b>、<b>铁匠重锤</b>与<b>铁砧重锤</b>现在每秒攻击 <span class="buff">1.1</span> 次（原 <span class="old">1.05</span>）。</li>
+<li><b>橡木巨锤</b>、<b>符文锻造橡木巨锤</b>、<b>符文大师橡木巨锤</b>与<b>铁木巨锤</b>现在每秒攻击 <span class="buff">1.05</span> 次（原 <span class="old">1</span>）。</li>
+<li><b>巨型重锤</b>现在每秒攻击 <span class="nerf">1</span> 次（原 <span class="old">1.1</span>）。</li>
+<li><b>沉重长棍</b>与<b>碎颅长棍</b>现在每秒攻击 <span class="nerf">1.25</span> 次（原 <span class="old">1.3</span>）。</li>
+<li><b>屏障长棍</b>、<b>守卫长棍</b>与<b>神盾长棍</b>现在每秒攻击 <span class="nerf">1.3</span> 次（原 <span class="old">1.4</span>）。</li>
+<li><b>野蛮长棍</b>现在每秒攻击 <span class="nerf">1.3</span> 次（原 <span class="old">1.4</span>），并且基础暴击几率为 <span class="buff">13%</span>（原 <span class="old">12%</span>）。</li>
+<li><b>长身长棍</b>、<b>噼啪长棍</b>、<b>钢尖长棍</b>、<b>切割长棍</b>、<b>弧光长棍</b>、<b>刃行长棍</b>、<b>打击长棍</b>、<b>疾行长棍</b>、<b>剃刀长棍</b>与<b>符文锻造长身长棍</b>现在每秒攻击 <span class="nerf">1.35</span> 次（原 <span class="old">1.4</span>）。</li>
+<li><b>新月长棍</b>、<b>光滑长棍</b>、<b>盈月长棍</b>、<b>月之长棍</b>、<b>梦之长棍</b>与<b>符文锻造新月长棍</b>现在每秒攻击 <span class="nerf">1.4</span> 次（原 <span class="old">1.5</span>）。</li>
+<li><b>邪恶长棍</b>现在每秒攻击 <span class="nerf">1.3</span> 次（原 <span class="old">1.4</span>），并且基础暴击几率为 <span class="buff">13%</span>（原 <span class="old">12%</span>）。</li>
+<li><b>哥特长棍</b>现在每秒攻击 <span class="nerf">1.3</span> 次（原 <span class="old">1.4</span>），并且基础暴击几率为 <span class="buff">13%</span>（原 <span class="old">12%</span>）。</li>
+<li><b>符文锻造哥特长棍</b>现在基础暴击几率为 <span class="buff">13%</span>（原 <span class="old">12%</span>）。</li>
+<li><b>符文大师哥特长棍</b>现在每秒攻击 <span class="buff">1.5</span> 次（原 <span class="old">1.4</span>），并且基础暴击几率为 <span class="buff">13%</span>（原 <span class="old">12%</span>）。</li>
+</ul>
+
+<ul class="pn">
+<li><b>二元弩</b>、<b>孪生弩</b>与<b>双子弩</b>的隐式词缀现在是降雨技能额外发射一个投射物（原 <span class="old">额外装填一发弩矢</span>）。这不会影响现有物品。</li>
+<li><b>构装弩</b>、<b>荒凉弩</b>与<b>荒芜弩</b>的隐式词缀现在是额外装填一发弩矢。这不会影响现有物品。</li>
+<li><b>穿刺弩</b>与<b>优雅弩</b>的隐式词缀现在是弩矢额外穿透一个目标（原 <span class="old">20-30% 几率穿透一个敌人</span>）。这不会影响现有物品。</li>
+<li><b>黑焰弩</b>的隐式词缀现在是 30-40% 提高点燃幅度，并且该武器现在造成 6-36 火焰伤害。现有黑焰弩不受这些改动影响。</li>
+<li><b>特拉森火炮弩</b>现在额外拥有手雷技能冷却回复速度提高 15-25% 的隐式词缀。这不会影响现有物品。</li>
+<li><b>合金弩</b>现在每秒攻击 <span class="nerf">1.65</span> 次（原 <span class="old">1.7</span>）。</li>
+<li><b>黑焰弩</b>现在每秒攻击 <span class="nerf">1.5</span> 次（原 <span class="old">1.6</span>）。</li>
+<li><b>荒凉弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），装填时间为 <span class="nerf">1.00</span> 秒（原 <span class="old">0.8</span>）。</li>
+<li><b>轰击弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.65</span>）。</li>
+<li><b>炮击弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.65</span>）。</li>
+<li><b>构装弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>）。</li>
+<li><b>二元弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），装填时间为 <span class="buff">0.8</span> 秒（原 <span class="old">1.1</span>）。</li>
+<li><b>荒芜弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），装填时间为 <span class="nerf">1.00</span> 秒（原 <span class="old">0.8</span>）。</li>
+<li><b>优雅弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.65</span>），暴击几率为 <span class="buff">8.5%</span>（原 <span class="old">5%</span>）。</li>
+<li><b>铭刻弩</b>现在装填时间为 <span class="buff">0.6</span> 秒（原 <span class="old">0.8</span>）。</li>
+<li><b>双子弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），装填时间为 <span class="nerf">1.1</span> 秒（原 <span class="old">0.8</span>）。</li>
+<li><b>彩绘弩</b>现在装填时间为 <span class="buff">0.6</span> 秒（原 <span class="old">0.8</span>）。</li>
+<li><b>穿刺弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.65</span>），暴击几率为 <span class="buff">8.5%</span>（原 <span class="old">5%</span>）。</li>
+<li><b>强韧弩</b>现在每秒攻击 <span class="nerf">1.45</span> 次（原 <span class="old">1.55</span>）。</li>
+<li><b>符文锻造轰击弩</b>现在每秒攻击 <span class="nerf">1.6</span> 次（原 <span class="old">1.65</span>），装填时间为 <span class="nerf">0.65</span> 秒（原 <span class="old">0.6</span>）。</li>
+<li><b>符文锻造二元弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），装填时间为 <span class="buff">0.8</span> 秒（原 <span class="old">1.1</span>）。</li>
+<li><b>符文锻造坚固弩</b>现在暴击几率为 <span class="nerf">5%</span>（原 <span class="old">7%</span>）。</li>
+<li><b>符文大师二元弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），装填时间为 <span class="buff">0.5</span> 秒（原 <span class="old">0.75</span>），暴击几率为 <span class="buff">10%</span>（原 <span class="old">7%</span>）。</li>
+<li><b>攻城弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.65</span>）。</li>
+<li><b>敦实弩</b>现在每秒攻击 <span class="nerf">1.45</span> 次（原 <span class="old">1.55</span>）。</li>
+<li><b>坚固弩</b>现在每秒攻击 <span class="nerf">1.45</span> 次（原 <span class="old">1.55</span>）。</li>
+<li><b>孪生弩</b>现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>），装填时间为 <span class="buff">0.8</span> 秒（原 <span class="old">1.1</span>）。</li>
+<li><b>漆光弩</b>现在装填时间为 <span class="buff">0.6</span> 秒（原 <span class="old">0.8</span>）。</li>
+<li><b>紧绷弩</b>基础类型现在需求等级为 <span class="nerf">5</span>（原 <span class="old">4</span>）。</li>
+<li><b>征服者胸甲</b>、<b>乌鸦披风</b>与<b>开悟长袍</b>基础类型现在需求等级为 <span class="buff">67</span>（原 <span class="old">68</span>）。</li>
+<li>以下基础类型现在需求等级为 <span class="buff">61</span>（原 <span class="old">65</span>）：<b>黑钢塔盾</b>、<b>死亡面具</b>、<b>决斗魔杖</b>、<b>铭刻护腕</b>、<b>精致背心</b>、<b>巨型重锤</b>、<b>浩劫法衣</b>、<b>重型弓</b>、<b>螺旋矛</b>、<b>英雄护甲</b>、<b>法师头冠</b>、<b>华丽护手</b>、<b>崇敬法衣</b>、<b>折磨棍棒</b>、<b>实用裹手</b>与<b>巨龙长棍</b>。</li>
+<li><b>圣化法杖</b>基础类型现在需求等级为 <span class="nerf">58</span>（原 <span class="old">56</span>）。</li>
+<li><b>咒逐战锤</b>基础类型现在需求等级为 <span class="nerf">57</span>（原 <span class="old">55</span>）。</li>
+<li><b>麻痹法杖</b>基础类型现在需求等级为 <span class="nerf">54</span>（原 <span class="old">52</span>）。</li>
+<li><b>层叠圆盾</b>与<b>伏特獠牙护符</b>基础类型现在需求等级为 <span class="buff">45</span>（原 <span class="old">46</span>）。</li>
+<li>新增 18 个可在武器上掷出的后缀词缀。</li>
+<li><b>尖刺棍棒</b>与<b>符文锻造尖刺棍棒</b>现在拥有隐式词缀，提供 25% 提高此武器的近战打击范围。现有物品不受此改动影响。</li>
+<li><b>镶甲钉锤</b>、<b>行军钉锤</b>、<b>符文锻造行军钉锤</b>与<b>王冠钉锤</b>现在拥有隐式词缀，提供 20-25% 几率使强化重击造成余震。现有物品不受此改动影响。</li>
+<li><b>强盗钉锤</b>现在拥有隐式词缀，提供击中破坏 15-25 护甲。现有物品不受此改动影响。</li>
+<li><b>掠夺钉锤</b>现在拥有隐式词缀，提供击中破坏 150-250 护甲。现有物品不受此改动影响。</li>
+<li><b>晨星</b>现在拥有隐式词缀，提供击中时有 15-20% 几率裂解完全破甲的护甲。现有物品不受此改动影响。</li>
+<li><b>构装战锤</b>与<b>加固战锤</b>的隐式词缀现在是 25% 几率使重击技能制造锯齿地面（原 <span class="old">击中时有 40% 几率造成迷眩</span>）。现有物品不受此改动影响。</li>
+<li><b>翡翠棍棒</b>与<b>阿科扬棍棒</b>的隐式词缀现在是击杀敌人时产生 1 点荣耀（原 <span class="old">始终命中</span>）。现有物品不受此改动影响。</li>
+<li>军用武器上的暴击几率词缀现在提供提高本地暴击几率，1 阶数值为 57-66%（原为 +4.41-5% 暴击几率，1 阶）。较低阶级的词缀也已相应调整。现有物品不受此改动影响。</li>
+<li>“毁灭之”词缀现在提供 <span class="buff">35-40%</span> 提高暴击几率（原 <span class="old">35-38%</span>）。现有物品使用神圣石后有可能变得更好。</li>
+<li>暴击伤害加成词缀<span class="nerf">不再能在手套上掷出</span>。</li>
+<li>暴击几率词缀<span class="buff">现在可在手套上掷出</span>。</li>
+<li>护甲上的最大生命词缀，胸甲 1 阶数值现在为 <span class="buff">+225-250</span>（原 <span class="old">+200-214</span>），较低阶级也已相应调整。</li>
+<li>大多数珠宝词缀的可用数值范围现在变小了。</li>
+<li>武器与技能类型专属的暴击伤害加成词缀<span class="nerf">不再能在珠宝上获得</span>。</li>
+<li>提高暴击伤害加成与提高暴击造成的异常状态效应，<span class="buff">现在可在所有珠宝类型上掷出</span>。</li>
+<li>新增 16 个与<b>决斗者</b>、<b>暗影</b>和<b>战士</b>相关的珠宝词缀。</li>
+<li>新增 14 个与<b>决斗者</b>、<b>暗影</b>和<b>战士</b>相关的时逝珠宝词缀。</li>
+<li>中毒几率<span class="nerf">不再能从腐化隐式词缀或珠宝获得</span>。</li>
+<li>所有修改半径内天赋的珠宝，其作用半径已<span class="nerf">降低 30%</span>。这包括传奇物品，且现有物品会受到此改动影响。</li>
+<li><b>对抗黑暗</b>传奇珠宝词缀现在提供半径内显著天赋同时提供 <span class="nerf">+6-8</span> 灵（原 <span class="old">+8-12</span>）。</li>
+<li><b>古老的液态绝望</b>现在在翡翠上提供提高异常状态幅度（原 <span class="old">攻击暴击几率</span>）。</li>
+<li><b>古老的液态绝望</b>现在施加于蓝宝石时提供提高技能效果持续时间（原 <span class="old">法术暴击几率</span>）。</li>
+<li><b>浓缩液态恐惧</b>现在在所有珠宝上提供暴击伤害（原 <span class="old">战吼速度、攻击暴击伤害与法术暴击伤害</span>）。</li>
+<li><b>古老的浓缩液态恐惧</b>现在在所有珠宝上提供暴击伤害（原 <span class="old">战吼速度、攻击暴击伤害与法术暴击伤害</span>）。</li>
+<li><b>古老的强效液态忧郁</b>现在提供：任意时逝珠宝的半径升级为大型，且半径内小型天赋的效果<span class="nerf">降低 25%</span>（原 <span class="old">无降低效果</span>）。</li>
+<li>由<b>古老的强效液态轻蔑</b>与<b>古老的液态轻蔑</b>提供的“+1 允许的前缀词缀”与“+1 允许的后缀词缀”珠宝词缀，现在被视为碎裂词缀。</li>
+<li><b>疾行</b>时逝珠宝词缀现在提供 <span class="nerf">1-2%</span> 提高十字弩攻击伤害（原 <span class="old">2-3%</span>）。</li>
+<li><b>穿孔</b>时逝珠宝词缀现在提供 <span class="nerf">1-2%</span> 提高弓攻击伤害（原 <span class="old">2-3%</span>）。</li>
+<li>提供“半径内显著天赋同时提供每秒回复最大生命百分比”的时逝珠宝词缀，现在数值为 <span class="buff">0.1-0.15%</span>（原 <span class="old">0.03-0.07%</span>）。</li>
+<li>击中造成流血几率的词缀<span class="nerf">不再能在珠宝、半径珠宝、钉锤腐化结果与亵渎结果上掷出</span>。</li>
+<li>击中致盲、击中迷眩与击中造成割裂几率的词缀<span class="nerf">不再能在珠宝上掷出</span>。</li>
+<li><span class="nerf">不再能在珠宝上掷出特定武器类型的攻击速度</span>，现在只能掷出适用于所有武器类型的提高攻击速度。</li>
+<li>暴击几率词缀<span class="nerf">不再能在珠宝上掷出</span>。</li>
+<li>提供 27-38% 提高你所造成流血幅度的亵渎魔杖前缀词缀，已被替换为提供 74-89% 提高持续伤害的词缀。</li>
+<li><b>锯齿箭袋</b>不再拥有“攻击有 20-30% 几率造成流血”的隐式词缀，改为拥有“攻击击中时有 15-20% 几率致残”。现有物品不受此改动影响。</li>
+<li>攻击击中造成割裂几率的亵渎词缀<span class="nerf">不再能掷出</span>。</li>
+<li>新增一组可在腰带上掷出的前缀词缀，最高阶提供你的药剂每秒 +0.56-0.62 次充能。</li>
+<li><b>精致腰带</b>的隐式词缀现在提供药剂每秒获得 <span class="buff">0.25-0.33</span> 次充能（原 <span class="old">0.17</span>）。现有物品可使用神圣石更新。</li>
+<li>腰带上的隐式词缀现在提供 <span class="nerf">+1-2</span> 护符栏位（原 <span class="old">+1-3</span>）。</li>
+<li>项链上的提高法术伤害词缀，1 阶数值现在为 <span class="buff">39-45%</span>（原 <span class="old">27-30%</span>），较低阶级也已相应调整。</li>
+<li>戒指上的提高火焰伤害词缀，1 阶数值现在为 <span class="buff">35-40%</span>（原 <span class="old">27-30%</span>），较低阶级也已相应调整。</li>
+<li>戒指上的提高冰霜伤害词缀，1 阶数值现在为 <span class="buff">35-40%</span>（原 <span class="old">27-30%</span>），较低阶级也已相应调整。</li>
+<li>戒指上的提高闪电伤害词缀，1 阶数值现在为 <span class="buff">35-40%</span>（原 <span class="old">27-30%</span>），较低阶级也已相应调整。</li>
+<li>戒指上的提高混沌伤害词缀，1 阶数值现在为 <span class="buff">35-40%</span>（原 <span class="old">27-30%</span>），较低阶级也已相应调整。</li>
+<li>首饰上的提高施法速度词缀，1 阶数值现在为 <span class="nerf">21-24%</span>（原 <span class="old">25-28%</span>），较低阶级也已相应调整。</li>
+<li>魔杖与法器上的提高施法速度词缀，1 阶数值现在为 <span class="nerf">28-30%</span>（原 <span class="old">33-35%</span>），较低阶级也已相应调整。</li>
+<li>法杖上的提高施法速度词缀，1 阶数值现在为 <span class="nerf">43-48%</span>（原 <span class="old">50-52%</span>），较低阶级也已相应调整。</li>
+<li><b>焚化</b>附加火焰伤害至攻击词缀<span class="nerf">不再能在箭袋上掷出</span>。</li>
+<li><b>埋葬</b>附加冰霜伤害至攻击词缀<span class="nerf">不再能在箭袋上掷出</span>。</li>
+<li><b>电殛</b>附加闪电伤害至攻击词缀<span class="nerf">不再能在箭袋上掷出</span>。</li>
+<li>箭袋上的提高投射物速度词缀，1 阶数值现在为 <span class="nerf">36-40%</span>（原 <span class="old">42-46%</span>），较低阶级也已相应调整。</li>
+<li>箭袋上的提高弓技能伤害词缀，1 阶数值现在为 <span class="nerf">41-45%</span>（原 <span class="old">51-58%</span>），较低阶级也已相应调整。</li>
+<li><b>剧毒箭袋</b>的隐式词缀现在是 15-25% 提高你所施加中毒的幅度（原 <span class="old">攻击击中时有 20-30% 几率造成中毒</span>）。</li>
+<li>提供击中迷眩几率的“阿玛纳穆之”手套词缀<span class="nerf">不再能掷出</span>。</li>
+<li><b>哀叹</b>、<b>凶兆</b>、<b>空缺</b>与<b>冠冕</b>项链从创世树生成时<span class="buff">不再总是普通稀有度</span>。</li>
+<li>同时为工艺与碎裂的物品词缀现在在视觉上有更好的区分。</li>
+<li><b>生皮腰带</b>的隐式词缀现在提供 <span class="buff">30-40%</span> 提高药剂生命回复（原 <span class="old">20-30%</span>）。现有物品可使用神圣石升级。</li>
+<li><b>亚麻腰带</b>的隐式词缀现在提供 <span class="buff">30-40%</span> 提高药剂魔力回复（原 <span class="old">20-30%</span>）。现有物品可使用神圣石升级。</li>
+<li>镶嵌<b>梅德维德的照料</b>时胸甲可用的灵魂词缀，现在提供 <span class="nerf">1-15%</span> 提高生命、魔力或灵（原 <span class="old">1-20%</span>）。</li>
+<li>长矛基础类型<b>剑矛</b>（Sword Spear）已更名为<b>刃矛</b>（Bladed Spear）。我们大概会避免再添加一种名为“矛剑”（Spear Sword）的剑类基础类型。</li>
+<li>物品品质的硬上限现在是 <span class="buff">50%</span>（原 <span class="old">40%</span>）。给担心此事的宝石军团兵一句提醒：此上限只适用于物品本身的品质，不适用于其他来源赋予该物品的品质。</li>
+</ul>
+
+<h2 id="endgame-changes" class="sec">终局改动</h2>
+<ul class="pn">
+<li>核心舆图天赋树已完全重制，现有加成被合并到显著更少的节点中。此外，部分提高难度的节点已改为多选节点，使这些难度提升变为可选。点满新天赋树需要 75 点。我们的目标是缩短点满天赋树所需的时间，让大多数玩家在击杀堡垒巅峰首领的大致同一时间点满天赋树。</li>
+<li>核心舆图天赋树的点数现在只来自堡垒中带图标的舆图或任务目标。可获得的点数远多于所需的点数，这意味着绝大多数此类舆图都是可选的。此前那套“通过完成堡垒舆图为玩家提供点数”的机制已被移除，因此你可以快速点满天赋树，同时这些舆图提供的加成仍可留到之后再完成。</li>
+<li>击败赛季巅峰首领现在从其对应的舆图天赋树中提供 <span class="nerf">3</span> 点舆图天赋点（原 <span class="old">6</span> 点），远征不受此改动影响。</li>
+<li>以下首领碎片不再随区域石板词缀（Area Tablet Modifier）中提高引路石掉落数量的效果提升其掉落几率，但仍随引路石自身提供的引路石数量提升：远古危机碎片（Ancient Crisis Fragment）、褪色危机碎片（Faded Crisis Fragment）、风化危机碎片（Weathered Crisis Fragment）、起源摇篮（Origin Cradle）与起源火花（Origin Spark）。</li>
+<li>以下舆图现在可以失败，即在死亡后无法重复挑战：翡翠群岛（The Jade Isles）、神圣蓄水池（Sacred Reservoir）、废弃宅邸（Derelict Mansion）、封印宝库（Sealed Vault）、族长殿堂（The Patriarch Halls）与女族长殿堂（The Matriarch Halls）。</li>
+<li>远古词缀（Ancient Modifiers）不再出现在城市生态区（City Biomes）中。</li>
+<li><b>囚禁之怒（The Immured Fury）</b>在生成前现在拥有小地图图标。</li>
+<li><b>多里亚尼的筑坝截流（Dam the River）</b>舆图大师选项现在额外拥有：阿兹梅里之灵（Azmeri Spirits）可以影响稀有怪物。</li>
+<li><b>多里亚尼的远古腐化（Archaic Corruption）</b>舆图大师选项现在额外拥有：腐化精华时有 13% 几率将其额外腐化一次。已更新精华腐化来源的描述，以明确你腐化的是精华本身，而非腐化精华怪物，从而区分“腐化怪物”加成与远古腐化。</li>
+<li><b>多里亚尼的蛇之首（Head of the Snake）</b>舆图大师选项的描述已更新为“玩家在巅峰首领遭遇战中无法复活”，而非“巅峰首领只有一次复活机会”。这纯粹是描述性改动。</li>
+<li><b>贾多的东方知识（Eastern Knowledge）</b>舆图大师选项已被替换为<b>阿兹梅里之秘（Secrets of the Azmeri）</b>。其效果为：击杀被附身怪物的玩家会被一个未释放之灵（Non-Released Spirit）附身，持续时间为每 10 点阿兹梅里之灵加持（empowerment）0.5 秒；阿兹梅里之灵的加持上限降低 50%；且玩家以此方式只能被一个阿兹梅里之灵附身。</li>
+<li><b>贾多的失窃遗物（Stolen Relics）</b>舆图大师选项提供的保险箱现在改为华丽保险箱（Ornate Strongbox），使其不再会被“精巧设计（Intriguing Designs）”舆图天赋禁用。</li>
+<li><b>多里亚尼的缝合血肉（Stitch the Flesh）</b>舆图大师选项的描述已更新，以明确复活次数不得超过 6 次，这不是功能性改动。</li>
+<li>阿兹梅里血统（Azmeri Bloodline）远古词缀现在会使流亡者额外被一个随机之灵附身，并额外被 2 个阿兹梅里之灵附身。</li>
+<li>释放之灵的舆图天赋已重做以提升清晰度。这些天赋现在每点加持提供一个加成，若之灵被释放则会生成该之灵。释放几率仍会在各个附身之灵之间分摊。</li>
+<li>提供“当怪物被神圣之灵附身时，它还会被另一个随机之灵附身”的<b>神圣树液（Sacred Sap）</b>舆图天赋选项现在还会提供：被神圣之灵附身的怪物死亡时释放之灵的几率降低 20%。</li>
+<li>为暮光圣物匣（Twilight Reliquary）新增了 2259 种可产出的闪箔传奇物品选项。</li>
+<li>为腐化先驱信标（Corrupted Precursor Beacon）新增了 48 种传奇物品奖励选项。</li>
+<li>为腐化先驱信标新增了剑、匕首与陷阱作为奖励选项。此外，所有武器类型都可获得“毁灭之（of Unmaking）”必定词缀。</li>
+</ul>
+
+<h2 id="league-changes" class="sec">赛季改动</h2>
+<ul class="pn">
+<li>在金斯马奇废墟（Ruins of Kingsmarch）击败异变体（The Aberration）后，现在会出现一个快速传送按钮，让你可以快速返回船上。</li>
+<li>大型远征（Grand Expeditions）中蛰伏掘地者（Dormant Burrower）物体上的碰撞体积已被移除，使其不再阻挡通往泥泞沟壑（Sloughed Gully）区域其他部分的道路。</li>
+<li>拟像碎片（Simulacrum Splinter）的掉落不再被延迟到谵妄遭遇结束时才发放。</li>
+<li>阿玛纳姆的虚空预兆（Amanamu's Void Omens）现在<span class="nerf">只有几率掉落</span>，而非必定掉落（原为 <span class="old">100%</span> 几率）。所有深渊预兆现在<span class="buff">受数量词缀加成</span>，但<span class="nerf">基础掉落几率更低</span>。</li>
+<li>用于继续深渊首领战（而非结束战斗）的交互按钮现在明显得多。</li>
+<li>现在可以在深渊附近找到流亡者，而无需其变为巫妖之子（Lichborn）。</li>
+<li>以下仪式预兆<span class="nerf">不再可获得</span>：混乱稀有度预兆（Omen of Chaotic Rarity）、混乱数量预兆（Omen of Chaotic Quantity）、混乱怪物预兆（Omen of Chaotic Monsters）与混乱效力预兆（Omen of Chaotic Effectiveness）。</li>
+<li>哀歌（Lament）、征兆（Portent）与缺席（Absent）护身符现在在各类型之间进行权重分配，其中哀歌最常见，征兆较少见，缺席最稀有。</li>
+<li>召唤法阵符文（Summoning Circle Runes）现在只有在召唤法阵检查点已被激活时才会生成检查点。</li>
+<li>如果你在首次拾取“觐见国王（Audience with the King）”时尚未见过伊菲（Aoife），任务现在会指引你前往卡尔塔斯（Caer Tarth）。</li>
+</ul>
+
+<h2 id="monster-changes" class="sec">怪物改动</h2>
+<ul class="pn">
+<li>塞赫玛试炼（Trial of the Sekhemas）中的<b>碎地者·响骨笼（Rattlecage, the Earthbreaker）</b>现在在首次被击败时掉落一颗未切割精魄宝石（Uncut Spirit Gem）。</li>
+<li><b>强力银拳（Mighty Silverfist）</b>被驯服为野兽时，现在拥有 <span class="nerf">15%</span> 基础暴击命中率（原 <span class="old">25%</span>），且<span class="nerf">不再拥有额外暴击伤害</span>。</li>
+<li><b>碎颅者·泽科亚（Zekoa, the Headcrusher）</b>被驯服为野兽时，现在拥有 <span class="nerf">15%</span> 基础暴击命中率（原 <span class="old">25%</span>），且<span class="nerf">不再拥有额外暴击伤害</span>。</li>
+<li><b>夸德里拉军士（Quadrilla Sergeant）</b>被驯服为野兽时，现在拥有 <span class="nerf">15%</span> 基础暴击命中率（原 <span class="old">25%</span>），且<span class="nerf">不再拥有额外暴击伤害</span>。</li>
+<li>充能狂信者（Powered Zealots，以及其他少数怪物）使用的<b>电火花</b>技能，在该怪物作为幽魂被召唤时现在可以击中飞行敌人。</li>
+</ul>
+
+<h2 id="quest-changes" class="sec">任务改动</h2>
+<ul class="pn">
+<li>由于幕间（Interludes）已被移除，处于幕间阶段的抢先体验赛季角色已被移回第四章城镇金斯马奇，他们可以在那里继续游玩新的第五章与第六章。</li>
+<li>此前可以进入终局城镇的所有抢先体验角色仍然可以前往那里并参与终局内容。如果愿意，这些角色也可以返回金斯马奇游玩第五章与第六章。</li>
+<li>由于幕间被移除，以下任务已被禁用：招募埃佐迈特人（Recruit the Ezomytes）、招募玛拉克斯人（Recruit the Maraketh）、招募瓦尔人（Recruit the Vaal）、开辟道路（Clearing the Way）、呼啸之风（Howling Winds）与奥瑞亚之围（Siege of Oriath）。</li>
+<li>第一章的“寻找熔炉（Finding the Forge）”任务现在改为在清蕨（Clearfell）治愈兜帽者之后从伦利（Renly）处开始，而非在从灵魂之树解救兜帽者之后开始。</li>
+</ul>
+
+<h2 id="ui-changes" class="sec">界面改动</h2>
+<ul class="pn">
+<li>新增支持在游戏内切换键鼠界面与手柄界面。</li>
+<li>新增支持在多种手柄界面上进行鼠标交互，包括天赋、物品栏、角色、技能、交易市场与通货兑换面板。</li>
+<li>新增支持使用两个《流放之路》账号进行本地双人联机（Couch Co-op），而非两名玩家共用一个账号。</li>
+<li>新增了死亡回顾（Death Recap）界面。</li>
+<li>游戏暂停时，你现在可以打开并查看物品栏、角色界面与技能界面，并可将鼠标悬停在你自己或你正在交战的首领身上的任何增益与减益上查看信息。</li>
+<li>暂停菜单现在可通过点击右上角的箭头按钮最小化。</li>
+<li>新增选项，可在使用其他语言游玩时显示英文物品名称。</li>
+<li>在技能菜单中悬停于可用技能图标上时，现在会显示与在技能快捷栏上悬停时相同的信息弹窗。悬停于宝石上仍保留原有的功能。</li>
+<li>由辅助宝石赋予的技能现在可以在技能信息面板中选择，以查看其伤害与其他属性。</li>
+<li>保险箱世界标签上的关键词现在在你按住高级描述绑键（默认为 Alt）之前不再可交互。</li>
+<li>新增用右键关闭 HUD 上舆图天赋通知的功能。</li>
+<li>重复使用通货物品时不再逐个消耗物品栏中的每一叠。现在会先整叠消耗完，再按这些物品加入物品栏的相反顺序处理下一叠。</li>
+<li>通过禁用通常无用的筛选项，改进了游戏内市场的快速搜索功能。</li>
+<li>打开游戏内市场面板时，物品搜索文本框现在会自动获得焦点。在市场面板内按 Enter 现在也会执行搜索。</li>
+<li>市场界面中的搜索筛选项现在可以开启与关闭。</li>
+<li>使用非英语语言的玩家现在也可以用英文搜索词搜索角色天赋树与舆图天赋树。</li>
+<li>镜头旋转效果（Camera Rotation Effects）、技能面板效果通知（Skill Panel Effect Notifications）、显示药剂增益（Show Flask Buffs）与符文护罩屏幕空间效果（Runic Ward Screenspace Effects）现在默认启用，并且已移除关闭这些效果的选项。</li>
+<li>受 5 个以上精华影响的精华怪物，现在会对第 5 个之后的每个额外精华显示“……以及另外 X 个精华”，以减少画面杂乱。</li>
+<li>新增一个选项，可为键鼠界面拆分生命球，将生命与能量护盾分开显示。</li>
+<li>新增一个输入选项，可更改钉固弹窗（Pin Popups）行为的按键绑定。</li>
+<li>选项菜单中键鼠专用的选项现在在使用手柄时隐藏，反之亦然。</li>
+<li>引路石物品弹窗现在会显示该区域将具有的怪物等级。</li>
+<li>幻影（Mirages）与其他玩家的幽灵复制体现在不再拥有小地图图标。</li>
+<li>辅助宝石弹窗现在会说明它们是否可以辅助已装备的辅助技能效果。</li>
+<li>手柄上的“对自身施放（Cast on Self）”目标选择选项已修改，使该技能使用玩家的面向方向，而非行走方向。</li>
+<li>进一步调整了使用手柄时技能的目标选择选项。</li>
+<li>更新了挑战面板的手柄界面。</li>
+<li>新增一个选项，可在使用手柄时关闭全屏菜单中的角色预览。</li>
+<li>新增一种用于手柄的召唤物 HUD 群组模式（Horde mode）。</li>
+<li>新增一种用于手柄的队伍 HUD 紧凑模式。</li>
+<li>为本地双人联机玩家新增了分栏版本（paneled）的交易市场界面。</li>
+<li>更新了腐化裂隙词缀（Desecrated Breach Modifiers）的视觉效果。</li>
+<li>调整了聊天框文本的字体与色彩饱和度。</li>
+</ul>
+
+<h2 id="mtx-changes" class="sec">商城改动</h2>
+<ul class="pn">
+<li>使用键鼠时，现在可通过点击右上角的收藏图标将传送门效果标记为收藏；使用手柄时则可长按选择键。此外还新增了只会从收藏项中选择的随机变化选项的新版本。</li>
+<li>启用了所有剩余的足迹效果商城物品，可在《流放之路 2》中使用。</li>
+<li>启用了 ExileCon 2023 藏身处商城物品，可在《流放之路 2》中使用。</li>
+<li><b>电震碎片（Shockburst Shards）</b>商城物品已更名为<b>电流碎片（Galvanic Shards）</b>，现在作用于<b>电流碎片</b>技能宝石，以对应技能宝石的更新。</li>
+<li><b>电流弹（Galvanic Rounds）</b>商城物品已更名为<b>电震弹（Shockburst Rounds）</b>，现在作用于<b>电震弹</b>技能宝石，以对应技能宝石的更新。</li>
+<li><b>胜利护符（Talisman of the Victor）</b>商城物品（在《流放之路 1》中通过 /convertracereward 聊天命令创建）现在可在《流放之路 2》中使用。</li>
+</ul>
+
+<h2 id="general-changes" class="sec">通用改动与优化</h2>
+<ul class="pn">
+<li>现在你可以在从灵魂之树解救兜帽者后立即将乌娜（Una）召唤到阴森藤蔓（Grim Tangle），而不再需要先返回清蕨。</li>
+<li>打开技能的宝石切割菜单时，现在默认选择你当前装备的军用武器类型。非军用武器与徒手的行为保持不变。</li>
+<li>在选中技能页时制作出更高阶级的辅助宝石，辅助宝石现在会尝试原地升级。</li>
+<li>悬停于辅助宝石时用于提示它能辅助你哪些技能的弹窗已重做，使其更易阅读，并在单个宝石赋予多个技能时提供更清晰的信息。</li>
+<li>部分技能宝石现在会根据你已装备的其他技能宝石显示额外推荐的辅助宝石。</li>
+<li>你现在可以在选择角色时按住 Shift 直接登录到城镇，以备无法登录到藏身处的情况。</li>
+<li>重铸台（Reforging Bench）已更名为锻造大师工作台（Forgemaster's Bench）。</li>
+<li>更新了可用的图形升频模式（Graphics Upscale Modes）：
+<ul>
+<li>AMD FSR 已更新至 4.1 版本，不过非 AMD 显卡将使用 3.1.6 版本。</li>
+<li>NVidia DLSS 已更新至 4.5 版本。</li>
+<li>Intel XeSS 已更新至 3.0 版本。</li>
+<li>新增对 Intel XeLL 的支持，作为 NVidia Reflex 的替代方案。</li>
+</ul>
+</li>
+<li>更新了多个区域的加载界面美术。</li>
+<li>更新了魔力虹吸者（Mana Siphoner）稀有怪物词缀的视觉效果。</li>
+<li>更新了任务指示器的小地图图标，以匹配 NPC 与重要物体上任务指示器的新外观。</li>
+<li>改进了能量护盾耗尽的音频提示。</li>
+<li>“近距离（Close Range）”的表述已被移除，现在明确为 2 米，这没有功能性改动。</li>
+</ul>
+
+<h2 id="bug-fixes" class="sec">Bug 修复</h2>
+<h3 id="bug-character">角色</h3>
+<ul class="pn">
+<li>修复了一个 bug，该 bug 导致时空泡（Temporal Bubble）、流沙（Quicksand）、麻痹之触（Paralysing Touch）和溺水（Drowning）减益效果造成的减速不受缓速效能（Slow Potency）词缀影响。</li>
+<li>修复了一个问题：守护（Ward）耗尽时的视觉效果闪烁过于频繁。</li>
+<li>修复了一个 bug，该 bug 可能导致持续伤害造成错误的守护流失速度。</li>
+<li>修复了一个问题：在冲刺状态下使用某些技能时，这些技能无法如预期向前迈出一步。</li>
+<li>修复了一个 bug：部分被先祖强化的重击未被算作强化状态。</li>
+<li>修复了一个 bug：暴击伤害加成会作用于“无法被缩放”的伤害，这在某些情况下可造成双重收益。</li>
+<li>修复了一个 bug：部分为击中附加无法被缩放伤害的效果，与某些十字弩技能的合并击中交互异常，导致合并后的击中只具有相当于一次击中的无法被缩放伤害。</li>
+<li>修复了一个 bug：双持锤类武器时获得的普通攻击版本，其描述为同时用两把武器击中，但实际上会交替使用武器。它现在还具有 130% 的基础攻击速度，此前这部分是给予一项在双持时提供 30% 更多攻击速度的属性。</li>
+</ul>
+<h3 id="bug-skill-gems">技能宝石</h3>
+<ul class="pn">
+<li>修复了一个 bug，该 bug 可能导致保留技能尽管处于有效状态却永久失效。</li>
+<li>修复了一个 bug：当某个保留技能因“灵不足”以外的原因无法启用时，会导致宝石面板中后续的保留无法启用。</li>
+<li>修复了一个问题：取消被弹幕（Barrage）强化的技能后，可能导致你在数秒内无法使用技能。</li>
+<li>修复了一个 bug：多个“击中伤害由受辅助伙伴的生命先于你承受”的效果彼此为加法叠加，而非将伤害分摊到多个符合条件的伙伴身上。</li>
+<li>修复了一个 bug：由法术图腾施放的阴森石柱会在敌人周围而非图腾周围生成石柱。</li>
+<li>修复了一个 bug：在移动中且以极近距离为目标时使用回旋斩（Whirling Slash），其位移距离会超过预期。</li>
+<li>修复了一个 bug：部分既非攻击也非法术的技能无法受到技能速度词缀的缩放。</li>
+<li>修复了一个 bug：电震碎片（Shockburst Shards，原称电流碎片）分裂出的碎片不会在敌人身上合并，尽管其描述称会合并。</li>
+<li>修复了一个 bug：以下吟唱攻击的消耗不受攻击速度词缀缩放：聚集风暴、完美一击、盾牌冲锋（Shield Charge）、油脂弹幕。</li>
+<li>修复了一个 bug：技能的基础攻击速度会被计入吟唱技能的每秒魔力消耗。</li>
+<li>修复了一个 bug：迫击炮的“镶嵌技能的冷却回复速度提高”属性未生效。</li>
+<li>修复了一个 bug：伏特壁垒（Voltaic Barrier）的击中无法被闪避。</li>
+<li>修复了一个 bug：岩浆屏障与坚毅战吼（Fortifying Cry）未被算作盾牌技能。</li>
+<li>修复了一个 bug：在特定情况下，震地战吼（Seismic Cry）一次技能使用会消耗两次冷却。</li>
+<li>修复了多个 bug，这些 bug 可能导致强化其他技能、并依据该技能冷却来获得冷却的技能（例如弹幕或释放（Unleash））拥有错误的冷却。</li>
+<li>修复了一个 bug：鲜血之捷在受到某捷光环影响时，无法与提高伤害的来源配合生效。</li>
+<li>修复了一个 bug：图腾可以被放置在墙里。</li>
+<li>修复了一个 bug：冰霜炸弹（Frost Bombs）在组队游戏中到期后视觉上可能残留。</li>
+<li>修复了一个 bug：锻造之锤无法被某些技能强化。</li>
+<li>修复了一个 bug：荣耀生成词缀未作用于行走的灾厄（Walking Calamity）。</li>
+<li>修复了一个 bug：若你同时使用了镶嵌其中的某个技能的第二个副本，野性祈唤（Feral Invocation）可能导致不同步。</li>
+<li>修复了一个 bug：用彗星或球状闪电消耗火焰灌注（Fire Infusion）时，会导致狂怒之灵生成灵体，尽管这些法术并非火焰法术。</li>
+<li>修复了一个 bug：回响的战吼无法引爆大地破碎的尖刺。</li>
+<li>修复了一个 bug：力量印记会因消耗魔力以外的资源而获得层数。</li>
+<li>修复了一个 bug：落雷无法造成余震。</li>
+<li>修复了一个 bug：为超载重击增加额外最大层数会破坏其视觉效果。</li>
+<li>修复了一个 bug：蹒跚掌（Staggering Palm）在某些情况下未被当作风技能。</li>
+<li>修复了一个视觉 bug：炼狱战吼与坚毅战吼的效果在耗尽强化后仍可能残留。</li>
+<li>修复了一个 bug：伙伴的基础最大抗性现在为 <span class="nerf">75%</span>（原 <span class="old">90%</span>），其基础最大格挡率现在为 <span class="nerf">50%</span>（原 <span class="old">100%</span>）。</li>
+<li>修复了一个 bug：双持锤的默认攻击在技能菜单中显示的每秒伤害是实际值的两倍。</li>
+<li>修复了一个问题：瞄准极大体型的敌人时，突进技能可能无法突进或无法命中。</li>
+<li>修复了一个 bug：烈焰吐息与充能长杖（Charged Staff）尽管并非近战攻击，却受到近战伤害词缀的缩放。</li>
+<li>修复了一个 bug：捕食者印记（Predator's Mark）不受上限词缀影响。</li>
+<li>修复了一个 bug：乘算的技能效果持续时间词缀未作用于招架减益的持续时间。</li>
+<li>修复了一个 bug：黑暗雕像在同时瞄准较近的敌人时，不会瞄准远处的敌人。</li>
+<li>修复了一个 bug：由冰霜骷髅法师施加的寒冰护甲（Ice Armour）增益，未使受影响的目标在其他效果判定中被视为冻结。</li>
+<li>修复了一个 bug：凶猛咆哮与镶嵌的战吼搭配使用时，会消耗多个充能来跳过冷却。</li>
+<li>修复了若干持续技能效果未被正确归类为增益（即带有绿色边框）的问题。</li>
+<li>修复了一个 bug：被毁灭真言强化的攻击无法为其他技能提供连击。</li>
+<li>修复了一个 bug：当你使用空手技法（Hollow Palm Technique）核心天赋时，风暴之铃（Tempest Bell）不会因聚集风暴而爆炸。</li>
+<li>修复了一个 bug：当镶嵌技能的消耗发生变化时，灵动碎片（Animus Splinters）的消耗有时不会更新。</li>
+<li>修复了一个 bug：溢出部分的额外投射物发射几率未作用于冻结碎片（Freezing Shards）发射的箭矢。</li>
+<li>修复了一个问题：危险物（Hazard）在距离较大体型敌人时未能在正确距离触发。</li>
+<li>修复了一个 bug：幻影弓手与幻影神射手（Mirage Deadeye）只会使用一次箭雨，随后在剩余持续时间内无所作为。现在它们会在上一次使用的所有箭矢落地后重新使用该技能。</li>
+<li>修复了一个 bug：由死亡阿卡拉（Death Akhara）的流亡者瓦萨（Vasa）召唤的召唤物，会把玩家自己的传染施加回玩家身上。</li>
+<li>修复了一个 bug：盾牌冲锋与共振之盾（Resonating Shield）会像盾牌格挡那样取消其他技能。</li>
+<li>修复了一个 bug：若从变形形态下发动，矛阵（Spearfield）会生成没有贴图的矛。</li>
+<li>修复了一个 bug：导电符文（Conductive Runes）未受到延迟反应辅助上的危险物持续时间词缀影响。</li>
+<li>修复了一个问题：切换武器可能导致急需之时（Time of Need）的计时器变得极慢。</li>
+<li>修复了一个 bug：绑定到特定武器组的技能所召唤的伙伴可能无法生成。</li>
+<li>修复了一个 bug：重叠的毒气云同时爆炸时，有时会对同一目标造成多次击中。</li>
+<li>修复了一个 bug：部分持续技能在灵不足时仍可被启用。</li>
+<li>修复了一个 bug：旋风在动画开始阶段被取消时，仍能通过精确的时机生成投射物。</li>
+<li>修复了一个 bug：按住处于冷却中的技能时，会导致你无法使用其他技能。</li>
+<li>修复了一个 bug：元素汇流（Elemental Conflux）在切换元素时会移除辅助宝石的增益。</li>
+<li>修复了一个 bug：残迹效果提高未缩放阴森盛宴（Grim Feast）所生成残迹中储存的召唤物最大生命百分比。</li>
+<li>修复了一个 bug：迅捷突袭（Rapid Assault）不受上限词缀影响。</li>
+<li>修复了一个 bug：闪击描述其额外打击拥有 285% 更多攻击速度，而实际上为 185% 更多攻击速度。这纯粹是描述修正。</li>
+<li>修复了一个 bug：跃击无法跃过其他技能创造的物体。</li>
+<li>修复了一个 bug：部分吟唱技能可以被镶嵌进灵动碎片，尽管其描述称不兼容吟唱技能。</li>
+</ul>
+<h3 id="bug-monsters">怪物</h3>
+<ul class="pn">
+<li>修复了一个 bug：处于轻度晕眩的敌人在某些情况下会被算作被定身。</li>
+<li>修复了一个视觉 bug：穿过红色首领场地屏障的击中即使不造成伤害，也会产生击中特效。</li>
+<li>修复了一个 bug：苍白炽天使（Pale Seraphim）从不使用其近战连招攻击。</li>
+</ul>
+
+<h3 id="bug-support-gems">辅助宝石</h3>
+<ul class="pn">
+<li>修复了一个 bug：<b>疾行石</b>（Skittering Stone）辅助宝石未正确复制母宝石的等级。</li>
+<li>修复了一个 bug：将多个使受辅助技能产生充能球的辅助宝石镶嵌进技能宝石后，便无法再镶嵌其他辅助“会产生充能球的技能”的辅助宝石。</li>
+<li>修复了若干 bug，它们可能导致某些由辅助宝石内建触发的技能未被计为触发技能。</li>
+<li>修复了一个 bug：若干原本具有持续时间的技能，无法被要求技能具有持续时间的辅助宝石所辅助。</li>
+<li>修复了一个 bug：<b>顶点</b>（Culmination）尽管说明无法辅助召唤物的技能，实际却仍可辅助。</li>
+<li>修复了一个 bug：为受辅助技能增加额外灵保留的辅助宝石，在镶嵌进纯净类技能时，其额外保留会被忽略。</li>
+<li>修复了一个 bug：<b>阿拉卡利之欲</b>（Arakaali's Lust）的“受辅助技能的击中对敌人每有一层中毒便造成 8% 更多伤害，最多 40%”，此前错误地在 40 层中毒处封顶，而非在 <span class="nerf">40% 更多伤害</span> 处封顶。</li>
+<li>修复了一个 bug：由<b>哈约西的轰雷</b>（Hayoxi's Fulmination）辅助的诅咒，其触发实例会绕过预期的延迟。</li>
+</ul>
+<h3 id="bug-ascendancy-classes">升华职业</h3>
+<ul class="pn">
+<li>修复了一个 bug：查尤拉的信徒（Acolyte of Chayula）的<b>虚空幻影</b>（Void Illusion）技能不随范围伤害词缀缩放。</li>
+<li>修复了一个 bug：女巫猎人（Witchhunter）的<b>巫术守护</b>（Sorcery Ward）技能在罕见情况下可能无法更新屏障上限。</li>
+<li>修复了一个 bug：用于提高特定物品所提供加成的词缀，例如瓦拉什塔的门徒（Disciple of Varashta）的<b>力量之器</b>（Instruments of Power），不会作用于镶嵌进这些物品的镶嵌物所提供的加成。</li>
+<li>修复了一个 bug：<b>鲁赞的烙印</b>（Ruzhan's Brand）无法被某些引爆类技能引爆。</li>
+<li>修复了一个 bug：时空术士（Chronomancer）的<b>时空裂隙</b>（Temporal Rift）技能在施法速度极高时不会生效。</li>
+<li>修复了一个 bug：战术家（Tactician）的升华天赋<b>释放地狱</b>（Unleash Hell）所召唤的炮兵小队会失去生命。</li>
+<li>修复了一个 bug：<b>炼金术士之恩</b>（Alchemist's Boon）赋予拥有<b>高级奇术</b>（Advanced Thaumaturgy）的宝石军团兵（Gemling Legionnaire）的“生命药剂效果期间的攻击速度”，在生命回满时效果不会被移除的药剂上无法生效。</li>
+<li>修复了一个 bug：神谕者（Oracle）的<b>校准命运</b>（Align Fate）技能可能在其进阶技能描述中暂时显示误导性信息。</li>
+<li>修复了一个 bug：战争使者（Warbringer）的<b>先祖之灵</b>（Ancestral Spirits）技能所召唤的<b>先祖灵龟</b>（Ancestral Spirit Turtle）的光环不随范围效果词缀缩放。</li>
+<li>修复了一个 bug：由战争使者（Warbringer）的<b>先祖之灵</b>技能所召唤的召唤物提供的增益，其持续时间不随技能效果持续时间词缀缩放。</li>
+</ul>
+<h3 id="bug-passive-skill-tree">天赋树</h3>
+<ul class="pn">
+<li>修复了一个 bug：受<b>瘟疫之捷</b>影响时，<b>痛苦灾祸</b>（Agonising Calamity）显著天赋不提供提高的混沌伤害。</li>
+<li>修复了一个 bug：<b>施法连锁</b>（Casting Cascade）与<b>沸腾</b>（Effervescent）显著天赋不提供提高的施法速度。</li>
+<li>修复了一个 bug：许多本应作用于强化攻击的属性，实际上也作用于强化法术。</li>
+</ul>
+<h3 id="bug-items">物品</h3>
+<ul class="pn">
+<li>修复了一个 bug：圣化（Sanctification）会将物品数值修改为其各词缀数值的 80%–120%，而非预期的 78%–122%。</li>
+<li>修复了一个 bug：“若你在过去 8 秒内收集过闪电注入，则获得提高的闪电伤害”这一腰带词缀不生效。</li>
+<li>修复了一个 bug：传奇锤<b>扭曲苍穹</b>（Twisted Empyrean）只将锤类技能的火焰伤害部分转化为冰霜伤害，而非完全转化。</li>
+<li>修复了一个 bug：腐化物品可能重掷无法被缩放的属性数值。</li>
+<li>修复了一个 bug：<b>驯服</b>（The Taming）无法将其额外元素伤害施加于触发技能。</li>
+<li>修复了一个 bug：传奇锤<b>赫里姆诺的赞歌</b>（Hrimnor's Hymn）造成的额外余震，与提供“有几率造成额外余震”的属性不叠加。</li>
+<li>修复了一个 bug：<b>依娜神像的灵魂核心</b>（Idol of Yeena Soul Core）的“植物首次进入你周围领域时有 25% 几率立刻疯长”效果，不会使<b>纠缠</b>（Entangle）的根须或<b>荆棘丛</b>（Briarpatch）创造的<b>荆棘地面</b>疯长。</li>
+<li>修复了一个 bug：弩上提高装填速度的词缀会提供双倍于预期的效果。</li>
+<li>修复了一个 bug：传奇法器<b>巨蛇的教诲</b>（Serpent's Lesson）缺少其专属 3D 模型。</li>
+</ul>
+
+<h3 id="bug-campaign">战役</h3>
+<ul class="pn">
+<li>修复了若干处世界地图上区域之间的连接与实际游戏内地点布局不符的问题。</li>
+<li>修复了臃肿磨坊主（The Bloated Miller）的部分基础近战攻击无法被格挡或招架的问题。</li>
+<li>修复了阻挡吞噬者（The Devourer）竞技场入口的酸液地面不可见的问题。</li>
+<li>修复了德沙尔（Deshar）的一处问题：通往哀悼之路（Path of Mourning）出口周围的大片区域内无法生成怪物。</li>
+<li>修复了第三章世界地图上“占卜池（Scrying Pool）”图标无法正常完成的问题，该问题会让玩家误以为秘法避难所（Mystic Refuge）中仍有未完成的内容。</li>
+<li>修复了击败乌托邦首位先驱贝内迪克图斯（Benedictus, First Herald of Utopia）后立刻在检查点重生时可能出现的进度阻塞问题。</li>
+</ul>
+
+<h3 id="bug-endgame">终局</h3>
+<ul class="pn">
+<li>修复了一个漏洞：玩家可在终局世界地图上从远超预期距离的位置揭示某些舆图内容。</li>
+<li>修复了罗古萨（Rugosa）地图首领“深渊之女赛芙拉（Syvora, Daughter of the Deep）”的死亡效果可能导致腐化首领卡住的问题。</li>
+<li>修复了湿地（Wetlands）地图首领“鬣狗领主凯德隆（Caedron, the Hyena Lord）”在你站到其竞技场特定位置时会变为无敌的问题。</li>
+<li>修复了你可以在深坑（Pit）地图首领“主宰者布拉克库斯（Brakkus, the Juggernaut）”的竞技场外将其击杀的问题。</li>
+<li>修复了焚毁田野（Razed Fields）地图的首领战可在进入首领竞技场之前就开启的问题。</li>
+<li>修复了一个问题：舆图天赋树中提供提高宝箱与保险箱物品数量的天赋，实际效果低于其显示值。</li>
+<li>修复了在舆图上遇到的藏身处中，奖励宝箱掉落的物品并不总能分配给舆图所有者的问题。</li>
+<li>修复了在舆图上遇到的藏身处会给隐藏的舆图（例如未揭示的裂隙城市）添加词缀的问题。</li>
+<li>修复了母魂（Mothersoul）与腐化枢纽（Corrupted Nexus）的舆图标记在终局世界地图上被迷雾遮蔽时仍会播放音效的问题。</li>
+<li>修复了舆图在以距离起始位置很远的位置作为书签时无法在该区域周围载入的问题。</li>
+<li>修复了石环（Stone Circle）的额外首领会在动画结束前就被召唤的问题。</li>
+<li>修复了谵妄（Delirium）怪物与谵妄碎片会在首领竞技场中生成的问题。</li>
+<li>修复了每次击败阿兹里（Atziri）时，角色有时会获得超过预期数量的瓦尔之命运（Fate of the Vaal）舆图天赋的问题。</li>
+<li>修复了仪式舆图天赋“振奋献祭：悔悟（Invigorated Sacrifices: Contrition）”未将提高的伤害应用于仪式祭坛使用的所有技能的问题。</li>
+<li>修复了盗匪流亡者（Rogue Exiles）逃离“愈演愈烈的对抗（Escalating Rivalry）”显著天赋、来自深渊显著天赋“无尽战争（Endless War）”的深渊侵袭扩散，以及来自“精魂迁徙（Spirit Migration）”远古词缀的阿兹梅里之灵迁徙有时不会出现的问题。</li>
+<li>修复了贾多的谍报（Spycraft）被动“远古激活（Ancient Activations）”与多里亚尼的科学被动“蛇之首（Head of the Snake）”不要求舆图拥有强大舆图首领的问题。</li>
+</ul>
+
+<h3 id="bug-leagues">赛季</h3>
+<ul class="pn">
+<li>修复了玩家在完成房间之前就可以穿过阿兹里的神殿（Atziri's Temple）中门扉的问题。</li>
+<li>修复了阿兹里的神殿中门扉的实际阻挡范围与显示不符的问题。</li>
+<li>修复了一个问题：阿兹梅里之灵的最低加持会为释放之灵额外增加强度，而非仅确保其加持处于或高于该数值。</li>
+<li>修复了多个可能导致稀有怪物无法在塞克赫玛斯的试炼（Trial of the Sekhemas）的沙漏试炼（Hourglass Trials）中生成的问题。</li>
+<li>修复了使用后立刻取消驱散动画会导致重铸的三曲徽（The Triskelion Reforged）丢失的问题。</li>
+<li>修复了狐之灵（Spirit of the Fox）会导致同时附身该怪物的其他之灵丢失的问题。</li>
+<li>修复了宏伟之镜（The Grand Mirror）的舆图目标实际应为“调查宏伟之镜”却显示为“击杀所有稀有怪物”的问题。</li>
+<li>修复了一个问题：在组队游戏中揭示任务版本的虚无之枢（Crux of Nothingness）可能导致其他队伍成员的任务进度进入异常状态。</li>
+<li>由泽什特的元帅弗鲁恩（Vruun, Marshal of Xesht）创造的合握之手（Clasped Hands），现在会在弗鲁恩被击败时移除。</li>
+<li>修复了守护远古信标（Ancient Beacon）的怪物无法掉落神殿石板（Temple Tablets）的问题。</li>
+<li>修复了库勒马克的容器（Vessel of Kulemak）的生命条可能消失的问题。</li>
+</ul>
+
+<h3 id="bug-ui">用户界面</h3>
+<ul class="pn">
+<li>修复了一个问题：当设置为“始终原地攻击”的技能绑定在左键时，使用鼠标键盘的玩家将无法拾取物品或与物体交互。在这些情况下按住 Shift 仍可阻止移动。</li>
+<li>修复了地图标记在终局世界地图上可能被环境遮挡的问题。</li>
+<li>修复了小地图地形几何体在 PlayStation 5 上可能无法正确渲染的问题。</li>
+<li>修复了在舆图藏身处中遇到的腐化先驱信标（Corrupted Precursor Beacon）在关闭并再次交互之前无法为周围舆图添加词缀的问题。</li>
+<li>修复了性能指标界面在加载界面中无法切换的问题。</li>
+<li>修复了一个问题：高亮“周围领域”关键词时显示的周围领域范围指示器会永久可见。</li>
+<li>修复了物品过滤器的小地图图标会在比其消失距离更近的距离重新出现的问题。</li>
+<li>修复了仪式仓库页中仅可取出栏位里的请愿碎片（Petition Splinters）无法取出的问题。</li>
+<li>修复了降级后的物品技能弹窗不总会更新的问题。</li>
+<li>修复了稀有怪物词缀“周期性火焰/冰霜/闪电爆炸”产生的爆炸可能变为不可见或显示异常的问题。</li>
+<li>修复了从装饰面板放置的藏身处 NPC 会变为不可见的问题。</li>
+<li>修复了深渊仓库页的工会版本无法通过左键从中取出通货的问题。</li>
+<li>修复了玩家资源通知可能重叠的问题，例如金币与裂隙巢血（Breach Hiveblood）。</li>
+<li>修复了在 PlayStation 与 Xbox 上使用终局地图搜索时虚拟键盘会遮挡文本的问题。</li>
+<li>修复了一个问题：将鼠标悬停在相关任务追踪器条目上时，地下的地图标记不会显示任务信息。</li>
+<li>修复了一个问题：与上架交易物品相关的界面不会根据玩家语言调整数字格式。</li>
+<li>修复了使用手柄游玩时，暂停状态下无法查看关键词的问题。</li>
+<li>修复了首领生命条可能显示错误名称的问题。</li>
+<li>修复了“禁用暂停”选项在游戏已暂停时不会立即生效的问题。</li>
+<li>修复了小地图有时不会在检查点传送界面中渲染地形的问题。</li>
+<li>修复了在按住“固定弹窗”绑键时修改物品，物品弹窗不会更新的问题。</li>
+<li>修复了游戏内市场面板在按属性搜索与筛选时的多个问题。</li>
+<li>修复了禁用低生命警告选项后，中毒的视觉效果也会被抑制的问题。</li>
+<li>修复了通货兑换的汇率文本在汇率为小数或大整数时可能错位的问题。</li>
+<li>修复了“将对话输出到聊天框”设置未被遵循的问题。</li>
+<li>修复了终局世界地图上舆图上方的 2D 图标在执行搜索时，若不符合条件也不会变暗的问题。</li>
+</ul>
+
+<h3 id="bug-mtx">商城</h3>
+<ul class="pn">
+<li>修复了技能特效无法应用于镶嵌在元宝石中或由物品赋予的技能的问题。</li>
+<li>修复了多起商城物品缺失音效的情况：<ul>
+<li>大锅地图装置（Cauldron Map Device）</li>
+<li>水母传送门特效（Jellyfish Portal Effects）</li>
+<li>甲壳类背部装饰（Crustacean Back Attachments）</li>
+<li>首领宝宝宠物（Baby Boss Pets）</li>
+<li>可疑的岩石宠物（Suspicious Rock Pets）</li>
+</ul></li>
+<li>修复了枯萎之裔（Blightborn）弓与箭袋商城物品的发光效果可能异常的问题。</li>
+<li>修复了深渊传送门特效过大的问题。</li>
+<li>修复了无法坐在负重比利山羊宠物（Burdenback Billy Goat）上的问题。</li>
+<li>修复了以下武器特效商城物品无法应用于弩的问题：歼灭者（Annihilator）、星界（Astral）、深水（Deepwater）、分歧（Divergence）、精英余烬堡（Elite Emberkeep）、谐律（Harmonious）、和谐（Harmony）、传承（Heritage）、焚化者（Incinerator）、破灭者（Nullifier）、玛瑙湮灭（Onyx Oblivion）、蹂躏者（Ravager）与海妖（Siren）。</li>
+<li>修复了以下武器特效商城物品无法应用于长矛的问题：歼灭者、星界、深水、分歧、精英余烬堡、谐律、和谐、传承、焚化者、破灭者、玛瑙湮灭、弗里西亚执政官（Phrecian Magistrate）、蹂躏者与海妖。</li>
+<li>修复了以下武器特效商城物品无法应用于小圆盾的问题：歼灭者、星界、深水、分歧、精英余烬堡、放血者（Exsanguinator）、谐律、和谐、传承、焚化者、破灭者、玛瑙湮灭、弗里西亚执政官、蹂躏者与海妖。</li>
+<li>修复了以下武器特效商城物品无法应用于法器的问题：歼灭者、星界、深水、分歧、精英余烬堡、放血者、谐律、和谐、传承、焚化者、蜃景（Mirage）、破灭者、玛瑙湮灭、弗里西亚执政官、蹂躏者、海妖与维里西姆（Verisium）。</li>
+<li>修复了埃西尔闪电（Aesir Lightning）稀有终结特效无法装备的问题。</li>
+<li>修复了硫磺碎裂（Sulphite Shatter）稀有终结特效无法装备的问题。</li>
+<li>修复了隐形增益特效商城物品用于某些技能时会产生异常视觉效果的问题。</li>
+<li>修复了将已镶嵌的技能宝石换成同一宝石的另一份副本后，会导致无法卸下技能特效商城物品的问题。</li>
+</ul>
+
+<h3 id="bug-audio">音频</h3>
+<ul class="pn">
+<li>修复了一个问题：断开所有音频设备后会永久阻止游戏播放音频，即使之后重新连接了设备。</li>
+<li>修复了本地双人合作（couch co-op）中一名玩家死亡会导致首领音乐停止播放的问题。</li>
+<li>修复了一个问题：在污秽之巅（Apex of Filth）拾取蘑菇任务物品时，角色对话有时不正确。</li>
+<li>修复了掉落物品在你走远后返回时会重复播放其掉落音效的问题。</li>
+</ul>
+
+
+
+<footer>
+  <p>本译文由 AI 辅助翻译，术语参考《流放之路 2》官方中文客户端、<a href="https://poe2db.tw/cn/" target="_blank" rel="noopener">POE2DB</a> 与 <a href="https://www.poe2wiki.net/wiki/Version_1.0.0" target="_blank" rel="noopener">POE2 Wiki</a> 校对。</p>
+  <p>原文版权归 Grinding Gear Games 所有。若与官方中文公告存在差异，以官方为准。</p>
+</footer>
+
+</div>
+</body>
+</html>
