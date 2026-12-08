@@ -51,7 +51,12 @@ h2.sec{
 h2.sec:first-of-type{margin-top:34px}
 h3{font-size:18.5px;margin:34px 0 12px;color:#f0e8da;font-weight:700;
    border-left:3px solid var(--gold-dim);padding-left:12px}
+h4{font-size:16px;margin:26px 0 10px;color:var(--gold);font-weight:700;letter-spacing:.04em}
 p.lead{color:#cfc6b8;margin:0 0 14px}
+
+figure.shot{margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{padding:10px 14px;font-size:13.5px;line-height:1.7;color:#b9afa2;border-top:1px solid var(--line);background:var(--panel2)}
 
 ul.pn{list-style:none;padding:0;margin:0 0 8px}
 ul.pn>li{position:relative;padding:5px 0 5px 20px;border-bottom:1px dashed rgba(255,255,255,.045)}
@@ -142,21 +147,22 @@ footer a{color:var(--gold-dim)}
     <a href="#duelist"><span class="n">05</span>新职业：决斗者（Duelist）</a>
     <a href="#shadow"><span class="n">06</span>新职业：暗影（Shadow）</a>
     <a href="#other-new-skills"><span class="n">07</span>其他新技能</a>
-    <a href="#unique-items"><span class="n">08</span>传奇物品</a>
-    <a href="#player-changes"><span class="n">09</span>角色改动</a>
-    <a href="#ascendancy-changes"><span class="n">10</span>升华改动</a>
-    <a href="#passive-tree-changes"><span class="n">11</span>天赋树改动</a>
-    <a href="#skill-changes"><span class="n">12</span>技能改动</a>
-    <a href="#support-gem-changes"><span class="n">13</span>辅助宝石改动</a>
-    <a href="#item-changes"><span class="n">14</span>物品改动</a>
-    <a href="#endgame-changes"><span class="n">15</span>终局改动</a>
-    <a href="#league-changes"><span class="n">16</span>赛季改动</a>
-    <a href="#monster-changes"><span class="n">17</span>怪物改动</a>
-    <a href="#quest-changes"><span class="n">18</span>任务改动</a>
-    <a href="#ui-changes"><span class="n">19</span>界面改动</a>
-    <a href="#mtx-changes"><span class="n">20</span>商城改动</a>
-    <a href="#general-changes"><span class="n">21</span>通用改动与优化</a>
-    <a href="#bug-fixes"><span class="n">22</span>Bug 修复</a>
+    <a href="#ascendancy-gallery"><span class="n">08</span>新升华图鉴：官方天赋图与图内文本全译</a>
+    <a href="#unique-items"><span class="n">09</span>传奇物品</a>
+    <a href="#player-changes"><span class="n">10</span>角色改动</a>
+    <a href="#ascendancy-changes"><span class="n">11</span>升华改动</a>
+    <a href="#passive-tree-changes"><span class="n">12</span>天赋树改动</a>
+    <a href="#skill-changes"><span class="n">13</span>技能改动</a>
+    <a href="#support-gem-changes"><span class="n">14</span>辅助宝石改动</a>
+    <a href="#item-changes"><span class="n">15</span>物品改动</a>
+    <a href="#endgame-changes"><span class="n">16</span>终局改动</a>
+    <a href="#league-changes"><span class="n">17</span>赛季改动</a>
+    <a href="#monster-changes"><span class="n">18</span>怪物改动</a>
+    <a href="#quest-changes"><span class="n">19</span>任务改动</a>
+    <a href="#ui-changes"><span class="n">20</span>界面改动</a>
+    <a href="#mtx-changes"><span class="n">21</span>商城改动</a>
+    <a href="#general-changes"><span class="n">22</span>通用改动与优化</a>
+    <a href="#bug-fixes"><span class="n">23</span>Bug 修复</a>
 </nav>
 
 <h2 id="overview" class="sec">1.0 改动速览：先看这十条</h2>
@@ -298,6 +304,176 @@ footer a{color:var(--gold-dim)}
 <li>新长矛技能：<b>鲜血狂暴</b>（Blood Rage)。</li>
 <li>新女巫持续技能：<b>索莱莱之魂</b>（Spirits of Solerai）。</li>
 <li>新秘术技能：<b>灵魂抽取</b>（Soul Extraction）。</li>
+</ul>
+
+<h2 id="ascendancy-gallery" class="sec">新升华图鉴：官方天赋图与图内文本全译</h2>
+<p class="lead">1.0 公告里，三个新升华各配了两张官方天赋树截图——决斗者的<b>骑士</b>、暗影的<b>刺客</b>与<b>渗透者</b>。公告正文对它们只有一句“新升华：XXX”，真正的信息全在这几张图里。下面保留原图，并把图中每一个显著天赋、每一段技能说明逐条译出。</p>
+<p class="lead" style="font-size:13.5px;color:#9c9186">图片版权归 Grinding Gravity Games 所有，此处仅作翻译说明之用。图中数值为该截图版本，若与 POE2DB 现数据不一致，会在相应条目后注明。</p>
+
+<h3 id="asc-knight">决斗者 · 骑士（The Knight）</h3>
+<p class="lead">拿起武器，率领你的军队走向荣耀。骑士是决斗者的新升华，以武艺、战旗与骑乘冲锋统御战场。你再也不必独自上阵——该升华允许你招募一名忠诚的侍从，为其装备武器与护甲，并让它使用任何近战技能宝石。作为瑞克拉斯特诸帝国的旗手，骑士能挥舞强大的战旗，每一面都提供源自不同帝国的独特加成：例如升起瓦尔旗帜，让战场浸满鲜血，强化攻击并扭转战局。而当战号吹响，骑士可以发动雷霆般的骑乘冲锋，驾着战车直冲敌阵，将敌人撞散并使其晕眩——他们会在醉汉般的恍惚中短暂无法行动。手握钢铁、身侧有忠诚伙伴，骑士随时准备引领冲锋、开辟通往胜利之路。<span class="tag nerf">注</span>决斗者的第二个升华「武器大师」将在之后上线，因此 1.0 没有它的图。</p>
+
+<figure class="shot">
+  <img src="assets/Knight1.webp" alt="骑士升华天赋图（上半）：荣誉之刃、誓约者、正义壁垒、率领圣战、荣耀入场、尊师" loading="lazy">
+  <figcaption>图 1｜荣誉之刃（Honourbound Blade）、誓约者（Oathsworn）、正义壁垒（Righteous Bastion）、率领圣战（Lead the Crusade）、荣耀入场（Glorious Entrance）、尊师（Esteemed Mentor）</figcaption>
+</figure>
+
+<figure class="shot">
+  <img src="assets/Knight2.webp" alt="骑士升华天赋图（下半）：马拉克/卡鲁伊/瓦尔/艾佐迈特/卡尔古尔旗帜与旗主" loading="lazy">
+  <figcaption>图 2｜五面旗帜技能：马拉克、卡鲁伊、瓦尔、艾佐迈特、卡尔古尔旗帜，以及显著天赋「旗主」（Bannerlord）</figcaption>
+</figure>
+
+<h4>天赋结构</h4>
+<ul class="pn">
+<li><b>旗帜持续时间</b>（小型）：旗帜技能持续时间提高 25%。</li>
+<li><b>旗主</b>（显著）：五选一，授予对应帝国的旗帜技能——马拉克旗帜、卡鲁伊旗帜、瓦尔旗帜、艾佐迈特旗帜、卡尔古尔旗帜。</li>
+<li><b>伙伴伤害</b>（小型）：伙伴造成的伤害提高 15%。</li>
+<li><b>尊师</b>（显著）：授予技能<b>召唤侍从</b>。</li>
+<li><b>荣耀产生</b>（小型）：需要荣耀的技能每 2 秒产生 1 点荣耀。</li>
+<li><b>荣耀入场</b>（显著）：授予技能<b>解放者战车</b>。</li>
+<li><b>强化攻击伤害</b>（小型）：被强化的攻击伤害提高 20%。</li>
+<li><b>誓约者</b>（显著）：处于英勇状态时，获得一个随机非伤害性神殿增益，持续 20 秒。</li>
+<li><b>荣耀产生</b>（小型）：需要荣耀的技能每 2 秒产生 1 点荣耀。</li>
+<li><b>率领圣战</b>（显著）：二选一——① 周围领域内有稀有或传奇敌人时造成 15% 更多伤害，被围困时受到 15% 更少伤害；② 被围困时造成 15% 更多伤害，周围领域内有稀有或传奇敌人时受到 15% 更少伤害。</li>
+<li><b>护甲与闪避</b>（小型）：护甲与闪避值提高 15%。</li>
+<li><b>荣誉之刃</b>（显著）：授予技能<b>荣誉之刃</b>；周围领域内有稀有或传奇怪物时，每 2 秒获得 <span class="buff">5</span> 点英勇；每消耗 10 点荣耀获得 <span class="buff">5</span> 点英勇。<span class="tag nerf">注</span>图中该值为 4 点，POE2DB 现数据为 5 点。</li>
+<li><b>格挡</b>（小型）：格挡率提高 8%。</li>
+<li><b>正义壁垒</b>（显著）：获得守护（Guard），持续 4 秒，数值等于被格挡伤害的 25%。</li>
+</ul>
+
+<h4>授予技能</h4>
+<ul class="pn">
+<li><b>荣誉之刃</b>（Honourbound Blade）<span class="tag new">攻击 · 触发 · 近战 · 范围</span><br>
+等级 15，需求等级 64。在战斗中积累英勇以进入「荣誉加身」状态，使你的打击消耗英勇，向前发射正义之波。<br>
+<span class="buff">达到最大英勇时进入荣誉加身</span>；荣誉加身期间，打击消耗 5 点英勇以触发正义之波；荣誉加身期间无法获得英勇；荣誉加身期间视为拥有最大英勇。</li>
+
+<li><b>解放者战车</b>（Liberator's Chariot）<span class="tag new">旗帜 · 攻击 · 近战 · 范围 · 物理 · 持续 · 吟唱 · 位移 · 条件</span><br>
+等级 15，需求等级 64，每秒消耗 7.2 魔力，附加攻击时间 +0.10 秒，攻击伤害 538%。<br>
+通过攻击敌人积累荣耀。荣耀满时你可以吟唱，驾着解放者战车冲入战场：造成大量晕眩累积、推开沿途敌人，并在撞上无法推动的障碍时爆炸。吟唱期间提供一个旗帜光环，光环在你停止冲锋时落地。<br>
+来自传奇怪物的荣耀生成降低 50%；需要 100 点荣耀才能使用；用攻击击中时生成相当于该怪物强度 100% 的荣耀；<span class="buff">400% 更多晕眩累积</span>；冲锋速度受移动速度词缀而非攻击速度词缀影响；冲锋时移动速度提高 30%；冲锋时以 100% 提高的冷却回复速度触发旗帜。</li>
+
+<li><b>召唤侍从</b>（Summon Squire）<span class="tag new">召唤物 · 伙伴 · 持续 · 元</span><br>
+等级 15，需求等级 64。召唤一名会复活的伙伴协助你战斗。可在技能面板中为侍从装备物品，它会使用镶嵌进去的技能。<br>
+侍从比你低 1 级；拥有 90 点全属性；每颗需要某属性的镶嵌宝石为其提供 +25 点该属性（单属性宝石翻倍）；只能使用非符钉类近战军用武器；只能使用近战攻击、战吼与印记；不能使用装备授予的技能；<span class="buff">过去 8 秒内每使用过一种不同技能，侍从造成 20% 更多伤害</span>；<span class="buff">侍从受到的伤害降低 80%</span>；<span class="buff">对侍从最大生命的增减改为作用于坚韧（Toughness）</span>；+30% 全元素抗性。<br>
+品质：侍从 +(0-20) 全属性。</li>
+
+<li><b>马拉克旗帜</b>（Maraketh Standard）<span class="tag new">攻击 · 增益 · 持续 · 触发 · 范围 · 持续</span><br>
+等级 15，需求等级 64。你放置的旗帜会周期性掀起旋风，减速并致盲范围内的敌人。进入或离开旋风会令其崩解，造成伤害、击退敌人，并增益附近盟友。<br>
+放置旗帜时创造 3 个旋风；放置的旗帜每 2.2 秒创造一个旋风；放置的旗帜每 2 秒为其范围内的旋风添加 1 层；冷却回复速度词缀同样作用于旋风的创造与层数获取频率。</li>
+
+<li><b>卡鲁伊旗帜</b>（Karui Standard）<span class="tag new">攻击 · 增益 · 持续 · 触发 · 近战 · 重击 · 范围 · 持续</span><br>
+等级 15，需求等级 64。你放置的旗帜会周期性从地面顶出大地突刺。在突刺附近施放战吼会使其碎裂，猛击周围敌人并增益附近盟友。<br>
+放置旗帜时创造 3 个大地突刺；每 1.4 秒创造一个；冷却回复速度词缀同样作用于突刺频率。</li>
+
+<li><b>瓦尔旗帜</b>（Vaal Standard）<span class="tag new">增益 · 持续 · 触发 · 范围 · 物理 · 持续</span><br>
+等级 15，需求等级 64。你放置的旗帜会周期性形成血之地面的区域，对区域内敌人造成持续伤害，并短暂增益进入其中的盟友。<br>
+放置旗帜时创造 2 处血之地；每 8 秒创造一处血之地；冷却回复速度词缀同样作用于血之地频率。</li>
+
+<li><b>艾佐迈特旗帜</b>（Ezomyte Standard）<span class="tag new">增益 · 持续 · 范围 · 光环 · 元</span><br>
+等级 15，需求等级 64。你放置的旗帜会将镶嵌的诅咒技能施加给其范围内的所有敌人。<br>
+旗帜光环同时施加镶嵌的诅咒技能；被辅助的诅咒效果降低 20%；品质：0-(0-5)% 更多诅咒效果。</li>
+
+<li><b>卡尔古尔旗帜</b>（Kalguuran Standard）<span class="tag new">攻击 · 增益 · 持续 · 触发 · 范围 · 闪电 · 持续 · 危险物</span><br>
+等级 15，需求等级 64。你放置的旗帜会周期性在地面标记符文。敌人靠近时符文爆发，造成不基于你武器伤害的攻击伤害，施加电殛累积，并增益附近盟友。<br>
+放置旗帜时创造 6 个符文标记；每 0.75 秒创造一个；冷却回复速度词缀同样作用于符文标记频率。</li>
+</ul>
+
+<h3 id="asc-assassin">暗影 · 刺客（The Assassin）</h3>
+<p class="lead">围绕<b>潜行、暗影、中毒与斩杀</b>构建的爆发型升华：靠击杀积累「死神之触」与「连杀」层数，用暗影替身换取生存，并用刺客印记把单一目标撕开。</p>
+
+<figure class="shot">
+  <img src="assets/Assassin_Tree_Part1.webp" alt="刺客升华天赋图（上半）：死神之触、致命毒液、坏死毒性、灵魂收集者、连杀、普洛斯彼罗之刃、飘忽暗影、夜幕" loading="lazy">
+  <figcaption>图 1｜死神之触、致命毒液、坏死毒性、灵魂收集者、连杀、普洛斯彼罗之刃、飘忽暗影、夜幕</figcaption>
+</figure>
+
+<figure class="shot">
+  <img src="assets/Assassin_Tree_Part2.webp" alt="刺客升华天赋图（下半）：鲜血追猎者、第一滴血、刺客印记、黑暗、暗影斗篷" loading="lazy">
+  <figcaption>图 2｜鲜血追猎者（Bloodstalker）、第一滴血、刺客印记（Assassin's Mark）、黑暗（Darkness）、暗影斗篷（Shadowcloak）</figcaption>
+</figure>
+
+<h4>天赋结构</h4>
+<ul class="pn">
+<li><b>死神之触</b>（显著）：你最多可拥有 100 层死神之触。击杀稀有或传奇敌人时，按目标强度每点获得 1 层；击中普通或魔法目标时可失去 1 层，使该次击中获得斩杀与无限斩杀阈值。若 10 秒内未获得任何层数，则全部丢失。</li>
+<li><b>致命毒液</b>（显著）：你施加的中毒伤害速度快 30%；无法对已被非坏死毒性影响的目标施加非坏死毒性；你的非坏死毒性在到期后有 20% 几率被重新施加为坏死毒性，持续时间固定 20 秒、不可缩放。</li>
+<li><b>坏死毒性</b>（关键词）：行为与普通中毒完全一致，但<b>不计入</b>目标可承受的中毒数量上限——因此任意数量的坏死毒性可以同时作用，并与普通中毒并行。坏死毒性不会扩散，且同一目标同时只会受到一种坏死毒性影响（例如毒气云）。</li>
+<li><b>灵魂收集者</b>（显著）：每击杀一个敌人，按其强度获得 1 层「连杀」。</li>
+<li><b>连杀</b>（机制）：在同一区域内击杀越多怪物就越强，依次解锁以下里程碑（里程碑在区域内永久保留；若 8 秒内未击杀任何敌人，则重置到已达成的最低里程碑）：<br>
+25 层：15% 更多闪避与能量护盾｜60 层：每个区域获得 20 层死神之触（一次性）｜100 层：击杀时回复 5 点生命｜150 层：你周围领域内的敌人被「缠魂」｜250 层：技能速度提高 8%｜400 层：击杀时威吓你周围领域内的敌人｜600 层：暴击时每 2 秒获得 5% 提高暴击几率，最高 40%｜800 层：开场重击阈值提高 50%｜1000 层：对传奇敌人获得斩杀，且斩杀阈值提高 100%。</li>
+<li><b>普洛斯彼罗之刃</b>（显著）：解锁「灵魂契约」。传奇首领被击杀时掉落普洛斯彼罗钱币；你最多可装备 2 枚普洛斯彼罗钱币。</li>
+<li><b>飘忽暗影</b>（显著）：授予技能<b>遁入暗影</b>；潜行时偏转所有击中。</li>
+<li><b>夜幕</b>（显著）：授予技能<b>遁入暗影</b>；被偏转的击中不会打破潜行。</li>
+<li><b>第一滴血</b>（显著）：授予技能<b>鲜血追猎者</b>。</li>
+<li><b>被标记而死</b>（显著）：授予技能<b>刺客印记</b>。</li>
+<li><b>黑暗之运</b>（显著）：每秒回复 3 点黑暗；你创造的黑暗残迹额外提供 5 层暗影斗篷。</li>
+<li><b>黑暗</b>（机制）：伏击攻击会消耗你全部的黑暗，每消耗 1 点黑暗使该次攻击造成 2% 更多伤害。默认最大黑暗为 30 点，长时间未获得黑暗会逐渐衰减。黑暗与怒气争夺同一份情绪控制：获得黑暗时若怒气无处安放，你会失去怒气，反之亦然。</li>
+<li><b>暗影斗篷</b>（机制）：无限持续的叠加增益。每层使你在每次被击中时受到的（减免前）物理伤害减少 1 点；你会失去等同于所减免伤害的层数。</li>
+</ul>
+
+<h4>授予技能</h4>
+<ul class="pn">
+<li><b>遁入暗影</b>（Into the Shadows）<span class="tag new">法术 · 触发 · 范围 · 持续</span><br>
+等级 18，需求等级 78，冷却 8 秒，施法瞬发。你超常的反应让你得以扭转局势：当你被击中时自动触发，创造一道暗影，并钝化周围敌人的感知，使其侦测你的能力如同被致盲。<br>
+进入潜行后的 2 秒内无法被侦测；暗影最大生命 1433；半径 10 米内敌人的感知被钝化；感知钝化持续 4 秒。品质：0-(0-20)% 提高冷却回复速度。</li>
+
+<li><b>鲜血追猎者</b>（Bloodstalker）<span class="tag new">攻击 · 触发 · 投射物 · 范围 · 持续</span><br>
+等级 18，需求等级 78，消耗 80 魔力，冷却 9 秒，施法时间 0.60 秒，需任意军用武器或徒手。挑出一个猎物并近身将其击杀，进入潜行并创造一道暗影。随机一名附近敌人成为你的猎物，其余附近敌人被「死亡之触」，侦测范围缩小。击杀猎物会治疗你，并触发一柄血染匕首，在死亡之触的敌人之间连锁。<b>此技能可以在使用其他技能时使用，用以打断它们。</b><br>
+暗影最大生命 1433；死亡之触半径 10 米；潜行时移动速度提高 10%；你的猎物会被单独标记 8 秒；击杀猎物时回复 15% 最大生命；击杀敌人会重置此技能的冷却（若没有可用次数且你不在潜行中）。品质：0-(0-20)% 提高冷却回复速度。</li>
+
+<li><b>刺客印记</b>（Assassin's Mark）<span class="tag new">印记 · 持续</span><br>
+等级 18，需求等级 78，消耗 59 魔力，冷却 1.00 秒，使用时间 0.50 秒。标记一个目标，使其更易被定身；对目标造成定身会激活印记，施加大量暴击弱点并消耗印记。<br>
+同时只可有 1 个被标记目标；对标记目标的击中使其定身累积提高 34%；目标被冻结、电殛、晕眩或钉固时，用对应的减益击中即可提前触发；激活时对目标造成暴击弱点，幅度提高 42%；印记持续 4 秒。品质：对标记目标的击中 +(0-20)% 提高定身累积。</li>
+</ul>
+
+<h3 id="asc-infiltrator">暗影 · 渗透者（The Infiltrator）</h3>
+<p class="lead">围绕<b>陷阱、危险物、致盲与穿刺转化</b>构建的升华：把穿刺转成混沌伤害，用暗影承伤，让陷阱自动铺满战场——偏向“布好局、看它连锁爆炸”的玩法。</p>
+
+<figure class="shot">
+  <img src="assets/Infiltrator_Part1.webp" alt="渗透者升华天赋图（上半）：窃取视界、不留痕迹、专家规划、神经毒素、灵化穿刺、完美犯罪、替罪羊" loading="lazy">
+  <figcaption>图 1｜窃取视界、不留痕迹、专家规划、神经毒素（Neurotoxin）、灵化穿刺（Spectral Impale）、完美犯罪、替罪羊（Scapegoat）、目标：马利加罗的工坊</figcaption>
+</figure>
+
+<figure class="shot">
+  <img src="assets/Infiltrator_Part2.webp" alt="渗透者升华天赋图（下半）：马利加罗的抽取、工匠的杰作、伊扎罗的原型、大劫案、飞镖陷阱" loading="lazy">
+  <figcaption>图 2｜马利加罗的抽取、工匠的杰作（Cadigan's Masterwork）、伊扎罗的原型（Izaro's Prototype）、大劫案（The Grand Heist）、目标：领主的迷宫 / 卡迪根的熔炉</figcaption>
+</figure>
+
+<h4>天赋结构</h4>
+<ul class="pn">
+<li><b>窃取视界</b>（显著）：被你致盲的敌人暴击几率降低 30%；当被你致盲的敌人在你周围领域内时，你获得「窃取视界」。</li>
+<li><b>窃取视界</b>（增益）：<span class="buff">20% 更多命中值</span>、<span class="buff">20% 更多闪避值</span>、<span class="buff">30% 提高暴击几率</span>。影响你所施加致盲幅度的词缀，同样作用于窃取视界。</li>
+<li><b>不留痕迹</b>（显著）：非持续性的范围火焰技能视为引爆源；由引爆源引爆的技能造成 20% 更多伤害。</li>
+<li><b>专家规划</b>（显著）：<span class="buff">冷却回复速度提高 30%</span>；非瞬发技能 +1 冷却使用次数。</li>
+<li><b>神经毒素</b>（机制）：某些效果会让混沌伤害的击中施加神经毒素。神经毒素累积至 100% 时，定身目标 5 秒，使其无法移动或行动；作用于玩家时改为移动速度降低 70% 且无法行动 3 秒。两种情况下，目标在此期间受到的混沌伤害都提高 20%。<br>
+基础幅度：目标异常阈值每 5% 的混沌伤害提供 1% 神经毒素；多次击中的神经毒素会叠加，但若 8 秒内未获得则全部丢失。已处于定身且累积到 100% 的目标会保持该数值，直到再次获得且不再被定身。效果结束后的 12 秒内免疫神经毒素。</li>
+<li><b>灵化穿刺</b>（机制）：行为与普通穿刺一致，但在被消耗时改为造成混沌伤害而非物理伤害，并引发爆炸——对目标及 1.5 米内所有敌人造成相当于储存伤害 60% 的不可缩放混沌伤害。</li>
+<li><b>完美犯罪</b>（显著）：授予技能<b>替罪羊</b>；你受到的击中伤害有 20% 由最近的暗影的生命承担。</li>
+<li><b>目标：马利加罗的工坊</b>（显著）：你发现了马利加罗的工坊并偷走黑毒，获得：穿刺施加改为灵化穿刺；当你消耗穿刺时，混沌伤害区域会施加神经毒素。</li>
+<li><b>大劫案</b>（显著）：三选一——授予<b>马利加罗的完美</b>（物品）、授予技能<b>伊扎罗的原型</b>、授予技能<b>工匠的杰作</b>。</li>
+<li><b>目标：领主的迷宫</b>（显著）：授予技能<b>飞镖陷阱</b>；当你的危险物引爆时触发飞镖陷阱。</li>
+<li><b>目标：卡迪根的熔炉</b>（显著）：你潜入卡尔古尔的熔炉，带回符文锻造的秘密，获得：已装备胸甲上每 5 点护甲与闪避 +1 最大符文护盾；已装备胸甲上每 5 点能量护盾 +2 最大符文护盾；所选技能获得 100% 提高的符文护盾消耗效率且无保留。并四选一：授予技能<b>脉线</b> / <b>卡尔古尔的残迹</b> / <b>导能符文</b> / <b>过往碎片</b>。</li>
+</ul>
+
+<h4>授予技能</h4>
+<ul class="pn">
+<li><b>替罪羊</b>（Scapegoat）<span class="tag new">持续 · 触发 · 持续</span><br>
+等级 18，需求等级 78，冷却 3.00 秒。当你陷入困境时，诱饵是让追兵偏离气味的最佳工具。激活期间，你被击中会触发在其附近创造一道暗影。<br>
+暗影最大生命 1433。品质：暗影 +(0-20)% 最大生命。</li>
+
+<li><b>马利加罗的抽取</b>（Maligaro's Extraction）<span class="tag new">攻击 · 投射物 · 范围 · 物理 · 吟唱</span><br>
+等级 1，任意军用武器，每秒消耗 4.7 魔力，攻击速度 130% 基础，攻击伤害 10%。吟唱马利加罗的力量，向前伸出手臂，把你前方敌人身上的穿刺抽出、攥入掌中，松手时碎片飞出。<br>
+每个攻击时间最多击中 4 个目标；若未击中任何目标，则从尸体上移除穿刺；无法施加穿刺；攻击速度词缀同样影响此技能的消耗；抽取半径 6 米；每次使用最多抽取 50 层穿刺。品质：每个攻击时间 +(0-2) 个目标。</li>
+
+<li><b>工匠的杰作</b>（Cadigan's Masterwork）<span class="tag new">持续</span><br>
+等级 18，需求等级 78。你身边跟随着一座「工匠鎏金哨塔」，给予你随机符文词缀；给予的词缀在区域之间随机变化。<br>
+52% 几率给予 1 个符文词缀；35% 几率给予 2 个；13% 几率给予 3 个。</li>
+
+<li><b>伊扎罗的原型</b>（Izaro's Prototype）<span class="tag new">范围 · 持续 · 新星</span><br>
+等级 18，需求等级 78，消耗 78 魔力。抬起伊扎罗的原型图腾，它能让你的危险物进入静止状态，阻止它们被敌人触发；图腾会周期性释放脉冲，引爆并重新武装这些危险物。<br>
+图腾持续 16 秒；限 1 个；图腾 +55% 全元素抗性；+25% 混沌抗性；脉冲半径 4 米；每 2 秒脉冲一次；冷却回复速度词缀同样作用于脉冲频率。品质：+(0-2) 秒图腾持续时间。</li>
+
+<li><b>飞镖陷阱</b>（Dart Traps）<span class="tag new">攻击 · 触发 · 投射物 · 危险物</span><br>
+等级 18，需求等级 78，冷却 0.40 秒（5 次使用），攻击伤害 120%。当你的危险物被激活时触发此技能，以十字形射出致残并施毒的飞镖。<br>
+击中施加中毒；击中造成致残（Maim）；以圆形发射 4 枚投射物。品质：0-(0-20)% 提高致残效果。</li>
 </ul>
 
 <h2 id="unique-items" class="sec">传奇物品</h2>
