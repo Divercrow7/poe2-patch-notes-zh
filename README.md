@@ -9,7 +9,7 @@
 
 ## 在线阅读
 
-- 本仓库 GitHub Pages：**https://USERNAME.github.io/REPO/**（部署后替换）
+- 本仓库 GitHub Pages：**https://divercrow7.github.io/poe2-patch-notes-zh/**
 - 单文件版：直接打开 `index.html`（样式与颜色全部内联，无需联网，可离线阅读 / 打印导出 PDF）
 
 ## 这份译文做了什么
