@@ -100,6 +100,22 @@ table.hl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
 
 footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:2}
 footer a{color:var(--gold-dim)}
+section.changelog{margin:28px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.cl-head{padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--line);font-weight:800;color:var(--gold);font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.cl-head b{color:#fff}
+.cl-sub{font-size:12.5px;color:var(--muted);font-weight:400}
+.cl-wrap{overflow-x:auto}
+table.cl-table{width:100%;border-collapse:collapse;font-size:13.5px}
+table.cl-table th,table.cl-table td{padding:9px 14px;text-align:left;vertical-align:top;border-top:1px solid rgba(255,255,255,.05)}
+table.cl-table th{background:rgba(255,255,255,.02);color:var(--gold);font-weight:700;white-space:nowrap}
+.cl-ver{display:inline-block;font-weight:800;color:var(--gold);font-size:12px;border:1px solid var(--gold-dim);border-radius:3px;padding:0 6px;letter-spacing:.04em}
+.cl-date{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl-tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:2px;margin-right:6px;font-weight:700}
+.cl-tag.new{background:rgba(200,169,81,.16);color:var(--gold);border:1px solid rgba(200,169,81,.4)}
+.cl-tag.fix{background:rgba(120,170,255,.12);color:#8fb6f5;border:1px solid rgba(120,170,255,.35)}
+.cl-tag.base{background:rgba(255,255,255,.06);color:#cfc6b8;border:1px solid rgba(255,255,255,.18)}
+.cl-foot{margin:0;padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
 @media print{
   body{background:#fff;color:#1a1a1a;font-size:12pt}
   header.hero{background:none;border-bottom:2px solid #c8a951}
@@ -151,6 +167,41 @@ footer a{color:var(--gold-dim)}
     仅描述性修正、纯机制重做、Bug 修复不上色。文中数值均以补丁公告原文为准。
   </div>
 </header>
+
+<section class="changelog" id="changelog">
+  <div class="cl-head">文档更新日志<span class="cl-sub">本日志记录的是<b>这份译文</b>的版本变化；游戏本身的改动请看文末「更新补丁说明」</span></div>
+  <div class="cl-wrap">
+  <table class="cl-table">
+    <tr><th>版本</th><th>日期</th><th>内容</th></tr>
+    <tr>
+      <td><span class="cl-ver">v5</span></td>
+      <td class="cl-date">2026-12-10</td>
+      <td><span class="cl-tag new">新增</span>「武器大师（Master at Arms）」升华图鉴：5 张官方天赋图，以及图中全部显著天赋与 6 个授予技能的翻译。</td>
+    </tr>
+    <tr>
+      <td><span class="cl-ver">v4</span></td>
+      <td class="cl-date">2026-12-10</td>
+      <td><span class="cl-tag fix">修订</span>12/10 折叠块的条目数由 21 改为 25；「原文如此」标识改用灰色注释，避免与「新增」角标混淆。</td>
+    </tr>
+    <tr>
+      <td><span class="cl-ver">v3</span></td>
+      <td class="cl-date">2026-12-10</td>
+      <td><span class="cl-tag new">新增</span>文末「更新补丁说明」：收录官方 12 月 8 日、12 月 10 日两次热修，按原帖样式做成折叠块。</td>
+    </tr>
+    <tr>
+      <td><span class="cl-ver">v2</span></td>
+      <td class="cl-date">2026-12-08</td>
+      <td><span class="cl-tag new">新增</span>「新升华图鉴」：骑士、刺客、渗透者的 6 张官方天赋图，图内每个显著天赋与技能逐条翻译。</td>
+    </tr>
+    <tr>
+      <td><span class="cl-ver">v1</span></td>
+      <td class="cl-date">2026-12-08</td>
+      <td><span class="cl-tag base">首版</span>Content Update 1.0.0 全文中文翻译（22 章）；数值改动按 <span class="buff">绿＝增强</span> / <span class="nerf">红＝削弱</span> 标注。</td>
+    </tr>
+  </table>
+  </div>
+  <p class="cl-foot">当前版本：24 章 · 1820 条 · 11 张官方图 · 约 6.3 万汉字。发现错译或标色错误，欢迎提 Issue / PR。</p>
+</section>
 
 <nav class="toc">
     <a href="#overview"><span class="n">01</span>1.0 改动速览：先看这十条</a>
