@@ -58,6 +58,18 @@ figure.shot{margin:24px 0;background:var(--panel);border:1px solid var(--line);b
 figure.shot img{display:block;width:100%;height:auto}
 figure.shot figcaption{padding:10px 14px;font-size:13.5px;line-height:1.7;color:#b9afa2;border-top:1px solid var(--line);background:var(--panel2)}
 
+details.spoiler{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:5px}
+details.spoiler>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:10px;list-style:none;user-select:none;background:var(--panel2);border-radius:4px}
+details.spoiler>summary::-webkit-details-marker{display:none}
+details.spoiler>summary::before{content:"▸";color:var(--gold-dim);display:inline-block;transition:transform .15s}
+details.spoiler[open]>summary::before{transform:rotate(90deg)}
+details.spoiler>summary:hover{color:#e8cf8a}
+.spoiler-date{font-size:12.5px;padding:2px 8px;border:1px solid var(--gold-dim);border-radius:3px;color:var(--gold);letter-spacing:.06em;font-weight:700}
+.spoiler-badge{margin-left:auto;font-size:12px;color:#9c9186;font-weight:400}
+.spoiler-body{padding:4px 18px 18px}
+.spoiler-body h4:first-child{margin-top:16px}
+code{background:#2a2321;padding:1px 5px;border-radius:3px;font-size:13px;color:#d8b98a}
+
 ul.pn{list-style:none;padding:0;margin:0 0 8px}
 ul.pn>li{position:relative;padding:5px 0 5px 20px;border-bottom:1px dashed rgba(255,255,255,.045)}
 ul.pn>li:before{content:"";position:absolute;left:4px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--gold-dim)}
@@ -163,6 +175,7 @@ footer a{color:var(--gold-dim)}
     <a href="#mtx-changes"><span class="n">21</span>商城改动</a>
     <a href="#general-changes"><span class="n">22</span>通用改动与优化</a>
     <a href="#bug-fixes"><span class="n">23</span>Bug 修复</a>
+    <a href="#updated-notes"><span class="n">24</span>更新补丁说明（Updated Patch Notes）</a>
 </nav>
 
 <h2 id="overview" class="sec">1.0 改动速览：先看这十条</h2>
@@ -2508,6 +2521,135 @@ footer a{color:var(--gold-dim)}
 <li>修复了掉落物品在你走远后返回时会重复播放其掉落音效的问题。</li>
 </ul>
 
+<h2 id="updated-notes" class="sec">更新补丁说明（Updated Patch Notes）</h2>
+<p class="lead">正式版公告发布后，官方在原帖上以<b>折叠块（Spoiler）</b>的形式陆续补充了两次修订。下面按原样做成可折叠区块，点开标题即可展开。</p>
+<p class="lead" style="font-size:13.5px;color:#9c9186">重要：这些条目是对前文对应内容的<b>替换或补充</b>。若与前文冲突（例如「传染」「骸骨奉献」「酸液药剂」等），以本段为准。标注「新增」的是修订时才加进去的条目，原文以 <code>(NEW)</code> 标记。</p>
+
+<details class="spoiler">
+<summary><span class="spoiler-date">2026-12-08</span>12 月 8 日更新（NZT）<span class="spoiler-badge">12 条</span></summary>
+<div class="spoiler-body">
+
+<h4>传奇物品</h4>
+<ul class="pn">
+<li>新传奇物品：<b>仁爱</b>（Benevolence）。（原公告写作 Keeper's Oblation）</li>
+<li>新传奇物品：<b>转墓之钟</b>（Graveturn Bell）。（原公告写作 Dead Ringer）</li>
+<li>新传奇物品：<b>黑貂之刃</b>（Sable Edge）。（原公告写作 Rod of Enervation）</li>
+<li>新传奇物品：<b>邪恶圣餐</b>（Vile Communion）。（原公告写作 Feast of Entropy）</li>
+<li><b>艾瑞斯维恩之翼</b>（Aerisvane's Wings）：已改名为<b>赦罪誓约</b>（Pledge of Absolution）。</li>
+<li><b>诺阿玛之誓</b>（Vow of Noama）<span class="tag new">原文如此</span>：已改名为 Vow of Noama。<span style="color:#9c9186">（官方原文就是「改名为同名」，疑似笔误，此处照录。）</span></li>
+<li>补上了此前漏写的条目：「重做传奇物品：<b>制烛人</b>（Candlemaker）」。<span class="tag new">新增</span></li>
+</ul>
+
+<h4>宝石军团兵（Gemling Legionnaire）</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span><b>电弧</b>（Arc）：每剩余一次连锁，投射物造成 <span class="nerf">2%</span> 更多命中伤害（原 <span class="old">3%</span>）。</li>
+<li><b>冰裂</b>（Snap）：现在获得 <span class="buff">20% 更多范围效果</span>（原为 <span class="old">100% 提高冷却回复速度</span>）。</li>
+</ul>
+
+<h4>查尤拉信徒（Acolyte of Chayula）</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>新增升华天赋「<b>梦者先驱</b>」（Herald of the Dreamer）。它授予保留技能「查尤拉的先驱」：使<b>非先驱类</b>的攻击击中施加腐朽，并在你以击杀击中消耗受腐朽影响敌人身上的腐朽时，产生混沌伤害爆炸。它还授予主动技能「<b>梦者之怒</b>」（Dreamer's Wrath），可对带有腐朽的活体目标引发这些先驱爆炸。</li>
+</ul>
+
+<h4>秘术技能改动</h4>
+<ul class="pn">
+<li><b>传染</b>（Contagion）：现在会把被杀目标身上的每一种中毒分别传播给范围内的一名敌人，而不是把每一种都传播给所有敌人；若可能，每种中毒会传播给不同的敌人。其他混沌持续伤害减益的传播行为不变。现在在宝石等级 1-20 时造成每秒 <span class="buff">1-47</span> 点腐朽。</li>
+</ul>
+
+<h4>Bug 修复 — 技能宝石</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>修复了<b>超载重击</b>（Supercharged Slam）蓄力阶段累积速度达到预期三倍的问题。</li>
+</ul>
+
+</div>
+</details>
+
+<details class="spoiler">
+<summary><span class="spoiler-date">2026-12-10</span>12 月 10 日更新（NZT）<span class="spoiler-badge">21 条</span></summary>
+<div class="spoiler-body">
+
+<h4>传奇物品</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>新传奇物品：<b>阿可的答案</b>（Ako's Answer）。</li>
+<li>新传奇物品：<b>卡兰德拉的回响</b>（Echo of Kalandra）。（原公告写作 Iter Exilium）</li>
+<li>新传奇物品：<b>银狼传家宝</b>（Silver Wolves Heirloom）。（原公告写作 Domhan's Despair）</li>
+<li><span class="tag new">新增</span>重做传奇物品：<b>红刃战旗</b>（Redblade Banner）
+  <ul>
+  <li>当你的战吼至少计入 20 点力量时，获得「<b>红刃之怒</b>」（Redblade Ferocity）。红刃之怒是一个增益，使你的盾牌攻击必定暴击，持续 8 秒，且激活期间无法刷新。</li>
+  <li>现在格挡率提高 <span class="buff">20-30%</span>（原 <span class="old">10-15%</span>）。</li>
+  </ul>
+</li>
+<li><span class="tag new">新增</span>重做传奇物品：<b>堕落阵列</b>（The Fallen Formation）。已完全重做并重新启用。现有物品不受影响。</li>
+<li><span class="tag new">新增</span>重新平衡传奇物品：<b>费尔格雷夫的诅咒</b>（Fairgraves' Curse）
+  <ul>
+  <li>现在易燃幅度提高 <span class="buff">200-300%</span>（原 <span class="old">30-50%</span>）。</li>
+  <li>现在点燃幅度提高 <span class="buff">75-100%</span>（原 <span class="old">10-20%</span>）。</li>
+  </ul>
+</li>
+</ul>
+
+<h4>角色改动</h4>
+<ul class="pn">
+<li>从<b>中毒</b>目标身上抽取穿刺现在会引发爆炸：对目标以及 1.5 米内所有其他目标造成相当于该穿刺储存伤害 20% 的不可缩放次要物理伤害，并对所有被击中的目标施加「<b>溃烂伤口</b>」（Festering Wounds）。溃烂伤口使目标身上的中毒效果提高 2%，持续 4 秒，最多叠加 20 层。</li>
+</ul>
+
+<h4>寻路者（Pathfinder）</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span><b>酸液药剂</b>（Acidic Concoction）：不再消耗中毒来制造酸蚀爆发。改为：击中中毒敌人时，将其身上<b>所有</b>中毒转化为坏死毒性，并刷新持续时间。</li>
+<li><span class="tag new">新增</span><b>酸液药剂</b>：若至少击中一名中毒敌人，现在会制造一团毒气云。每从中毒层数最多的目标身上移除一层中毒，毒气云就造成 <span class="buff">20% 更多伤害</span>、范围效果提高 <span class="buff">30%</span>。</li>
+</ul>
+
+<h4>祭仪师（Ritualist）</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span><b>野林坚毅</b>（Wildwood Persistence）升华天赋现在额外提供<b>腐化之血免疫</b>，且元素伤害也会计入流血幅度。</li>
+<li><span class="tag new">新增</span><b>心灵护符匣</b>（Mind Phylacteries）升华天赋现在消耗 <span class="buff">20%</span> 最大魔力来触发充能不足的护符（原 <span class="old">25%</span>）。</li>
+</ul>
+
+<h4>风暴编织者（Stormweaver）</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span><b>风暴召唤者</b>（Tempest Caller）升华天赋授予的元素风暴技能，现在在所有等级造成 <span class="buff">20% 更多伤害</span>。</li>
+</ul>
+
+<h4>武道家（Martial Artist）</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>「石之拳」版本的<b>马利加罗的德艺</b>（Maligaro's Virtuosity）现在使攻击暴击率为 <span class="nerf">25-30%</span>（原 <span class="old">25-40%</span>）。</li>
+</ul>
+
+<h4>技能改动</h4>
+<ul class="pn">
+<li>为亡灵怪物类别的召唤物技能新增了一个「亡灵」类型。当前包括：复生僵尸、狂怒之灵、灵魂水晶、召唤骷髅纵火者、召唤骷髅蛮兵、召唤骷髅牧师、召唤骷髅冰霜法师、召唤骷髅掠夺者、召唤骷髅狙击手、召唤幽魂、召唤骷髅风暴法师、召唤骷髅战士，以及掘尸。</li>
+</ul>
+
+<h4>秘术技能改动</h4>
+<ul class="pn">
+<li><b>骸骨奉献</b>（Bone Offering）：爆炸现在施加 3 层穿刺，并正确受范围词缀影响。</li>
+<li><b>骸骨奉献</b>：带盾召唤物会吸收第一次超过其最大生命 <span class="buff">5%</span> 的击中（原 <span class="old">25%</span>），目的是让该效果更容易触发。伤害减免在护盾失去后还会持续 3 秒。品质现在在 20% 品质时提供 +2 秒的持续伤害减免（原为 <span class="old">护盾失去后 1 秒内受到 30% 更少伤害</span>）。</li>
+</ul>
+
+<h4>灵体技能改动</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span><b>贪婪虫群</b>（Ravenous Swarm）：虫群不再有持续时间。现在在宝石等级 4-20 时直接召唤最多 <span class="buff">3-5</span> 个虫群。</li>
+</ul>
+
+<h4>辅助宝石改动</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>新世系辅助：<b>罪之哀歌</b>（Sin's Lament）。</li>
+<li><span class="tag new">新增</span>新辅助：<b>沙与死亡</b>（Sand and Death）。</li>
+</ul>
+
+<h4>物品改动</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span><b>命泉符文之遗</b>（The Legacy of Lifesprig Rune）现在提供：花费 200 点魔力后，你的下一个植物技能将被「过度生长」<span class="nerf">（不再提供 +2 全法术技能等级）</span>。</li>
+</ul>
+
+<h4>Bug 修复 — 用户界面</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>修复了某些来源（例如亚马逊的「掠食本能」升华天赋）施加的「揭示弱点」，在肢体较多的怪物身上有时无法正确显示的问题。</li>
+</ul>
+
+</div>
+</details>
+
 
 
 <footer>
@@ -2516,5 +2658,10 @@ footer a{color:var(--gold-dim)}
 </footer>
 
 </div>
+<script>
+window.addEventListener('beforeprint', function () {
+  document.querySelectorAll('details.spoiler').forEach(function (d) { d.open = true; });
+});
+</script>
 </body>
 </html>
