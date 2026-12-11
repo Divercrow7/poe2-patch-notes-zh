@@ -116,6 +116,12 @@ table.cl-table th{background:rgba(255,255,255,.02);color:var(--gold);font-weight
 .cl-tag.base{background:rgba(255,255,255,.06);color:#cfc6b8;border:1px solid rgba(255,255,255,.18)}
 .cl-foot{margin:0;padding:10px 18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 
+table.mini{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 16px}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+table.mini th{background:var(--panel2);color:var(--gold);white-space:nowrap;font-weight:700}
+table.mini td:first-child{white-space:nowrap;color:#d8cfc2}
+table.mini tr:nth-child(even) td{background:rgba(255,255,255,.012)}
+
 @media print{
   body{background:#fff;color:#1a1a1a;font-size:12pt}
   header.hero{background:none;border-bottom:2px solid #c8a951}
@@ -174,6 +180,11 @@ table.cl-table th{background:rgba(255,255,255,.02);color:var(--gold);font-weight
   <table class="cl-table">
     <tr><th>版本</th><th>日期</th><th>内容</th></tr>
     <tr>
+      <td><span class="cl-ver">v6</span></td>
+      <td class="cl-date">2026-12-11</td>
+      <td><span class="cl-tag new">新增</span>文末「更新补丁说明」追加 12 月 11 日（NZT）热修：原罪/日裂重做、弩类技能耗蓝表、施法武器前后缀大改（魔杖/法杖/法器，约 50 条词缀）、多件武器基底隐式与攻速调整。</td>
+    </tr>
+    <tr>
       <td><span class="cl-ver">v5</span></td>
       <td class="cl-date">2026-12-10</td>
       <td><span class="cl-tag new">新增</span>「武器大师（Master at Arms）」升华图鉴：5 张官方天赋图，以及图中全部显著天赋与 6 个授予技能的翻译。</td>
@@ -200,7 +211,7 @@ table.cl-table th{background:rgba(255,255,255,.02);color:var(--gold);font-weight
     </tr>
   </table>
   </div>
-  <p class="cl-foot">当前版本：24 章 · 1820 条 · 11 张官方图 · 约 6.3 万汉字。发现错译或标色错误，欢迎提 Issue / PR。</p>
+  <p class="cl-foot">当前版本：24 章 · 1881 条 · 11 张官方图 · 约 6.6 万汉字。发现错译或标色错误，欢迎提 Issue / PR。</p>
 </section>
 
 <nav class="toc">
@@ -2811,6 +2822,159 @@ table.cl-table th{background:rgba(255,255,255,.02);color:var(--gold);font-weight
 <h4>Bug 修复 — 用户界面</h4>
 <ul class="pn">
 <li><span class="tag new">新增</span>修复了某些来源（例如亚马逊的「掠食本能」升华天赋）施加的「揭示弱点」，在肢体较多的怪物身上有时无法正确显示的问题。</li>
+</ul>
+
+</div>
+</details>
+
+<details class="spoiler">
+<summary><span class="spoiler-date">2026-12-11</span>12 月 11 日更新（NZT）<span class="spoiler-badge">约 110 条</span></summary>
+<div class="spoiler-body">
+
+<h4>传奇物品</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>重新平衡传奇物品：<b>原罪</b>（Original Sin）——现在具有「你周围领域内敌人的混沌抗性为 0」。现有物品不受此改动影响。</li>
+<li><span class="tag new">新增</span>重新平衡传奇物品：<b>日裂</b>（Sunsplinter）——现在随机提供 <span class="nerf">+2/+1/+1</span> 火焰/冰霜/闪电技能等级（原 <span class="old">+3/+2/+1</span>）。</li>
+</ul>
+
+<h4>天赋树改动</h4>
+<ul class="pn">
+<li><span class="tag nerf">已作废</span><s>「死亡之舞」（Dance with Death）核心天赋已重做并移至决斗者区域，现在提供：招架击中的敌人会被重度晕眩，除非你已有「与死亡共舞」；用招架造成重度晕眩时获得「与死亡共舞」，每点怪物强度持续 2 秒；使用招架期间受到的击中会重度晕眩你，除非你在过去 0.5 秒内才开始使用招架；使用招架会对你造成 20% 重度晕眩累积。</s></li>
+<li><span class="tag new">新增</span>「死亡之舞」核心天赋已被<b>移除</b>。带有该核心天赋词缀的现有物品将改为「凋零崩解」（Withering Disintegration）。</li>
+</ul>
+
+<h4>弩类技能改动</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>弩类技能的魔力消耗现在如下（宝石等级 1 / 宝石等级 20）：</li>
+</ul>
+<table class="mini">
+<tr><th>技能</th><th>等级 1</th><th>等级 20</th></tr>
+<tr><td>高速弹（High Velocity Rounds）</td><td>7</td><td>53</td></tr>
+<tr><td>破片弹（Fragmentation Rounds）</td><td>6</td><td>47</td></tr>
+<tr><td>攻城级联（Siege Cascade）</td><td>12</td><td>81</td></tr>
+<tr><td>穿甲弹（Armour Piercing Rounds）</td><td>2</td><td>17</td></tr>
+<tr><td>爆炸射击（Explosive Shot）</td><td>9</td><td>64</td></tr>
+<tr><td>燃烧射击（Incendiary Shot）</td><td>5</td><td>38</td></tr>
+<tr><td>速射（Rapid Shot）</td><td>1</td><td>10</td></tr>
+<tr><td>冰川弩矢（Glacial Bolt）</td><td>7</td><td>49</td></tr>
+<tr><td>永冻弩矢（Permafrost Bolts）</td><td>6</td><td>44</td></tr>
+<tr><td>冰雹弹（Hailstorm Rounds）</td><td>24</td><td>163</td></tr>
+<tr><td>冰碎片（Ice Shards）</td><td>1</td><td>9</td></tr>
+<tr><td>等离子爆破（Plasma Blast）</td><td>18</td><td>122</td></tr>
+<tr><td>电震碎片（Shockburst Shards）</td><td>6</td><td>44</td></tr>
+<tr><td>风暴爆破弩矢（Stormblast Bolts）</td><td>7</td><td>53</td></tr>
+<tr><td>电流弹（Galvanic Rounds）</td><td>2</td><td>18</td></tr>
+</table>
+
+<h4>秘术技能改动</h4>
+<ul class="pn">
+<li><b>诅咒爆破</b>（Hexblast）：不再要求诅咒已流逝一半持续时间才能以敌人为目标，但在这种情况下造成的伤害降低 65%、范围效果降低 50%。品质现在改为：20% 品质时，若诅咒已流逝超过一半持续时间则造成 <span class="buff">50% 更多伤害</span>（原为 <span class="old">每剩余 1 秒 10% 更多伤害</span>）。</li>
+<li><b>贪婪虫群</b>（Ravenous Swarm）：虫群现在攻击速度提高 <span class="buff">40%</span>，且不再在持续时间结束后消失。虫群攻击现在除施加中毒外，还会在宝石等级 4-20 时击破 <span class="buff">3-127</span> 点护甲。</li>
+</ul>
+
+<h4>辅助宝石改动</h4>
+<ul class="pn">
+<li><b>护甲爆炸</b>（Armour Explosion）：现在随母宝石等级，在等级 1-20 时造成 <span class="buff">40-145%</span> 攻击伤害（原 <span class="old">默认攻击伤害的 30%</span>），爆炸半径现在为 <span class="buff">1.6</span> 米（原 <span class="old">1.4</span>）。</li>
+<li><span class="tag new">新增</span><b>破裂</b>（Rupture）：已改名为<b>复合骨折</b>（Compound Fracture）。</li>
+</ul>
+
+<h4>物品改动</h4>
+<ul class="pn">
+<li><span class="tag nerf">已作废</span><s>法杖、魔杖与法器将新增额外的后缀词缀。这些词缀的细节尚未最终确定，请稍后再来查看。</s><span style="color:#9c9186">（该占位条目已删除，实际词缀见下方。）</span></li>
+<li><span class="tag new">新增</span>法器词缀现在最多可提供 <span class="nerf">+1</span> 全法术宝石等级（原 <span class="old">最高 +2</span>），且该词缀现在是<b>前缀</b>而非后缀。</li>
+<li><span class="tag new">新增</span>法器上「阿玛纳姆的」（Of Amanamu）腐化后缀（提供 +1-2 全召唤物技能等级）已被替换为前缀「阿玛纳姆的」，提供 <span class="nerf">+1</span> 全召唤物技能等级。</li>
+<li><span class="tag new">新增</span>法杖、魔杖与法器上「提高法术伤害」或「提高某类型伤害」的前缀，已改为提供相应类型的<b>更多</b>伤害（more，而非 increased）。</li>
+<li><span class="tag new">新增</span>施法武器前缀词缀已更新如下：</li>
+</ul>
+
+<p class="cl-sub" style="margin:14px 0 6px">魔杖 / 法杖 / 法器 —— 纯「更多法术伤害」前缀</p>
+<table class="mini">
+<tr><th>词缀</th><th>魔杖</th><th>法杖</th><th>法器</th></tr>
+<tr><td>学徒的（Apprentice's）</td><td>20-23%</td><td>32-37%</td><td>10-12%</td></tr>
+<tr><td>熟练的（Adept's）</td><td>24-26%</td><td>38-43%</td><td>13-15%</td></tr>
+<tr><td>学者的（Scholar's）</td><td>27-31%</td><td>44-50%</td><td>16-17%</td></tr>
+<tr><td>教授的（Professor's）</td><td>32-36%</td><td>51-57%</td><td>18-19%</td></tr>
+<tr><td>秘术师的（Occultist's）</td><td>37-41%</td><td>58-66%</td><td>20-21%</td></tr>
+<tr><td>咒术师的（Incanter's）</td><td>42-46%</td><td>67-76%</td><td>—</td></tr>
+<tr><td>雕文的（Glyphic）</td><td>47-51%</td><td>77-87%</td><td>—</td></tr>
+<tr><td>符文的（Runic）</td><td>52-57%</td><td>88-99%</td><td>—</td></tr>
+</table>
+
+<p class="cl-sub" style="margin:14px 0 6px">魔杖 / 法杖 —— 「更多法术伤害 + 最大魔力」前缀</p>
+<table class="mini">
+<tr><th>词缀</th><th>魔杖</th><th>法杖</th></tr>
+<tr><td>施法者的（Caster's）</td><td>9-10% ＆ 17-20 魔力</td><td>11-14% ＆ 34-40 魔力</td></tr>
+<tr><td>召唤师的（Conjuror's）</td><td>11-12% ＆ 21-24 魔力</td><td>15-18% ＆ 41-48 魔力</td></tr>
+<tr><td>巫师的（Wizard's）</td><td>13-15% ＆ 25-28 魔力</td><td>19-21% ＆ 49-56 魔力</td></tr>
+<tr><td>术士的（Warlock's）</td><td>16-18% ＆ 29-33 魔力</td><td>22-25% ＆ 57-66 魔力</td></tr>
+<tr><td>法师的（Mage's）</td><td>19-21% ＆ 34-37 魔力</td><td>26-30% ＆ 67-74 魔力</td></tr>
+<tr><td>大法师的（Archmage's）</td><td>22-24% ＆ 38-41 魔力</td><td>31-34% ＆ 75-82 魔力</td></tr>
+<tr><td>巫妖的（Lich's）</td><td>25-28% ＆ 42-45 魔力</td><td>35-40% ＆ 83-90 魔力</td></tr>
+</table>
+
+<ul class="pn">
+<li><span class="tag new">新增</span>施法武器新增以下<b>后缀</b>词缀：</li>
+</ul>
+<ul class="pn">
+<li><b>魔杖与法杖</b>：
+  <ul>
+  <li>「苦难的」（of Affliction）：提高 13-18% 诅咒效果。</li>
+  <li>「折磨的」（of Torment）：提高 19-25% 诅咒效果。</li>
+  <li>「腐朽的」（of Rot）：提高 31-37% 施加的腐朽量。</li>
+  <li>「腐化的」（of Putrification）：提高 41-57% 施加的腐朽量。</li>
+  <li>「碎裂的」（of Splintering）：法术技能有 10-15% 几率额外发射 2 个投射物。</li>
+  <li>「丰饶的」（of Abundance）：法术技能有 16-20% 几率额外发射 2 个投射物。</li>
+  <li>「收集的」（of Collecting）：+1 最大元素灌注数量。</li>
+  <li>「囤积的」（of Hoarding）：+2 最大元素灌注数量。</li>
+  <li>「衰退的」（of Decline）：提高 25-40% 曝露效果。</li>
+  <li>「风暴的」（of the Storms）：提高 41-55% 曝露效果。</li>
+  <li>「动荡的」（of Turmoil）：提高 19-29% 凋零幅度。</li>
+  <li>「熵的」（of Entropy）：提高 31-37% 凋零幅度。</li>
+  <li>「力量的」（of Power）：当你获得暴击球时有 30-50% 几率额外获得一颗暴击球。</li>
+  </ul>
+</li>
+<li><b>权杖</b>：
+  <ul>
+  <li>「操纵的」（of Manipulation）：每次使用指令技能时，有 20-35%「超越几率」获得 1 层「傀儡大师」。</li>
+  <li>「大师的」（of the Master）：每次使用指令技能时，有 36-50%「超越几率」获得 1 层「傀儡大师」。</li>
+  </ul>
+</li>
+</ul>
+
+<ul class="pn">
+<li><span class="tag new">新增</span>「新月长棍」与「月之长棍」的隐式词缀现在为：你施加的冻结可在被移除前额外被消耗 +1 次。<span style="color:#9c9186">（不影响现有物品。）</span></li>
+<li><span class="tag new">新增</span>「切割长棍」与「剃刀长棍」的隐式词缀现在为：裂隙额外分叉一次。</li>
+<li><span class="tag new">新增</span>「平滑长棍」与「梦境长棍」的隐式词缀现在为：提高 50% 破绽姿态幅度。</li>
+<li><span class="tag new">新增</span>「火炮弓」与「湮灭弓」的隐式词缀现在为：弓类「箭雨」技能发射的投射物数量提高 50%。</li>
+<li><span class="tag new">新增</span>「部落弓」的隐式词缀现在为：目标可同时受到你的 +1 种中毒影响。</li>
+<li><span class="tag new">新增</span>「双臂弓」的隐式词缀现在为：可重复的攻击有 20-25% 几率重复。</li>
+<li><span class="tag new">新增</span>「重弓」的隐式词缀现在为：印记技能 +1 上限。</li>
+<li><span class="tag new">新增</span>「部落弓」现在每秒攻击 1.15 次（原 <span class="old">1.2</span>）。<span class="nerf">（削速）</span></li>
+<li><span class="tag new">新增</span>「湮灭弓」与「火炮弓」现在每秒攻击 <span class="buff">1.15</span> 次（原 <span class="old">1.1</span>）。</li>
+<li><span class="tag new">新增</span>「邪教徒弓」现在基础暴击率为 <span class="buff">6.5%</span>（原 <span class="old">5%</span>）。</li>
+<li>「构筑弩」「荒芜弩」与「凄凉弩」的隐式词缀现在为：提高 15-25% 冷却回复速度。</li>
+<li><span class="tag new">新增</span>「漆光弩」与「雕刻弩」的隐式词缀现在为：额外装填一支弩矢。</li>
+<li><span class="tag new">新增</span>「合金弩」的隐式词缀现在为：移动中施放技能时的移动速度惩罚降低 10-15%。</li>
+<li>「黑火弩」的隐式词缀现在为：20% 更多点燃持续时间，且武器造成 6-36 火焰伤害。</li>
+<li>「特拉森加农弩」现在额外拥有「手雷技能提高 25-35% 冷却回复速度」的隐式词缀。</li>
+<li><span class="tag nerf">已作废</span><s>「粗壮弩」现在每秒攻击 1.45 次（原 1.55）。</s></li>
+<li><span class="tag new">新增</span>「粗壮弩」不再能够获得。</li>
+<li><span class="tag new">新增</span>「叉形矛」与「尖齿矛」的隐式词缀现在为：终结打击可以连续执行两次。</li>
+<li><span class="tag new">新增</span>「海玻璃矛」与「阿科扬矛」的隐式词缀现在为：打击获得先祖强化，每 6 秒最多一次。</li>
+<li><span class="tag new">新增</span>「刃矛」（原「剑矛」）的隐式词缀现在为：击杀时，敌人身上 15-20% 的流血损失被汲取为生命。</li>
+<li><span class="tag new">新增</span>「打击矛」的隐式词缀现在为：+20 灵。</li>
+<li><span class="tag new">新增</span>「螺旋矛」的隐式词缀现在为：物理伤害的击中结果取优（Lucky）。</li>
+<li><span class="tag new">新增</span>「打击矛」现在每秒攻击 <span class="nerf">1.55</span> 次（原 <span class="old">1.6</span>）。</li>
+<li><span class="tag new">新增</span>「螺旋矛」现在每秒攻击 <span class="nerf">1.45</span> 次（原 <span class="old">1.6</span>）。</li>
+<li><span class="tag new">新增</span>「刃矛」现在每秒攻击 <span class="nerf">1.5</span> 次（原 <span class="old">1.6</span>）。</li>
+<li><span class="tag new">新增</span>「弯曲弩」基底的需求等级现在为 <span class="buff">67</span>（原 <span class="old">77</span>）。</li>
+</ul>
+
+<h4>Bug 修复</h4>
+<ul class="pn">
+<li><span class="tag new">新增</span>Bug 修复 — 角色：修复了通过切换武器获得某些异常状态免疫时，身上已有的该异常状态不会被移除的问题。</li>
+<li><span class="tag new">新增</span>Bug 修复 — 物品：修复了物品授予的技能若经过符文锻造（Runeforged），其改动（例如新增插槽）会丢失的问题。</li>
+<li><span class="tag new">新增</span>Bug 修复 — 用户界面：修复了技能面板显示的伤害估算未计入有效暴击率的非数值修正（如取优、分叉、无法暴击）的问题。</li>
 </ul>
 
 </div>
